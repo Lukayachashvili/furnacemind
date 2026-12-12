@@ -276,21 +276,25 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
 
     drivers: List[str] = []
     drivers_ka: List[str] = []
-    if float(latest["phase_imbalance_pct"]) >= 6.0:
-        drivers.append(f"3-phase current asymmetry ({latest['phase_imbalance_pct']:.1f}%)")
-        drivers_ka.append(f"3-ფაზა დენების ასიმეტრია ({latest['phase_imbalance_pct']:.1f}%)")
-    if float(latest["ore_moisture_pct"]) >= 8.0:
-        drivers.append(f"Elevated ore moisture ({latest['ore_moisture_pct']:.1f}%)")
-        drivers_ka.append(f"მადნის გაზრდილი ტენიანობა ({latest['ore_moisture_pct']:.1f}%)")
-    if float(latest["electrode_depth_m"]) < 1.35 and profile.default_active:
-        drivers.append(f"Shallow electrode immersion ({latest['electrode_depth_m']:.2f} m)")
-        drivers_ka.append(f"ელექტროდის არასაკმარისი ჩაძირვა ({latest['electrode_depth_m']:.2f} მ)")
-    if abs(opt["deltas"]["coke_kg"]) >= 3.0 or abs(opt["deltas"]["quartzite_kg"]) >= 3.0:
-        drivers.append("Sub-optimal carbon/silica ratio & slag basicity balance")
-        drivers_ka.append("ნახშირბადი/კვარციტის არაოპტიმალური თანაფარდობა და წიდის ფუძიანობა")
-    if not drivers:
-        drivers.append("Furnace near local thermal & stoichiometric optimum")
-        drivers_ka.append("ღუმელი ახლოსაა თერმულ და სტექიომეტრიულ ოპტიმუმთან")
+    if not profile.default_active:
+        drivers.append("Scheduled standby / relining (offline)")
+        drivers_ka.append("გეგმური რეზერვი / ფუტეროვკა (გამორთულია)")
+    else:
+        if float(latest["phase_imbalance_pct"]) >= 6.0:
+            drivers.append(f"3-phase current asymmetry ({latest['phase_imbalance_pct']:.1f}%)")
+            drivers_ka.append(f"3-ფაზა დენების ასიმეტრია ({latest['phase_imbalance_pct']:.1f}%)")
+        if float(latest["ore_moisture_pct"]) >= 8.0:
+            drivers.append(f"Elevated ore moisture ({latest['ore_moisture_pct']:.1f}%)")
+            drivers_ka.append(f"მადნის გაზრდილი ტენიანობა ({latest['ore_moisture_pct']:.1f}%)")
+        if float(latest["electrode_depth_m"]) < 1.35:
+            drivers.append(f"Shallow electrode immersion ({latest['electrode_depth_m']:.2f} m)")
+            drivers_ka.append(f"ელექტროდის არასაკმარისი ჩაძირვა ({latest['electrode_depth_m']:.2f} მ)")
+        if abs(opt["deltas"]["coke_kg"]) >= 3.0 or abs(opt["deltas"]["quartzite_kg"]) >= 3.0:
+            drivers.append("Sub-optimal carbon/silica ratio & slag basicity balance")
+            drivers_ka.append("ნახშირბადი/კვარციტის არაოპტიმალური თანაფარდობა და წიდის ფუძიანობა")
+        if not drivers:
+            drivers.append("Furnace near local thermal & stoichiometric optimum")
+            drivers_ka.append("ღუმელი ახლოსაა თერმულ და სტექიომეტრიულ ოპტიმუმთან")
 
     copilot_text, copilot_src = generate_georgian_recommendation(
         furnace_code=profile.code,
@@ -303,6 +307,7 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
         slag_basicity=opt["slag_basicity"],
         phase_imbalance_pct=float(latest["phase_imbalance_pct"]),
         alert_badge=badge,
+        is_active=profile.default_active,
     )
     copilot_en = generate_english_recommendation(
         furnace_code=profile.code,
@@ -315,6 +320,7 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
         slag_basicity=opt["slag_basicity"],
         phase_imbalance_pct=float(latest["phase_imbalance_pct"]),
         alert_badge=badge,
+        is_active=profile.default_active,
     )
 
     return FurnaceRecommendationResponse(

@@ -485,10 +485,26 @@ const FURNACE_SUFFIX_KA: Record<string, string> = {
   Standby: "რეზერვი",
 };
 
-export function readStoredLocale(storage?: Pick<Storage, "getItem"> | null): Locale {
-  if (!storage) return "en";
+export function getBrowserStorage(
+  host: { readonly localStorage?: Storage } | null | undefined = typeof window !== "undefined"
+    ? window
+    : null
+): Storage | null {
+  if (!host) return null;
   try {
-    const raw = storage.getItem(STORAGE_KEY);
+    return host.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function readStoredLocale(
+  storage?: Pick<Storage, "getItem"> | null
+): Locale {
+  const target = storage === undefined ? getBrowserStorage() : storage;
+  if (!target) return "en";
+  try {
+    const raw = target.getItem(STORAGE_KEY);
     return raw === "ka" ? "ka" : "en";
   } catch {
     return "en";
@@ -499,9 +515,10 @@ export function persistLocale(
   locale: Locale,
   storage?: Pick<Storage, "setItem"> | null
 ): void {
-  if (!storage) return;
+  const target = storage === undefined ? getBrowserStorage() : storage;
+  if (!target) return;
   try {
-    storage.setItem(STORAGE_KEY, locale);
+    target.setItem(STORAGE_KEY, locale);
   } catch {
     // Ignore storage quota or private-mode errors
   }

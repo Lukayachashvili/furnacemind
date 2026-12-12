@@ -186,3 +186,17 @@ def test_whatif_returns_english_summary_alongside_georgian():
     assert isinstance(body["copilot_summary_en"], str) and len(body["copilot_summary_en"]) > 20
     assert not any("\u10a0" <= ch <= "\u10ff" for ch in body["copilot_summary_en"])
     assert "F-04" in body["copilot_summary_en"]
+
+
+def test_standby_furnace_returns_standby_bilingual_advisory_and_drivers():
+    resp = client.get("/api/furnaces/12/recommendation")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert "standby" in body["copilot_en"].lower()
+    assert "operating steadily" not in body["copilot_en"].lower()
+    assert "Si 0.0%" not in body["copilot_en"]
+    assert "რეზერვ" in body["copilot_ka"]
+    assert "მუშაობს სტაბილურად" not in body["copilot_ka"]
+    assert "Si 0.0%" not in body["copilot_ka"]
+    assert any("standby" in d.lower() for d in body["top_drivers"])
+    assert any("რეზერვ" in d for d in body["top_drivers_ka"])

@@ -30,8 +30,16 @@ def generate_georgian_recommendation(
     slag_basicity: float,
     phase_imbalance_pct: float,
     alert_badge: str | None,
+    is_active: bool = True,
 ) -> Tuple[str, Literal["deterministic_offline", "gemini_api"]]:
     """Generate clear Georgian operator recommendation text."""
+    if not is_active:
+        return (
+            f"{furnace_code}: გეგმური რეზერვი / ფუტეროვკა (0.0 მგვტ). "
+            f"შიხტის ან ტრანსფორმატორის საფეხურის კორექცია არ არის საჭირო გაშვებამდე (მხოლოდ სარეკომენდაციო რეჟიმი).",
+            "deterministic_offline",
+        )
+
     parts = []
     if abs(deltas["coke_kg"]) >= 1.0:
         parts.append(f"კოქსი {_fmt_signed(deltas['coke_kg'], 'კგ')}")
@@ -52,8 +60,10 @@ def generate_georgian_recommendation(
         )
     elif phase_imbalance_pct >= 5.0:
         lead = f"{furnace_code}: ელექტრული რეჟიმი საჭიროებს დაკვირვებას (ფაზური დისბალანსი {phase_imbalance_pct:.1f}%). "
-    else:
+    elif delta_kwh_t > 0:
         lead = f"{furnace_code}: მუშაობს სტაბილურად, თუმცა შიხტის კორექციით შესაძლებელია ენერგიის დაზოგვა. "
+    else:
+        lead = f"{furnace_code}: მუშაობს სტაბილურად. "
 
     if delta_kwh_t > 0:
         body = (
@@ -114,8 +124,15 @@ def generate_english_recommendation(
     slag_basicity: float,
     phase_imbalance_pct: float,
     alert_badge: str | None,
+    is_active: bool = True,
 ) -> str:
     """Generate clear English operator recommendation text (100% offline deterministic)."""
+    if not is_active:
+        return (
+            f"{furnace_code}: scheduled standby / relining (0.0 MW). "
+            f"No burden or transformer tap adjustments required until restart (advisory only)."
+        )
+
     parts = []
     if abs(deltas["coke_kg"]) >= 1.0:
         parts.append(f"coke {_fmt_signed(deltas['coke_kg'], 'kg')}")
@@ -136,8 +153,10 @@ def generate_english_recommendation(
         )
     elif phase_imbalance_pct >= 5.0:
         lead = f"{furnace_code}: electrical regime requires close monitoring (phase imbalance {phase_imbalance_pct:.1f}%). "
-    else:
+    elif delta_kwh_t > 0:
         lead = f"{furnace_code}: operating steadily, with room to trim specific energy via burden adjustment. "
+    else:
+        lead = f"{furnace_code}: operating steadily. "
 
     if delta_kwh_t > 0:
         body = (

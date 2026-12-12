@@ -52,9 +52,7 @@ export default function DashboardPage() {
   const [lastUpdated, setLastUpdated] = useState<string>("");
 
   useEffect(() => {
-    const stored = readStoredLocale(
-      typeof window !== "undefined" ? window.localStorage : null
-    );
+    const stored = readStoredLocale();
     if (stored !== "en") {
       setLocale(stored);
     }
@@ -68,7 +66,7 @@ export default function DashboardPage() {
 
   const handleLocaleChange = useCallback((next: Locale) => {
     setLocale(next);
-    persistLocale(next, typeof window !== "undefined" ? window.localStorage : null);
+    persistLocale(next);
   }, []);
 
   const loadStatic = useCallback(async () => {

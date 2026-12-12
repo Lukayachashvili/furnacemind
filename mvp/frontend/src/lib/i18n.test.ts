@@ -5,6 +5,7 @@ import {
   STORAGE_KEY,
   formatDecisionLog,
   formatSignedDelta,
+  getBrowserStorage,
   localizeAlertBadge,
   localizeFurnaceName,
   localizeStatus,
@@ -76,6 +77,18 @@ describe("i18n storage helpers", () => {
         },
       });
     });
+  });
+
+  it("guards against a throwing localStorage getter on the window/host object", () => {
+    const restrictedHost = {} as { readonly localStorage?: Storage };
+    Object.defineProperty(restrictedHost, "localStorage", {
+      get() {
+        throw new Error("SecurityError: localStorage disabled");
+      },
+    });
+    assert.equal(getBrowserStorage(restrictedHost), null);
+    assert.equal(readStoredLocale(getBrowserStorage(restrictedHost)), "en");
+    assert.doesNotThrow(() => persistLocale("ka", getBrowserStorage(restrictedHost)));
   });
 });
 
