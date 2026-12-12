@@ -27,7 +27,7 @@ FurnaceMind ingests existing PLC/SCADA telemetry, delayed LIMS assays, and hourl
 | Path | What it is |
 | --- | --- |
 | [`mvp/`](mvp/) | Runnable MVP: FastAPI backend + Next.js bilingual dashboard |
-| [`pitch-deck.md`](pitch-deck.md) | 12-slide, 4-minute pitch + judge Q&A + live demo script |
+| [`pitch-deck.md`](pitch-deck.md) | 10-slide, 3-minute bilingual pitch + judge Q&A + live demo script |
 | [`docs/business-plan.md`](docs/business-plan.md) | Business plan, ROI math, GTM, pilot KPIs |
 | [`docs/how-the-furnace-works.md`](docs/how-the-furnace-works.md) | Process metallurgy, physics, IT/OT architecture, build guide |
 

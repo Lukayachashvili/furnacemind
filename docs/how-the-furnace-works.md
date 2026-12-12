@@ -1,8 +1,14 @@
-# FurnaceMind — How the Furnace Works and Where We Come In
+# FurnaceMind — How the Furnace Works and Where We Come In (`EN / KA`)
+
+**Language / ენა:** [English](#english) · [ქართული](#ქართული)
 
 Dec 12, 2026 · FurnaceMind Team
 
-## How to read this doc
+---
+
+## English
+
+### How to read this doc
 
 This is the technical, metallurgical, and engineering companion to the [Business Plan](business-plan.md). It explains how a submerged arc silicomanganese (SiMn) furnace works, how Zestafoni operates today, how FurnaceMind's two software engines close the loop between metallurgy and power dispatch with zero new hardware, and how we build and demo the 48-hour hackathon MVP.
 
@@ -68,7 +74,7 @@ Why burden control drives energy: ore chemistry drifts from batch to batch. Even
 
 ## 4. The furnace itself
 
-A silicomanganese furnace is a circular refractory-lined steel shell with three vertical carbon electrodes buried inside the charge bed — a **submerged arc furnace (SAF)** (მადან-თერმული ღუმელი / рудно-термическая печь) \[Industry\].
+A silicomanganese furnace is a circular refractory-lined steel shell with three vertical carbon electrodes buried inside the charge bed — a **submerged arc furnace (SAF)** (მადან-თერმული ღუმელი) \[Industry\].
 
 Key subsystems, top to bottom \[Industry\]:
 
@@ -78,7 +84,7 @@ Key subsystems, top to bottom \[Industry\]:
 4. **Charge bed (burden):** Porous raw-material column slowly descending, preheating, and pre-reducing as hot CO gas rises from below.
 5. **Reaction craters & coke bed:** Hottest zones (~1,600–1,700 °C) beneath electrode tips where final SiO₂ and MnO reduction takes place.
 6. **Liquid hearth:** Dense liquid SiMn metal at the bottom, lighter liquid slag floating above it.
-7. **Tap hole (лётка):** Opened every ~2.5 h (~20 cm above the hearth floor \[Contact\]) to drain metal (~20 min flow \[Contact\]) and slag, then plugged with clay.
+7. **Tap hole (სადნობი ხვრელი):** Opened every ~2.5 h (~20 cm above the hearth floor \[Contact\]) to drain metal (~20 min flow \[Contact\]) and slag, then plugged with clay.
 8. **Gas hood & off-gas filtration:** Captures hot CO-rich off-gas and dust; Zestafoni operates high-level air filtration and semi-closed No. 26 \[Verified\].
 
 How heating works: AC current flows down each electrode through the resistive coke bed and slag, generating Joule heat plus micro-arcs at the electrode tips \[Industry\]. Electrical behavior and metallurgy are tightly coupled: **more coke lowers bed resistance**, causing electrodes to ride higher (shallow tips → top-heat loss), while **too little coke raises resistance** and starves reduction.
@@ -351,18 +357,17 @@ furnacemind/
 | **Hours 10–22** | Train LightGBM Soft-Sensor + anomaly detector; build `scipy.optimize` burden optimizer (SiMn65 + basicity); build `PuLP` 24h dispatcher; expose FastAPI endpoints | API returns live predictions, setpoints, 24h dispatch schedule, and What-If kWh/USD/CO₂ deltas |
 | **Hours 22–36** | Build Next.js + Tailwind + Recharts frontend (Control Tower, Furnace Deep-Dive + Gemini Georgian Copilot, 24h Dispatcher, What-If Simulator) | End-to-end interactive demo works locally with fixed seed |
 | **Hours 36–44** | Integrate What-If crisis presets, polish charts/Georgian UX, add offline fallback cache for Gemini API | Full live demo runs smoothly in <2 minutes |
-| **Hours 44–48** | Rehearse 4-minute pitch, record backup video, drill Q&A (Vartsikhe hydro, PLC availability, ROI math, IT/OT security) | Demo frozen & pitch ready |
+| **Hours 44–48** | Rehearse 3-minute pitch, record backup video, drill Q&A (Vartsikhe hydro, PLC availability, ROI math, IT/OT security) | Demo frozen & pitch ready |
 
-### Live demo & 4-minute pitch flow
+### Live demo & 3-minute pitch flow (`3:00` / `180 s`)
 
-1. **Hook & Problem (45 s):** SiMn uses 3,800–4,500+ kWh/t; Zestafoni burns 700 mln–1 bln kWh/yr at 4.5–4.9 MWh/t with 2–4h lab lag and uncoordinated dispatch, while giants like Kazchrome and Eramet build AI in-house.
-2. **Solution Overview (30 s):** Software-only, read-only Closed-Loop Copilot with two engines: Metallurgical Soft-Sensor + Multi-Furnace Energy Orchestrator.
-3. **Live Demo (110 s):**
-   - **Control Tower (20 s):** Show all 12 furnaces, SEC spread, and a flashing 45-min early warning on Furnace #4 (phase imbalance).
-   - **Furnace Deep-Dive (35 s):** Click Furnace #4 → Soft-Sensor predicts SEC & slag MnO *before* lab results arrive → `scipy.optimize` recommends `+18 kg coke, −12 kg quartzite, tap 14` → **Georgian LLM Copilot** explains why in plain Georgian.
-   - **24h Load Dispatcher (25 s):** Show `PuLP` shifting ±5–8% furnace load and planned electrode pauses out of peak tariff hours around Vartsikhe HPP output.
-   - **What-If Crisis Simulator (30 s):** Trigger *"Winter Hydro Drop + Peak Tariff Spike"* → show instant before/after **kWh, USD, and CO₂** saved.
-4. **Business Model, TAM & Ask (55 s):** USD 1.4–2.7M/yr energy + USD 1M+/yr Mn recovery at Zestafoni scale; 6-week pilot on 1–2 furnaces → USD 5–10k/mo SaaS + 10–15% Year-1 gain-share; 500+ ferroalloy plants global TAM; ₾10,000 grant to launch the 6-week pilot.
+1. **Hook & Problem (30 s):** SiMn uses 3,800–4,500+ kWh/t; Zestafoni burns 700 mln–1 bln kWh/yr at 4.5–4.9 MWh/t with 2–4h lab lag and uncoordinated dispatch, while giants like Kazchrome and Eramet build AI in-house.
+2. **Insight & Solution (20 s):** Software-only, read-only Closed-Loop Copilot with two engines: Metallurgical Soft-Sensor + Multi-Furnace Energy Orchestrator.
+3. **Live Demo (45 s):**
+   - **5-Furnace Bilingual View (`01`–`05`):** Show all 4 states (Optimal, Watch, Alert, Reserve) and instant `EN | ქარ` switch with zero layout shift.
+   - **Multi-Furnace Open (`04` Alert + `03` Watch):** Show 3-phase currents, Soft-Sensor SEC ahead of 2–4h delayed LIMS dots, SLSQP burden setpoints, and status-specific **"What To Do"** checklist + Copilot.
+   - **Dispatch & Simulator Tabs:** Show `PuLP` 24h peak-tariff pause shifting and instant What-If before/after **kWh, USD, and CO₂**.
+4. **Architecture, ROI, Market, Model, Moat, Pilot & Ask (85 s):** Read-only on-prem DMZ; USD 1.4–2.7M/yr energy + USD 1M+/yr Mn recovery at Zestafoni scale; 500+ ferroalloy plants global TAM; 6-week pilot on 1–2 furnaces → USD 5–10k/mo SaaS + 10–15% Year-1 gain-share; ₾10,000 grant to launch the 6-week pilot.
 
 *Mandatory disclosure slide/line:* "Live demo runs on a 12-furnace physics simulator calibrated to Zestafoni's real operating figures; our 6-week read-only pilot validates accuracy and savings on actual plant data before touching operations."
 
@@ -424,30 +429,63 @@ These specific questions are resolved during **Pilot Weeks 1–2** with the Chie
 4. **Vartsikhe HPP dispatch & seasonal tariffs:** How does Zestafoni forecast daily Vartsikhe run-of-river output, what is the seasonal split between internal hydro and market peak purchases, and what exact weighted tariff applies?
 5. **Decision authority & M&V sign-off:** Who signs the read-only data agreement, owns the 6-week pilot KPIs, and approves post-pilot SaaS + Year-1 gain-share procurement?
 
-## 15. Glossary
+## 15. Glossary / ლექსიკონი (`EN / KA`)
 
-Plant engineers frequently use Georgian and Russian metallurgical terms alongside English.
+Plant engineers use Georgian and English metallurgical terms interchangeably across operations.
 
-| English | ქართული | Русский | Meaning |
-| --- | --- | --- | --- |
-| Submerged arc furnace (SAF) | მადან-თერმული ღუმელი | рудно-термическая печь | Electric furnace with electrodes buried in the charge bed |
-| Specific energy consumption (SEC) | კუთრი ენერგომოხმარება | удельный расход электроэнергии | Electricity used per ton of alloy produced (kWh/t or MWh/t) |
-| Electrode | ელექტროდი | электрод | Søderberg carbon column carrying AC current into the charge |
-| Charge / Burden | შიხტა | шихта | Mix of ore, coke, quartzite, and flux fed into the furnace |
-| Ore | მადანი | руда | Manganese-bearing rock (e.g., Chiatura concentrate/sinter) |
-| Coke | კოქსი | кокс | Carbon reductant that strips oxygen and conducts current |
-| Quartzite | კვარციტი | кварцит | Silica rock ($\text{SiO}_2$), primary silicon source |
-| Flux (dolomite, limestone) | ფლუსი (დოლომიტი, კირქვა) | флюс (доломит, известняк) | CaO/MgO additives tuning slag basicity and fluidity |
-| Slag | წიდა | шлак | Molten waste oxide layer floating on liquid metal |
-| Silicomanganese (SiMn) | სილიკომანგანუმი | силикомарганец | Mn–Si–Fe alloy for steelmaking (e.g., SiMn65) |
-| Tapping | ლითონის გამოშვება | выпуск металла | Draining liquid metal and slag from the tap hole |
-| Tap hole | სადნობი ხვრელი | лётка | Refractory opening near hearth bottom for tapping |
-| Transformer tap | ტრანსფორმატორის საფეხური | ступень трансформатора | Discrete voltage step controlling furnace electrical power |
-| Power factor ($\cos\varphi$) | სიმძლავრის კოეფიციენტი | коэффициент мощности | Ratio of active to apparent AC power; signals arc/bed health |
-| Basicity | ფუძიანობა | основность | $(\text{CaO}+\text{MgO})/\text{SiO}_2$ ratio governing slag chemistry |
-| Recovery (Mn) | ამოკრეფა / გამოსავლიანობა | извлечение | Share of input manganese recovered into saleable metal |
-| Soft sensor | რბილი სენსორი | виртуальный датчик | Physics + ML model predicting unmeasured/delayed chemistry in real time |
-| Burden collapse / cave-in | შიხტის ჩამოშლა | обвал шихты | Sudden charge slump causing gas spikes, phase imbalance, and SEC jumps |
+| English | ქართული | Meaning / მნიშვნელობა |
+| --- | --- | --- |
+| Submerged arc furnace (SAF) | მადან-თერმული ღუმელი | Electric furnace with electrodes buried in the charge bed / ელექტროღუმელი, რომელშიც ელექტროდები შიხტაშია ჩაძირული |
+| Specific energy consumption (SEC) | კუთრი ენერგომოხმარება | Electricity used per ton of alloy produced (kWh/t or MWh/t) / 1 ტონა შენადნობზე დახარჯული ენერგია |
+| Electrode | ელექტროდი | Søderberg carbon column carrying AC current into the charge / ნახშირბადის სვეტი, რომელსაც დენი შიხტაში შეაქვს |
+| Charge / Burden | შიხტა | Mix of ore, coke, quartzite, and flux fed into the furnace / მადნის, კოქსის, კვარციტისა და ფლუსის ნარევი |
+| Ore | მადანი | Manganese-bearing rock (e.g., Chiatura concentrate/sinter) / მანგანუმის შემცველი ქანი (ჭიათურის კონცენტრატი/აგლომერატი) |
+| Coke | კოქსი | Carbon reductant that strips oxygen and conducts current / ნახშირბადის აღმდგენი და დენის გამტარი |
+| Quartzite | კვარციტი | Silica rock ($\text{SiO}_2$), primary silicon source / სილიციუმის წყარო ($\text{SiO}_2$) |
+| Flux (dolomite, limestone) | ფლუსი (დოლომიტი, კირქვა) | CaO/MgO additives tuning slag basicity and fluidity / წიდის ფუძიანობისა და დენადობის მარეგულირებელი დანამატები |
+| Slag | წიდა | Molten waste oxide layer floating on liquid metal / თხევად ლითონზე მცურავი გამდნარი ოქსიდების ფენა |
+| Silicomanganese (SiMn) | სილიკომანგანუმი | Mn–Si–Fe alloy for steelmaking (e.g., SiMn65) / ფოლადის წარმოებისთვის განკუთვნილი Mn–Si–Fe შენადნობი |
+| Tapping | ლითონის გამოშვება | Draining liquid metal and slag from the tap hole / თხევადი ლითონისა და წიდის გამოშვება |
+| Tap hole | სადნობი ხვრელი | Refractory opening near hearth bottom for tapping / ღუმელის ქვედა ნაწილში მდებარე გამოშვების ხვრელი |
+| Transformer tap | ტრანსფორმატორის საფეხური | Discrete voltage step controlling furnace electrical power / ძაბვის საფეხური ღუმელის სიმძლავრის სამართავად |
+| Power factor ($\cos\varphi$) | სიმძლავრის კოეფიციენტი | Ratio of active to apparent AC power; signals arc/bed health / აქტიური და სრული სიმძლავრის ფარდობა |
+| Basicity | ფუძიანობა | $(\text{CaO}+\text{MgO})/\text{SiO}_2$ ratio governing slag chemistry / წიდის ქიმიური ბალანსის მაჩვენებელი |
+| Recovery (Mn) | ამოკრეფა / გამოსავლიანობა | Share of input manganese recovered into saleable metal / მადნიდან ლითონში გადასული მანგანუმის წილი |
+| Soft sensor | სოფტ-სენსორი | Physics + ML model predicting delayed chemistry in real time / ფიზიკა + ML მოდელი რეალურ დროში ქიმიის პროგნოზისთვის |
+| Burden collapse / cave-in | შიხტის ჩამოშლა | Sudden charge slump causing phase imbalance and SEC jumps / შიხტის უეცარი ჩამოშლა, რომელიც იწვევს დისბალანსს და SEC-ის ზრდას |
+
+---
+
+## ქართული
+
+### 1. ქარხანა და პროდუქტი
+
+ზესტაფონის ფეროშენადნობთა ქარხანა (დაარსდა 1933 წელს `[Verified]`) საქართველოს უდიდესი ფეროშენადნობთა მწარმოებელი (~80% წილი) და ელექტროენერგიის უმსხვილესი მომხმარებელია (`700 მლნ–1 მლრდ კვტ·სთ/წ`, 2023 წლის 11 თვეში `808 მლნ კვტ·სთ` `[Verified]`):
+- **ღუმელები:** `12` დამონტაჟებული (`[Verified]`) / `11` მუშა (`[Contact]`), თითოეული გამოშვება ~2.5 საათში (4 გამოშვება 12სთ ცვლაში, `8–9 ტ` ლითონი + `6–7 ტ` წიდა `[Contact]`).
+- **კუთრი ენერგომოხმარება (SEC):** საშუალოდ `4.5–4.9 მგვტ·სთ/ტ` (`[Contact]`) — ~9%-იანი გაფანტვა ინდუსტრიული `3,800–4,500+ კვტ·სთ/ტ` ნორმის ფონზე (`[Industry]`).
+- **მთავარი პროდუქტი:** სილიკომანგანუმი (`SiMn65`: ~65–68% Mn, 14–20% Si, <2% C), 100% ექსპორტზე (ევროპა და თურქეთი `[Verified]`).
+- **კვების წყარო:** ძირითადად საკუთარი ვარციხის ჰესის კასკადი (`184 მგვტ`, მოდინებაზე მომუშავე `[Verified]`), ხოლო დაბალწყლიან/პიკურ პერიოდებში — ბაზარზე შეძენილი ელექტროენერგია.
+
+### 2. ნედლეული, ღუმელის აგებულება და ქიმია
+
+მადან-თერმული ღუმელი (SAF) შედგება ტრანსფორმატორისგან (საფეხურებით), სამი ვერტიკალური ნახშირბადის ელექტროდისგან (ფაზები A, B, C), დოზატორებისგან, შიხტის ფენისგან, ~1,600–1,700 °C სარეაქციო ზონისა და სადნობი ხვრელისგან.
+- **შიხტა (ნედლეული):** მანგანუმის მადანი/აგლომერატი (`MnO/MnO₂`), კოქსი (`C` აღმდგენი და გამტარი), კვარციტი (`SiO₂`) და დოლომიტი/კირქვა (`CaO/MgO` ფლუსი).
+- **ძირითადი რეაქციები:** $\mathrm{MnO + C \rightarrow Mn + CO}$ და $\mathrm{SiO_2 + 2C \rightarrow Si + 2CO}$. ზედმეტი Si-ს აღდგენა დიდ ელექტროენერგიას მოიხმარს, ხოლო წიდის ფუძიანობა $B = (\mathrm{CaO}+\mathrm{MgO})/\mathrm{SiO}_2$ მართავს წიდაში დაკარგულ `MnO`-ს (`+1.0–1.5 pp` Mn ამოკრეფა ≈ `USD 1M+/წ` ზესტაფონის მასშტაბზე `[Assumption]`).
+- **ელექტრული და ქიმიური კავშირი:** ზედმეტი კოქსი ამცირებს წინაღობას და ელექტროდები ზევით იწევს (სითბოს დანაკარგი ზედა ზონიდან); კოქსის ნაკლებობა ზრდის წინაღობას და აფერხებს აღდგენას.
+
+### 3. საოპერაციო ხარვეზი და FurnaceMind-ის ორი ძრავი
+
+ქარხანა უკვე აკონტროლებს მარკას და ინახავს დნობის მონაცემებს კომპიუტერში (`[Contact]`), მაგრამ რჩება ორი სტრუქტურული დანაკარგი: (1) 2–4-საათიანი LIMS ლაბორატორიული დაყოვნება და (2) ღუმელების არაკოორდინირებული მუშაობა პიკური ტარიფების დროს.
+
+FurnaceMind ამ ხარვეზებს ხურავს მხოლოდ წაკითხვის (`read-only`) OT საზღვრით, PLC-ზე ჩაწერის გარეშე, ორი დაკავშირებული ძრავით:
+1. **ძრავი 1 (სოფტ-სენსორი და შიხტის ოპტიმიზატორი):** ფიზიკური ბალანსი + გრადიენტული ბუსტინგი პროგნოზირებს SEC-ს, Si/Mn-ს და წიდის MnO-ს ლაბორატორიამდე; `SciPy SLSQP` ითვლის კოქსის/კვარციტის/დოლომიტისა და საფეხურის კორექციებს `SiMn65` სტანდარტის დაცვით; 30–60 წთ ადრე აფრთხილებს ფაზურ დისბალანსზე და ოპერატორს აძლევს ორენოვან (`EN / KA`) ახსნასა და **„რა უნდა გაკეთდეს“** ნაბიჯებს.
+2. **ძრავი 2 (24სთ ენერგიის დისპეტჩერი):** `PuLP MILP` ანაწილებს დატვირთვას უსაფრთხო `±5–8%` თერმულ დიაპაზონში და გადააქვს გეგმური ტექნოლოგიური პაუზები პიკური საათებიდან ვარციხის ჰესის პროგნოზის გათვალისწინებით.
+
+### 4. IT/OT უსაფრთხოება, 3-წუთიანი დემო და პილოტი
+
+- **უსაფრთხოება:** ცალმხრივი `read-only` კავშირი (OPC UA, Modbus, SQL/CSV), PLC-ზე ჩაწერის სრული აკრძალვა, ქარხნის შიდა DMZ სერვერზე განთავსება და 100% ოფლაინ მუშაობა.
+- **3-წუთიანი პიჩი და დემო:** ჰუკი და პრობლემა (`30 წმ`) → ინსაითი და ორი ძრავი (`20 წმ`) → ცოცხალი ორენოვანი 5-ღუმელიანი პანელის დემო (`45 წმ`) → უსაფრთხოება, ROI, ბაზარი, ბიზნეს მოდელი, პილოტი და `₾10,000` გრანტის მოთხოვნა (`85 წმ`).
+- **6-კვირიან პილოტში გადასამოწმებელი საკითხები (`[To validate in pilot]`):** 1-წუთიანი PLC ტეგების ხელმისაწვდომობა თითოეულ ღუმელზე, LIMS დაყოვნების ზუსტი წუთები და წიდის MnO საბაზისო დონე, ტექნოლოგების მიერ დამტკიცებული თერმული დიაპაზონი (`±5–8%`) და პაუზების მოქნილობა, ვარციხის ჰესის დღიური პროგნოზის ფორმატი.
 
 ## Sources
 

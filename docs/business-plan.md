@@ -1,8 +1,14 @@
-# FurnaceMind — Business Plan
+# FurnaceMind — Business Plan (`EN / KA`)
+
+**Language / ენა:** [English](#english) · [ქართული](#ქართული)
 
 Dec 12, 2026 · FurnaceMind Team
 
-## One-liner
+---
+
+## English
+
+### One-liner
 
 **FurnaceMind is a software-only Closed-Loop Furnace & Energy Copilot for ferroalloy smelters — combining physics-informed metallurgical soft-sensing with multi-furnace energy orchestration on existing plant data, with zero new hardware.**
 
@@ -117,7 +123,7 @@ Because all bulk ferroalloys use the same submerged arc furnace architecture (el
 | Layer | Geography / Scope | Verified Facts & Opportunity |
 | --- | --- | --- |
 | **Beachhead** | Georgia | ~20 ferroalloy producers \[Verified\]; Zestafoni produces ~80% of national output (12 furnaces installed \[Verified\], 11 operating \[Contact\], 700 mln–1 bln kWh/yr). Small grid-buying plants face acute tariff pain \[Verified\]. |
-| **Near-term region** | Kazakhstan | Aktobe Ferroalloy Plant >700 kt/yr; Kazchrome targets up to 2 Mt/yr \[Verified\] (FeCr & Mn alloys); Russian/post-Soviet operational conventions align closely with Georgian plants. |
+| **Near-term region** | Kazakhstan | Aktobe Ferroalloy Plant >700 kt/yr; Kazchrome targets up to 2 Mt/yr \[Verified\] (FeCr & Mn alloys); regional submerged arc operational practices align closely with Georgian plants. |
 | **High-volume expansion** | India | ~5.1 Mt/yr bulk ferroalloy capacity across dozens of mid-size SiMn/FeMn/FeCr smelters where electricity is 40–70% of production cost \[Verified\]. |
 | **Medium-term recovery** | Ukraine | Nikopol (1.2 Mt/yr capacity) and Zaporizhzhia (400 kt/yr, 31 furnaces, 53% power share); currently at ~10% output due to war \[Verified\] — major post-war modernization market. |
 | **Global TAM** | **500+ ferroalloy plants** (SiMn, FeMn, FeCr, FeSi) | Global FeMn + SiMn output was 19.6 Mt in 2023 (69% China \[Verified\]). Excluding China (access barriers) and Russia (sanctions), hundreds of addressable smelters operate across India, Central Asia, Europe, Africa, and the Americas. |
@@ -135,7 +141,7 @@ Land one flagship Georgian case study, expand across Georgia's ~20 producers, th
 2. **Months 1–3 (Flagship 6-Week Pilot):** Execute the 6-week pilot on 1–2 furnaces (Zestafoni or a mid-size Georgian producer) with signed NDA, read-only data export, named sponsor, and agreed M&V protocol.
 3. **Months 3–6 (First Commercial Conversion):** Convert pilot into the first **USD 5–10k/mo SaaS + 10–15% Year-1 gain-share** contract; publish an anonymized/approved ROI case study (*"X% SEC cut, USD Y/yr verified"*).
 4. **Months 6–12 (Georgia Rollout):** Deploy across 3–5 additional Georgian ferroalloy producers (where 100% grid-purchased electricity makes ROI immediate cash) via direct sales and association workshops.
-5. **Year 2 (Kazakhstan & India):** Enter Kazakhstan (FeCr/SiMn, leveraging Russian-language copilot & post-Soviet SAF practices) and India (high power-cost SiMn clusters) via industry conferences (INFACON, Indian Ferro Alloys Conference) and regional metallurgical consulting partners.
+5. **Year 2 (Kazakhstan & India):** Enter Kazakhstan (FeCr/SiMn, leveraging regional SAF practices and multilingual operator support) and India (high power-cost SiMn clusters) via industry conferences (INFACON, Indian Ferro Alloys Conference) and regional metallurgical consulting partners.
 
 ## Competition and moat
 
@@ -144,14 +150,14 @@ Land one flagship Georgian case study, expand across Georgia's ~20 producers, th
 | **In-house AI teams** (Kazchrome / ERG R&D) \[Verified\] | Global giants with R&D centers | Mid-size plants cannot hire ML + metallurgy + optimization teams or fund 12–18 month R&D builds. |
 | **Custom AI integrators** (Probayes for Eramet, Rubius) \[Verified\] | Large enterprises | Bespoke, expensive consulting projects taking months per plant; rarely combine metallurgical soft-sensing with multi-furnace tariff dispatch. |
 | **Hardware automation OEMs** (Tenova AutoFurn, ABB, Siemens) \[Verified\] | Capital-rich modern smelters | Multi-million-dollar CAPEX, hardware sensors, PLC retrofits, and furnace downtime. FurnaceMind is software-only, read-only, live in 6 weeks. |
-| **Physics + data platforms** (ExtractMet / IIT Madras, FeCr) \[Verified\] | Indian FeCr / steel plants | Closest conceptual peer; currently single-alloy/regional focus without integrated multi-furnace hydro/tariff load orchestration or local Georgian/Russian operator LLM copilot. |
+| **Physics + data platforms** (ExtractMet / IIT Madras, FeCr) \[Verified\] | Indian FeCr / steel plants | Closest conceptual peer; currently single-alloy/regional focus without integrated multi-furnace hydro/tariff load orchestration or bilingual English/Georgian operator copilot. |
 | **Excel + operator intuition** | Most mid-size smelters today | **Primary status-quo competitor:** fixed textbook coefficients, 2–4h reactive lab lag, no SEC optimization, and zero fleet-wide tariff scheduling. |
 
 ### Defensible moat
 
 1. **Dual-engine closed-loop coupling:** Competitors optimize either furnace chemistry *or* plant energy tariffs in isolation. Coupling **15–30 min metallurgical soft-sensing** with **24h multi-furnace thermal-band load dispatch** captures savings neither engine can achieve alone.
 2. **Physics-informed domain core:** Embedded SAF mass/energy balances, slag basicity constraints, and SiMn/FeCr/FeSi thermodynamics keep predictions physically valid and auditable — not a generic "AI wrapper."
-3. **Localized operator UX (Georgian & Russian LLM Copilot):** Shop-floor adoption fails when ML dashboards look like academic software. Plain-language operator guidance in Georgian (and Russian for Central Asia) drives real shift-level acceptance.
+3. **Localized operator UX (English & Georgian Operator Copilot):** Shop-floor adoption fails when ML dashboards look like academic software. Plain-language operator guidance and step-by-step action checklists in Georgian and English drive real shift-level acceptance.
 4. **Cross-plant proprietary dataset & benchmarks:** No public melt-by-melt ferroalloy dataset exists. Every piloted plant strengthens anonymized cross-furnace efficiency benchmarks and failure-signature detection (phase imbalance / burden collapse).
 5. **Zero-hardware speed & risk reversal:** 6-week read-only pilot + hybrid SaaS/Year-1 gain-share undercuts OEM CAPEX by >90%.
 
@@ -262,4 +268,73 @@ Industrial buyers reject cloud tools that threaten OT safety or leak proprietary
 - [How AI is reshaping the ferro alloys industry (BFCL Alloys)](https://bfclalloys.com/forging-the-future-how-ai-is-reshaping-the-ferro-alloys-industry/)
 - [AI cut energy cost 1.5% at an Indian aluminium smelter (EY)](https://www.ey.com/en_in/mining-metals/how-artificial-intelligence-helped-an-indian-aluminum-major-reduce-energy-cost)
 
-For full furnace physics, IT/OT data architecture, two-engine engineering specs, and the 48-hour hackathon build guide, see [How the Furnace Works](how-the-furnace-works.md).
+For full furnace physics, IT/OT data architecture, two-engine engineering specs, and the hackathon build guide, see [How the Furnace Works](how-the-furnace-works.md).
+
+---
+
+## ქართული
+
+### მოკლე აღწერა
+
+**FurnaceMind არის მხოლოდ პროგრამული, დახურული ციკლის ღუმელებისა და ენერგიის კოპილოტი ფეროშენადნობთა ქარხნებისთვის — რომელიც აერთიანებს ფიზიკაზე დაფუძნებულ მეტალურგიულ სოფტ-სენსორს და მრავალღუმელიან ენერგიის ორკესტრაციას არსებულ მონაცემებზე, ყოველგვარი ახალი აპარატურის გარეშე.**
+
+30-წამიანი ვერსია: მადან-თერმული ფეროშენადნობთა ღუმელები მძიმე ინდუსტრიის ერთ-ერთი ყველაზე ენერგოტევადი აქტივია. სილიკომანგანუმის (SiMn) წარმოებას 3,800–4,500+ კვტ·სთ/ტ სჭირდება `[Industry]`, ხოლო ზესტაფონში — საქართველოს უდიდეს ელექტროენერგიის მომხმარებელში (700 მლნ–1 მლრდ კვტ·სთ/წ) — ერთსა და იმავე ღუმელებზე ხარჯი 4.5-დან 4.9 მგვტ·სთ/ტ-მდე მერყეობს `[Contact]`. გიგანტები (Kazchrome, Eramet) AI სისტემებს შიდა გუნდებით აშენებენ `[Verified]`, საშუალო ქარხნებს კი ამის რესურსი არ აქვთ. FurnaceMind მხოლოდ წაკითხვის (`read-only`) არხით უერთდება არსებულ PLC/SCADA ტელემეტრიას, LIMS ანალიზებს და ტარიფების/ჰესის პროგნოზებს და ამუშავებს ორ ძრავს: (1) **მეტალურგიული სოფტ-სენსორი და შიხტის ოპტიმიზატორი** და (2) **მრავალღუმელიანი ენერგიის დისპეტჩერი**. ზესტაფონის მასშტაბზე 3–5% ენერგიის დაზოგვა უდრის **USD 1.4–2.7M/წ**, პლუს **USD 1M+/წ** მანგანუმის ამოკრეფის ზრდით (`+1–1.5%`) `[Assumption]`. ვიწყებთ 6-კვირიანი პილოტით 1–2 ღუმელზე, რის შემდეგაც გადავდივართ **USD 5–10k/თვე SaaS + 10–15% პირველი წლის დაზოგვის წილზე**.
+
+### პრობლემა
+
+ფეროშენადნობთა მწარმოებლები მსოფლიო ბაზრის ფასზე არიან დამოკიდებულნი — გადარჩენას თვითღირებულება (ელექტროენერგია და მადნის გამოსავლიანობა) წყვეტს:
+- **ელექტროენერგიის მაღალი და მერყევი წილი:** SiMn-ს სჭირდება 3,800–4,500+ კვტ·სთ/ტ `[Industry]`. დენი თვითღირებულების 15–20%-ია იაფი ენერგიის ბაზრებზე, 53% უკრაინაში (ზაპოროჟიე) და 40–70% ინდოეთში `[Verified]`.
+- **მარჟის წნეხი ქარხნებს აჩერებს:** საქართველოს ~20 მწარმოებლიდან ნახევარზე მეტი გაჩერდა `[Verified]`; ზესტაფონმა 2024 წლის ოქტომბერში წარმოება 60%-ით შეამცირა და 2024 წლის ნოემბრიდან 2025 წლის მარტამდე სრულად გაჩერდა `[Verified]`.
+- **მაღალი ენერგეტიკული გაფანტვა და Mn დანაკარგი:** ზესტაფონში (`12` დამონტაჟებული `[Verified]`, `11` მუშა `[Contact]`, `808 მლნ კვტ·სთ` 2023 წლის 11 თვეში `[Verified]`) SEC მერყეობს `4.5–4.9 მგვტ·სთ/ტ` დიაპაზონში (~9% გაფანტვა).
+- **2–4-საათიანი ლაბორატორიული დაყოვნება:** ანალიზი ჩამოსხმის ციკლზე (~2.5 სთ) ბრუნდება `[Contact]`, რის გამოც შიხტის კორექცია ერთი სრული დნობით გვიანდება `[Assumption / To validate in pilot]`.
+- **არაკოორდინირებული დისპეტჩერიზაცია:** ღუმელები ერთმანეთისგან დამოუკიდებლად მუშაობენ და ვერ გადააქვთ `±5–8%` თერმული დატვირთვა და გეგმური პაუზები პიკური ტარიფებიდან `[Assumption]`.
+- **არსებული ციფრული მონაცემები არასრულად გამოიყენება:** დნობის ენერგია, წონები და ანალიზები უკვე კომპიუტერში ინახება `[Contact]`, მაგრამ არა ცოცხალი ოპტიმიზაციისთვის.
+
+### ინსაითი და რატომ ახლა
+
+გარღვევა ახალ აპარატურაში კი არა, **ღუმელის მეტალურგიისა** და **ქარხნის ენერგო-დისპეტჩერიზაციის** ერთ პროგრამულ ციკლში გაერთიანებაშია:
+- **AI დამტკიცებულია, მაგრამ მხოლოდ გიგანტებთან:** Kazchrome (აქსუ №64) და Eramet უკვე იყენებენ AI ოპტიმიზაციას `[Verified]`, თუმცა საშუალო ქარხნებს არ აქვთ შიდა R&D გუნდები.
+- **OEM მოდერნიზაცია (Tenova, ABB, Siemens) ძალიან ძვირია** და ღუმელის გაჩერებას ითხოვს `[Verified]`.
+- **რატომ ახლა:** რეგიონში დენის იმპორტის ზრდა `[Verified]`, ვარციხის ჰესის სეზონური ვარდნა `[Verified]`, დაბალი SiMn ფასები და თანამედროვე ოფლაინ ML/MILP ინსტრუმენტების ხელმისაწვდომობა 6-კვირიან დანერგვას რეალურს ხდის.
+
+### გადაწყვეტა: FurnaceMind-ის ორძრავიანი არქიტექტურა
+
+FurnaceMind არის **მხოლოდ პროგრამული, სარეკომენდაციო (human-in-the-loop)** სისტემა:
+1. **ძრავი 1 — მეტალურგიული სოფტ-სენსორი და შიხტის ოპტიმიზატორი:** ფიზიკური ბალანსი + LightGBM/XGBoost პროგნოზირებს Mn, Si, წიდის MnO და SEC მაჩვენებლებს 2–4სთ LIMS დაყოვნების გარეშე; `SciPy SLSQP` ითვლის კონკრეტულ კორექციებს (`SiMn65` და წიდის ფუძიანობის დაცვით); 30–60 წთ ადრე აფრთხილებს ფაზურ დისბალანსზე და ოპერატორს აძლევს **ქართულ და ინგლისურ** ნაბიჯ-ნაბიჯ ინსტრუქციებს.
+2. **ძრავი 2 — მრავალღუმელიანი ენერგიის დისპეტჩერი:** `PuLP MILP` ანაწილებს დატვირთვას უსაფრთხო `±5–8%` თერმულ დიაპაზონში და გადააქვს გეგმური ტექნოლოგიური პაუზები პიკური ტარიფიანი საათებიდან ვარციხის ჰესის პროგნოზის გათვალისწინებით `[Assumption]`.
+
+**პრინციპები:** ახალი აპარატურის გარეშე · PLC-ზე ჩაწერის გარეშე · ფიზიკაზე დაფუძნებული და გამჭვირვალე.
+
+### ROI მათემატიკა (ზესტაფონის მასშტაბი) `[Assumption]`
+
+| ბერკეტი | საბაზისო | სამიზნე გაუმჯობესება | წლიური ფიზიკური ეფექტი | წლიური ფინანსური ეფექტი |
+| --- | --- | --- | --- | --- |
+| **ელექტროენერგია (SEC + დისპეტჩერი)** | 700 მლნ–1 მლრდ კვტ·სთ/წ (850 მლნ საშუალო) | **3–5% შემცირება** | **25.5–42.5 მლნ კვტ·სთ/წ** | **USD 1.4–2.7M/წ** (`USD 0.055–0.065/კვტ·სთ`) |
+| **მანგანუმის ამოკრეფა** | მადანი ხარჯის 55–65%-ია `[Verified]` | **+1.0–1.5 pp Mn ამოკრეფა** | ~2,000–3,000 ტ Mn დაზოგვა | **USD 1M+/წ** `[To validate in pilot]` |
+| **ჯამური პოტენციალი** | ~USD 200M+ საოპერაციო ბაზა | ენერგია + Mn ამოკრეფა | 25.5–42.5 მლნ კვტ·სთ + Mn + CO₂ | **USD 2.4–3.7M+/წ** |
+
+### კომერციული მოდელი `[Assumption]`
+
+**6-კვირიანი პილოტი 1–2 ღუმელზე → USD 5–10k/თვე SaaS + 10–15% პირველი წლის დაზოგვის წილი** (მე-2 წლიდან მხოლოდ ფიქსირებული SaaS).
+- **კონსერვატიული სცენარი (მხოლოდ USD 1.4M/წ ენერგიის დაზოგვა):** 1-ლი წლის საფასური = USD 200–330k; ქარხანას რჩება **76–86% (USD 1.07–1.20M)** და უკუგება **2.5 თვეზე ნაკლებია**. მე-2 წლიდან ქარხანას რჩება **>91%**.
+
+### ბაზარი, TAM და GTM
+
+- **სასტარტო ბაზარი (საქართველო):** ~20 ფეროშენადნობების ქარხანა (ზესტაფონი ~80% `[Verified]`); კერძო ქარხნები დენს მთლიანად ბაზარზე ყიდულობენ.
+- **გაფართოება:** ყაზახეთი (2 მლნ ტ/წ მიზანი `[Verified]`), ინდოეთი (~5.1 მლნ ტ/წ, 40–70% დენის წილი `[Verified]`), შემდგომ უკრაინა.
+- **გლობალური TAM:** **500+ SAF ქარხანა** (`SiMn, FeMn, FeCr, FeSi`) = **USD 30–60M/წ განმეორებადი SaaS ARR** (gain-share-ის გარეშე) `[Assumption]`.
+
+### 6-კვირიანი პილოტის გეგმა და KPI-ები `[Assumption]`
+
+1. **კვირა 1–2 (აუდიტი):** მხოლოდ წაკითხვის ექსპორტი PLC/SCADA-დან და LIMS-იდან, 4.5–4.9 მგვტ·სთ/ტ გაფანტვის მიზეზების კვანტიფიკაცია.
+2. **კვირა 3–4 (Shadow რეჟიმი):** სოფტ-სენსორისა და დისპეტჩერის სიზუსტის შემოწმება ღუმელის რეჟიმში ჩარევის გარეშე.
+3. **კვირა 5–6 (სარეკომენდაციო ცდა):** 1–2 ღუმელზე ორენოვანი კოპილოტისა და პიკური პაუზების ტესტირება.
+- **კონვერსიის KPI-ები:** SEC MAE `≤ 1.5–2.0%`, `≥98%` სტანდარტში (`SiMn65`), `≥2–3%` დადასტურებული დაზოგვა, `≥70%` ცვლის ოპერატორების ჩართულობა.
+
+### უსაფრთხოება, რისკები და გუნდი
+
+- **IT/OT უსაფრთხოება:** ცალმხრივი `read-only` არხი, PLC-ზე ჩაწერის სრული არარსებობა, ქარხნის შიდა DMZ სერვერზე განთავსება და 100% ოფლაინ მუშაობა.
+- **მთავარი რისკები და მართვა:** ძველ ღუმელებზე 1-წუთიანი PLC-ს არარსებობა → მუშაობა ციფრულ დნობის ჟურნალებზე; სტრუქტურული vs მართვადი გაფანტვა → პილოტის 1–2 კვირაში ზუსტი გამიჯვნა; მეტალურგიული ავტორიტეტი → სტუ-ს პროფესორის ან ყოფილი მთავარი ტექნოლოგის ჩართვა მრჩევლად.
+- **გრანტის მოთხოვნა (`₾10,000`):** 40% read-only კონექტორები და on-prem შეფუთვა · 40% 6-კვირიანი პილოტი 1–2 ღუმელზე · 20% მეტალურგიის მრჩეველი და ვიზიტები → **6 თვეში პირველი SaaS კონტრაქტი**.
+
+სრული ტექნიკური დეტალებისა და ღუმელის ფიზიკისთვის იხილეთ [ტექნიკური გზამკვლევი](how-the-furnace-works.md).

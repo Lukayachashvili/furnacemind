@@ -1,298 +1,293 @@
-# FurnaceMind — 4-Minute Hackathon Pitch Deck & Demo Kit
+# FurnaceMind — 3-Minute Bilingual Pitch Deck & Demo Kit (`EN / KA`)
+# FurnaceMind — 3-წუთიანი ორენოვანი პიჩ-დეკი და დემო გზამკვლევი (`EN / KA`)
 
-Aligned strictly with [FurnaceMind — Business Plan (2).md](file:///Users/lukacho/Downloads/FurnaceMind%20%E2%80%94%20Business%20Plan%20%282%29.md) and [FurnaceMind — How the Furnace Works and Where We Come In (1).md](file:///Users/lukacho/Downloads/FurnaceMind%20%E2%80%94%20How%20the%20Furnace%20Works%20and%20Where%20We%20Come%20In%20%281%29.md).
+Aligned strictly with [Business Plan](docs/business-plan.md) and [How the Furnace Works](docs/how-the-furnace-works.md).  
+სრულად შეთანხმებულია [ბიზნეს გეგმასთან](docs/business-plan.md) და [ტექნიკურ გზამკვლევთან](docs/how-the-furnace-works.md).
 
-**Labels:** `\[Verified\]` published source · `\[Contact\]` Zestafoni smelter interview · `\[Industry\]` standard SAF metallurgy · `\[Assumption\]` model/commercial estimate · `\[To validate in pilot\]` plant-specific verification item.
+**Labels / ნიშნულები:** `[Verified]` published source / დადასტურებული წყარო · `[Contact]` Zestafoni smelter interview / ზესტაფონის მდნობელის ინტერვიუ · `[Industry]` standard SAF metallurgy / სტანდარტული SAF მეტალურგია · `[Assumption]` model or commercial estimate / მოდელის ან კომერციული დაშვება · `[To validate in pilot]` plant-specific verification item / პილოტში გადასამოწმებელი დეტალი.
 
 ---
 
-## Part 1: 12-Slide Pitch Deck (4:00 Total)
+## Part 1: 10-Slide Pitch Deck (`3:00` / `180 s` Total)
+## ნაწილი 1: 10-სლაიდიანი პიჩ-დეკი (ჯამში `3:00` / `180 წმ`)
 
-### Slide 1 — Hook: Cutting Smelter Power Waste With Zero Hardware
-**Timing:** 15 seconds (`0:00–0:15`)
+### Slide 1 — Hook: Cutting Smelter Power Waste With Zero Hardware / სლაიდი 1 — ჰუკი: ქარხნის ენერგიის დანაკარგის შემცირება ახალი აპარატურის გარეშე
+**Timing / დრო:** 15 seconds (`0:00–0:15`)
 
 **On-Screen Text (EN):**
-- Zestafoni burns 700 mln–1 bln kWh/yr at 4.5–4.9 MWh/t \[Contact\].
-- Industry SiMn benchmark is 3,800–4,500+ kWh/t—leaving a 9% spread \[Industry\].
-- Giants like Kazchrome and Eramet build AI furnace tools in-house \[Verified\].
-- FurnaceMind brings closed-loop furnace and energy AI to mid-size smelters.
-- Software-only, read-only, advisory—zero new hardware required.
+- Zestafoni consumes **700 mln–1 bln kWh/yr** at **4.5–4.9 MWh/t** `[Contact]`.
+- Industry SiMn benchmark is **3,800–4,500+ kWh/t** — a ~9% spread `[Industry]`.
+- Giants (Kazchrome, Eramet) build AI furnace tools in-house `[Verified]`.
+- **FurnaceMind** brings closed-loop furnace & energy AI to mid-size smelters — **software-only, read-only, zero new hardware**.
 
-**Visual / Diagram Recommendation:**
-Split hero visual: left side shows a glowing submerged arc furnace silhouette with a bold metric callout (`4.5–4.9 MWh/t` vs `3.8–4.5 MWh/t`); right side shows the FurnaceMind logo and two clean badges: `Zero Hardware` + `Advisory AI`.
+**ეკრანის ტექსტი (KA):**
+- ზესტაფონი ხარჯავს **700 მლნ–1 მლრდ კვტ·სთ/წ**-ს **4.5–4.9 მგვტ·სთ/ტ** მაჩვენებლით `[Contact]`.
+- ინდუსტრიული SiMn ნორმა **3,800–4,500+ კვტ·სთ/ტ**-ია — ~9%-იანი გაფანტვა `[Industry]`.
+- გიგანტები (Kazchrome, Eramet) AI სისტემებს შიდა რესურსით აშენებენ `[Verified]`.
+- **FurnaceMind** ქმნის დახურული ციკლის AI კოპილოტს საშუალო ქარხნებისთვის — **მხოლოდ სოფტვეარი, read-only, ახალი აპარატურის გარეშე**.
 
-**Speaker Notes (KA):**
-გამარჯობა, ჩვენ ვართ FurnaceMind. ზესტაფონის ფეროშენადნობთა ქარხანა საქართველოს უდიდესი ელექტროენერგიის მომხმარებელია — წელიწადში 700 მილიონიდან 1 მილიარდ კილოვატ-საათამდე ხარჯავს. ჩვენი ქარხნის კონტაქტის დადასტურებით, ერთსა და იმავე ღუმელებზე ენერგიის ხარჯი ტონაზე 4.5-დან 4.9 მეგავატ-საათამდე მერყეობს, მაშინ როცა ინდუსტრიული ნორმა 3,800-დან 4,500 კილოვატ-საათია. გიგანტებმა — Kazchrome-მა და Eramet-მა — უკვე დაიწყეს AI ოპტიმიზაცია საკუთარი R&D გუნდებით, მაგრამ საშუალო ქარხნებს ამის რესურსი არ აქვთ. FurnaceMind არის 100%-ით სოფტვეარ, read-only კოპილოტი, რომელიც არსებულ მონაცემებზე მუშაობს, ყოველგვარი ახალი აპარატურის გარეშე.
+**Speaker Notes (EN — ~35 words):**
+Hi, we're FurnaceMind. Zestafoni burns up to one billion kilowatt-hours a year, with furnaces spreading from 4.5 to 4.9 megawatt-hours per ton. Giants like Kazchrome build furnace AI in-house; we bring software-only, zero-hardware optimization to mid-size smelters.
+
+**სპიკერის ტექსტი (KA — ~35 სიტყვა):**
+გამარჯობა, ჩვენ ვართ FurnaceMind. ზესტაფონი წელიწადში მილიარდ კილოვატ-საათამდე ხარჯავს და ღუმელები 4.5-დან 4.9 მეგავატ-საათამდე მერყეობს. Kazchrome-ისგან განსხვავებით, საშუალო ქარხნებს შიდა AI გუნდები არ ჰყავთ — ჩვენ მათ ვაძლევთ 100%-ით სოფტვეარ კოპილოტს ახალი აპარატურის გარეშე.
 
 ---
 
-### Slide 2 — Problem: Why Regional Ferroalloy Plants Are Shutting Down
-**Timing:** 20 seconds (`0:15–0:35`)
+### Slide 2 — Problem: Why Regional Ferroalloy Plants Are Shutting Down / სლაიდი 2 — პრობლემა: რატომ ჩერდებიან რეგიონული ქარხნები
+**Timing / დრო:** 15 seconds (`0:15–0:30`)
 
 **On-Screen Text (EN):**
-- Global SiMn prices leave cost per ton as the survival margin \[Verified\].
-- Over half of Georgia's ~20 producers halted; Zestafoni paused 4 months \[Verified\].
-- Electricity reaches 15–20% (cheap), 53% (Ukraine), 40–70% (India) \[Verified\].
-- 2–4h lab lag forces reactive burden fixes one full melt late \[Assumption\].
-- 12 installed furnaces run uncoordinated against peak tariffs and Vartsikhe hydro \[Assumption\].
+- Global SiMn prices are fixed — cost per ton decides survival `[Verified]`.
+- Over half of Georgia's ~20 producers halted; Zestafoni paused 4 months `[Verified]`.
+- Power share: **15–20%** (cheap), **53%** (Ukraine), **40–70%** (India) `[Verified]`.
+- Two root losses: **2–4h LIMS lab lag** (reactive fixes one melt late) + **uncoordinated furnace power dispatch** `[Assumption]`.
 
-**Visual / Diagram Recommendation:**
-Horizontal bar chart comparing electricity share of SiMn cost across regions (`15–20%` cheap power, `53%` Zaporizhzhia, `40–70%` India), paired with a simple 2-step timeline icon showing the `2–4h LIMS delay` causing late reactive corrections.
+**ეკრანის ტექსტი (KA):**
+- SiMn-ის ფასს მსოფლიო ბაზარი ადგენს — გადარჩენას თვითღირებულება წყვეტს `[Verified]`.
+- საქართველოს ~20 ქარხნიდან ნახევარზე მეტი გაჩერდა; ზესტაფონი 4 თვით შეჩერდა `[Verified]`.
+- დენის წილი: **15–20%** (იაფი დენი), **53%** (უკრაინა), **40–70%** (ინდოეთი) `[Verified]`.
+- ორი მთავარი დანაკარგი: **2–4სთ LIMS დაყოვნება** (დაგვიანებული კორექცია) + **არაკოორდინირებული ენერგო-დისპეტჩერიზაცია** `[Assumption]`.
 
-**Speaker Notes (KA):**
-ფეროშენადნობების ფასს მსოფლიო ბაზარი ადგენს — ქარხანა ფასს ვერ ზრდის, ამიტომ გადარჩენას მხოლოდ თვითღირებულება წყვეტს. შედეგი საქართველოშიც ჩანს: დაახლოებით 20 მწარმოებლიდან ნახევარზე მეტი გაჩერდა, თავად ზესტაფონმა კი 2024 წელს წარმოება 60%-ით შეამცირა და 4 თვით სრულად გაჩერდა. პრობლემას ორი სტრუქტურული დანაკარგი ქმნის: პირველი — ლაბორატორიული ანალიზის 2–4-საათიანი დაგვიანების გამო შიხტის კორექცია რეაქტიულად, მომდევნო დნობაზე ხდება და არა ენერგიის მინიმიზაციაზე. მეორე — 12 დამონტაჟებული და 11 მოქმედი ღუმელი ცალ-ცალკე მუშაობს, საათობრივი პიკური ტარიფებისა და ვარციხის ჰესის გამომუშავების პროგნოზთან კოორდინაციის გარეშე.
+**Speaker Notes (EN — ~38 words):**
+Smelters are price-takers, so power and ore recovery decide survival. Over half of Georgia's producers halted, and Zestafoni paused four months. Two structural gaps drain margin: two-to-four-hour lab delays force late corrections, and furnaces run uncoordinated against peak tariffs.
+
+**სპიკერის ტექსტი (KA — ~36 სიტყვა):**
+ფეროშენადნობების ფასს ბაზარი ადგენს, ამიტომ გადარჩენას თვითღირებულება წყვეტს. საქართველოში ქარხნების ნახევარზე მეტი გაჩერდა. დანაკარგს ორი მიზეზი აქვს: 2–4-საათიანი ლაბორატორიული დაყოვნება და ღუმელების მუშაობა პიკურ ტარიფებთან კოორდინაციის გარეშე.
 
 ---
 
-### Slide 3 — Insight: Closing the Loop Between Metallurgy and Power
-**Timing:** 15 seconds (`0:35–0:50`)
+### Slide 3 — Insight & Solution: Two Coupled Software Engines / სლაიდი 3 — ინსაითი და გადაწყვეტა: ორი დაკავშირებული სოფტვეარ ძრავი
+**Timing / დრო:** 20 seconds (`0:30–0:50`)
 
 **On-Screen Text (EN):**
-- Zestafoni already logs melt weights, power, and lab results digitally \[Contact\].
-- Plant formulas target grade, not minimum kWh/t or slag MnO \[Assumption\].
-- Generic energy software ignores submerged arc furnace chemistry and thermal limits.
-- OEM retrofits (Tenova, ABB, Siemens) demand heavy CAPEX and downtime \[Verified\].
-- Coupling metallurgical soft-sensing with fleet power dispatch unlocks compounding savings.
+- Plants already store melt weights, power, and lab results digitally `[Contact]` — no new sensors needed.
+- **Engine 1 — Soft-Sensor & Burden Optimizer:** Predicts SEC, Si, Mn, and slag MnO *before* lab return; issues 15–30 min setpoints + 30–60 min alerts + English/Georgian operator actions.
+- **Engine 2 — Multi-Furnace Energy Orchestrator:** Shifts flexible `±5–8%` thermal load and planned pauses off peak tariffs around Vartsikhe HPP `[Assumption]`.
 
-**Visual / Diagram Recommendation:**
-Two overlapping circles (Venn diagram): left circle = `Furnace Metallurgy (Grade + Slag MnO + SEC)`, right circle = `Plant Energy Dispatch (Vartsikhe HPP + Peak Tariffs)`, intersection highlighted as `FurnaceMind Closed-Loop Copilot`.
+**ეკრანის ტექსტი (KA):**
+- ქარხანა უკვე ინახავს დნობის წონებს, ენერგიასა და ლაბორატორიულ ანალიზებს ციფრულად `[Contact]` — ახალი სენსორები არ სჭირდება.
+- **ძრავი 1 — სოფტ-სენსორი და შიხტის ოპტიმიზატორი:** ლაბორატორიამდე პროგნოზირებს SEC-ს, Si/Mn-ს და წიდის MnO-ს; გასცემს 15–30 წთ რეცეპტებს, 30–60 წთ გაფრთხილებებს და ქართულ/ინგლისურ ინსტრუქციებს.
+- **ძრავი 2 — ენერგიის დისპეტჩერი:** ანაწილებს `±5–8%` თერმულ დატვირთვას და გეგმურ პაუზებს პიკური ტარიფებიდან ვარციხის ჰესის გათვალისწინებით `[Assumption]`.
 
-**Speaker Notes (KA):**
-მთავარი აღმოჩენა ის არის, რომ ქარხანას ახალი სენსორები არ სჭირდება. ჩვენმა კონტაქტმა ზესტაფონში დაადასტურა, რომ თითოეული დნობის ენერგია, წონები და ლაბორატორიული ანალიზები უკვე კომპიუტერში ინახება, უბრალოდ გადაწყვეტილებების ოპტიმიზაციისთვის არ გამოიყენება. დღეს ტექნოლოგების ფორმულები ფიქსირებული კოეფიციენტებით მუშაობს და მხოლოდ მარკის დაცვას უმიზნებს, ხოლო ზოგადი ენერგო-პლატფორმები ღუმელის ქიმიასა და თერმულ შეზღუდვებს ვერ ითვალისწინებენ. Tenova-ს, ABB-სა და Siemens-ის აპარატურული მოდერნიზაცია კი მილიონები ღირს. ჩვენი ინსაითია მეტალურგიის და ენერგო-დისპეტჩერიზაციის ერთ სოფტვეარ ციკლში გაერთიანება.
+**Speaker Notes (EN — ~48 words):**
+Zestafoni already logs power, weights, and assays digitally — no sensors required. FurnaceMind couples two advisory engines on that data: Engine 1 predicts chemistry and SEC before the lab returns, giving concrete burden setpoints and step-by-step actions; Engine 2 shifts flexible load and planned pauses out of peak tariffs.
+
+**სპიკერის ტექსტი (KA — ~44 სიტყვა):**
+ზესტაფონი მონაცემებს უკვე ციფრულად ინახავს, ამიტომ ახალი სენსორები საჭირო არაა. FurnaceMind აერთიანებს ორ ძრავს: პირველი ლაბორატორიამდე პროგნოზირებს SEC-ს და ქიმიას, გასცემს შიხტის კორექციებს და კონკრეტულ მოქმედებებს; მეორე კი დატვირთვასა და პაუზებს პიკური საათებიდან გადააქვს.
 
 ---
 
-### Slide 4 — Solution: FurnaceMind's Two Software-Only Engines
-**Timing:** 20 seconds (`0:50–1:10`)
+### Slide 4 — Live Demo: Bilingual Industrial Control Room / სლაიდი 4 — ცოცხალი დემო: ორენოვანი სამართავი პანელი
+**Timing / დრო:** 45 seconds (`0:50–1:35`)
 
 **On-Screen Text (EN):**
-- Engine 1: Physics-informed ML predicts Si, Mn, slag MnO, SEC pre-lab.
-- 15–30 min setpoints: +18 kg coke, −12 kg quartzite, tap 14.
-- Warns of phase imbalance or collapse 30–60 min ahead \[Assumption\].
-- Engine 2: Schedules 12 furnaces within ±5–8% thermal band \[Assumption\].
-- Aligns planned electrode pauses with peak tariffs and Vartsikhe hydro forecast.
+- **Disclosure:** Physics simulator calibrated to Zestafoni actuals (`4.5–4.9 MWh/t`) `[Contact] / [Assumption]`.
+- **5-Furnace View (`01`–`05`):** All 4 states at a glance (**Optimal**, **Watch**, **Alert**, **Reserve**); click one or several furnaces simultaneously.
+- **Instant `EN | ქარ` Switch:** Full English & Georgian UI, advisories, and **"What To Do"** checklists with zero layout shift.
+- **Dispatch & What-If Tabs:** Live 24h MILP tariff dispatch + crisis simulation (`kWh`, `USD`, `CO₂`).
 
-**Visual / Diagram Recommendation:**
-Clean 2-column architectural card: Left card (`Engine 1: Metallurgical Soft-Sensor & Burden Optimizer`) showing a concrete operator setpoint pill (`+18 kg coke · −12 kg quartzite · Tap 14`) + Georgian copilot icon; Right card (`Engine 2: Multi-Furnace Energy Orchestrator`) showing a 24h tariff curve with shifted furnace pauses.
+**ეკრანის ტექსტი (KA):**
+- **გამჭვირვალობა:** ზესტაფონის მაჩვენებლებზე კალიბრირებული ფიზიკური სიმულატორი (`4.5–4.9 მგვტ·სთ/ტ`) `[Contact] / [Assumption]`.
+- **5 ღუმელის პანელი (`01`–`05`):** ოთხივე მდგომარეობა ერთ ხედში (**ოპტიმალური**, **დაკვირვება**, **განგაში**, **რეზერვი**); შესაძლებელია რამდენიმე ღუმელის ერთდროულად გახსნა.
+- **მყისიერი `EN | ქარ` გადართვა:** სრული ორენოვანი ინტერფეისი და **„რა უნდა გაკეთდეს“** ინსტრუქციები განლაგების ცვლილების გარეშე.
+- **განრიგი და სიმულატორი:** 24სთ MILP ოპტიმიზაცია და კრიზისის სიმულაცია (`კვტ·სთ`, `USD`, `CO₂`).
 
-**Speaker Notes (KA):**
-FurnaceMind შედგება ორი დაკავშირებული ძრავისგან და მუშაობს მკაცრად advisory, human-in-the-loop რეჟიმში — ოპერატორი ყოველთვის თავად იღებს გადაწყვეტილებას. პირველი ძრავა — Metallurgical Soft-Sensor & Burden Optimizer — ფიზიკის ბალანსსა და LightGBM მოდელს აერთიანებს: ის ლაბორატორიული პასუხის მოსვლამდე პროგნოზირებს Si-ს, Mn-ს, წიდაში MnO დანაკარგსა და კუთრ ენერგომოხმარებას, ყოველ 15–30 წუთში აძლევს კონკრეტულ რეკომენდაციას, მაგალითად +18 კგ კოქსი, −12 კგ კვარციტი, ტრანსფორმატორის მე-14 საფეხური, და 30–60 წუთით ადრე აფრთხილებს ფაზურ დისბალანსზე. მეორე ძრავა — Multi-Furnace Energy Orchestrator — 12 ღუმელის დატვირთვას უსაფრთხო ±5–8% თერმულ დიაპაზონში ანაწილებს და გეგმიურ პაუზებს პიკურ ტარიფიან საათებს ამთხვევს.
+**Speaker Notes (EN — ~95 words, while driving live UI):**
+Here is our live offline app, calibrated to Zestafoni's real 4.5–4.9 MWh/t range. At the top are five numbered furnaces showing every operational state — Optimal, Watch, Alert, and Reserve — and we can switch instantly between English and Georgian without shifting the layout. Let's click Alert unit 04 and Watch unit 03 together: you see 3-phase currents, Soft-Sensor SEC predicting hours ahead of the blue delayed lab dots, exact burden and tap deltas, and a clear "What To Do" checklist for the operator. Switching to Dispatch and Simulator shows peak-tariff pause shifting and instant crisis savings.
+
+**სპიკერის ტექსტი (KA — ~88 სიტყვა, ცოცხალი დემოს პარალელურად):**
+აი ჩვენი ოფლაინ აპლიკაცია, კალიბრირებული ზესტაფონის 4.5–4.9 მგვტ·სთ/ტ მაჩვენებელზე. ზემოთ ხედავთ 5 დანომრილ ღუმელს ოთხივე მდგომარეობით — ოპტიმალური, დაკვირვება, განგაში და რეზერვი — და შეგიძლიათ მყისიერად გადართოთ ქართულსა და ინგლისურს შორის. გავხსნათ ერთდროულად განგაშის 04 და დაკვირვების 03: ჩანს 3-ფაზა დენები, ლაბორატორიამდელი SEC პროგნოზი, შიხტის კონკრეტული კორექცია და „რა უნდა გაკეთდეს“ ნაბიჯები. განრიგისა და სიმულატორის ჩანართებში კი მყისიერად ჩანს პიკური ტარიფების დაზოგვა და კრიზისის ეფექტი.
 
 ---
 
-### Slide 5 — Live Demo: 48-Hour MVP on Calibrated 12-Furnace Plant
-**Timing:** 60 seconds (`1:10–2:10`)
+### Slide 5 — Architecture & Read-Only OT Security / სლაიდი 5 — არქიტექტურა და OT უსაფრთხოება
+**Timing / დრო:** 15 seconds (`1:35–1:50`)
 
 **On-Screen Text (EN):**
-- Disclosure: 12-furnace physics simulator calibrated to Zestafoni actuals \[Contact\].
-- Control Tower: 12 furnaces, live SEC, efficiency score, 30–60 min alerts.
-- Deep-Dive: gradient-boosted soft-sensor, SciPy SiMn65/basicity optimizer, Georgian offline copilot.
-- 24h Dispatcher: PuLP shifts ±5–8% load and pauses off peak tariffs.
-- What-If Crisis Simulator: live before/after kWh, USD, and CO₂ impact.
+- Unidirectional **read-only OT boundary** (OPC UA, Modbus, SQL/CSV) — **zero PLC write-back**.
+- Graceful fallback to existing digital per-melt logs on older furnaces `[Contact]`.
+- Deploys **on-premise in plant DMZ** — proprietary recipes never leave the factory.
+- Stack: Python/FastAPI, LightGBM/sklearn, SciPy SLSQP, PuLP MILP, Next.js, SQLite; 100% offline-capable.
 
-**Visual / Diagram Recommendation:**
-Live switch to browser (`Next.js` web app running locally) — fallback backup slide shows a 2×2 grid of high-res screenshots of all 4 screens (Control Tower, Furnace Deep-Dive with Georgian Copilot, 24h Load Dispatcher, What-If Crisis Simulator).
+**ეკრანის ტექსტი (KA):**
+- ცალმხრივი **მხოლოდ წაკითხვის OT საზღვარი** (OPC UA, Modbus, SQL/CSV) — **PLC-ზე ჩაწერის გარეშე**.
+- ძველ ღუმელებზე მუშაობს არსებულ ციფრულ დნობის ჟურნალებზე `[Contact]`.
+- განთავსდება **ქარხნის შიდა DMZ სერვერზე** — საიდუმლო რეცეპტები ქარხნიდან არ გადის.
+- ტექნოლოგიები: Python/FastAPI, LightGBM/sklearn, SciPy, PuLP, Next.js, SQLite; 100% ოფლაინ მუშაობა.
 
-**Speaker Notes (KA):**
-გადავიდეთ ცოცხალ დემოზე. წინასწარ გულწრფელად აღვნიშნავთ: რადგან ღუმელების დნობის საჯარო მონაცემები არ არსებობს, ეს არის ფიზიკაზე დაფუძნებული 12-ღუმელიანი სიმულატორი, დაკალიბრებული ზესტაფონის რეალურ მაჩვენებლებზე — 4.5–4.9 მეგავატ-საათი ტონაზე და 8–9 ტონა ლითონი გამოშვებაზე. პირველ ეკრანზე ხედავთ Control Tower-ს: 12-ვე ღუმელის SEC-ს და F-04-ზე ფაზური დისბალანსის 30–60-წუთით წინასწარ გაფრთხილებას. F-04-ის ბარათზე დაჭერით გრადიენტული ბუსტინგის სოფტ-სენსორი ლაბორატორიამდე აჩვენებს MnO დანაკარგს, SciPy ითვლის ოპტიმალურ შიხტას SiMn65 მარკისა და წიდის ფუძიანობის დაცვით, ხოლო ქართული კოპილოტი ოპერატორს გასაგებად უხსნის მიზეზს. 24-საათიან დისპეტჩერში PuLP პიკური ტარიფებიდან გადააქვს დატვირთვა და პაუზები, ხოლო What-If სიმულატორში ვარციხის წყლის ვარდნისას მყისიერად ჩანს დაზოგილი kWh, დოლარი და CO₂.
+**Speaker Notes (EN — ~35 words):**
+Safety comes first in heavy industry. FurnaceMind sits behind a strict unidirectional read-only boundary — zero PLC write-back, human operators approve every action, and the entire stack runs on-premise inside the plant DMZ so recipes never leave the site.
+
+**სპიკერის ტექსტი (KA — ~34 სიტყვა):**
+ინდუსტრიაში უსაფრთხოება მთავარია. FurnaceMind მუშაობს მხოლოდ წაკითხვის არხით — PLC-ზე ჩაწერა არ არსებობს, ყველა გადაწყვეტილებას ოპერატორი იღებს, სისტემა კი ქარხნის შიდა სერვერზე დგას, რათა რეცეპტებმა ქარხანა არ დატოვოს.
 
 ---
 
-### Slide 6 — Architecture, Data Flow & OT Security
-**Timing:** 15 seconds (`2:10–2:25`)
+### Slide 6 — ROI Math: Zestafoni-Scale Impact `[Assumption]` / სლაიდი 6 — ROI მათემატიკა: ზესტაფონის მასშტაბის ეფექტი `[Assumption]`
+**Timing / დრო:** 15 seconds (`1:50–2:05`)
 
 **On-Screen Text (EN):**
-- Inputs: PLC/SCADA 1-min telemetry, 2–4h LIMS, hourly tariffs, Vartsikhe forecast.
-- Read-only OT boundary (OPC UA, Modbus, SQL/CSV); zero PLC write-back.
-- Graceful fallback to per-melt digital logs on older furnaces \[Contact\].
-- On-premise DMZ deployment keeps raw recipes inside the factory perimeter.
-- Stack: Python/FastAPI, LightGBM (sklearn fallback), SciPy, PuLP, Next.js, SQLite; optional Gemini.
+- Baseline: **700 mln–1 bln kWh/yr** (850 mln mid-point; 808M in 11M 2023 `[Verified]`).
+- **3–5% energy cut** = **25.5–42.5 mln kWh/yr** → **USD 1.4–2.7M/yr** at `USD 0.055–0.065/kWh` `[Assumption]`.
+- **+1–1.5% Mn recovery** = **USD 1M+/yr** additional raw-material savings `[To validate in pilot]`.
+- Value via avoided winter peak imports, freed Vartsikhe hydro, or direct cash for grid-buying plants.
 
-**Visual / Diagram Recommendation:**
-Left-to-right system block diagram with a bold red vertical dashed line labeled `Unidirectional Read-Only OT Boundary (Zero PLC Write-Back)` between Plant OT (`PLC/SCADA + LIMS + Tariffs`) and FurnaceMind On-Prem Appliance (`FastAPI + Engine 1 + Engine 2 + SQLite → Next.js Operator UI`).
+**ეკრანის ტექსტი (KA):**
+- საბაზისო მოხმარება: **700 მლნ–1 მლრდ კვტ·სთ/წ** (850 მლნ საშუალო; 808 მლნ 2023-ის 11 თვეში `[Verified]`).
+- **3–5% დაზოგვა** = **25.5–42.5 მლნ კვტ·სთ/წ** → **USD 1.4–2.7M/წ** `USD 0.055–0.065/კვტ·სთ` ტარიფზე `[Assumption]`.
+- **+1–1.5% Mn ამოკრეფა** = დამატებით **USD 1M+/წ** მადნის დაზოგვა `[To validate in pilot]`.
+- ეფექტი: ზამთრის ძვირი იმპორტის შემცირება, ჰესის ენერგიის გამოთავისუფლება ან პირდაპირი ქეში.
 
-**Speaker Notes (KA):**
-ინდუსტრიულ ქარხნებში უსაფრთხოება პირველი კითხვაა, ამიტომ არქიტექტურა თავიდანვე მკაცრად read-only პრინციპით ავაწყვეთ. FurnaceMind არსებული PLC/SCADA, LIMS და საათობრივი ტარიფების მონაცემებს იღებს ცალმხრივი OPC UA, Modbus ან SQL/CSV არხით — PLC-ზე უკუჩაწერის არანაირი ფუნქცია არ არსებობს, სოფტვეარი ღუმელს ავტონომიურად არასდროს მართავს. ძველ ღუმელებზე, სადაც 1-წუთიანი ტელემეტრია არ არის, სისტემა უპრობლემოდ მუშაობს უკვე დადასტურებულ დნობის კომპიუტერულ ჟურნალებზე. მთელი ბექენდი Docker-ით ქარხნის შიდა DMZ სერვერზე განთავსდება, რათა საიდუმლო რეცეპტებმა ქარხნის პერიმეტრი არ დატოვოს.
+**Speaker Notes (EN — ~36 words):**
+On Zestafoni's 850-million kilowatt-hour midpoint, a 3 to 5 percent energy cut saves 1.4 to 2.7 million dollars a year, plus over one million dollars from higher manganese recovery — cutting winter peak imports or converting directly to cash.
+
+**სპიკერის ტექსტი (KA — ~34 სიტყვა):**
+ზესტაფონის 850 მილიონიან ბაზაზე 3–5%-იანი დაზოგვა წელიწადში 1.4–2.7 მილიონი დოლარია, პლუს 1 მილიონ დოლარზე მეტი მანგანუმის ამოკრეფით — ეს ზამთრის იმპორტს ამცირებს, კერძო ქარხნებისთვის კი პირდაპირი მოგებაა.
 
 ---
 
-### Slide 7 — ROI Math: Zestafoni-Scale Value \[Assumption\]
-**Timing:** 20 seconds (`2:25–2:45`)
+### Slide 7 — Market & TAM: 500+ Ferroalloy Plants Globally / სლაიდი 7 — ბაზარი და TAM: 500+ ქარხანა გლობალურად
+**Timing / დრო:** 13 seconds (`2:05–2:18`)
 
 **On-Screen Text (EN):**
-- Baseline: 700 mln–1 bln kWh/yr (850 mln mid-point) \[Verified\]/\[Assumption\].
-- 3–5% energy cut saves 25.5–42.5 mln kWh/yr \[Assumption\].
-- At USD 0.055–0.065/kWh weighted tariff: USD 1.4–2.7M/yr \[Assumption\].
-- +1–1.5% Mn recovery adds USD 1M+/yr \[To validate in pilot\].
-- Value via avoided winter peak imports, freed hydro, or direct cash.
+- **Beachhead:** Georgia's ~20 ferroalloy producers (Zestafoni ≈ 80% of output) `[Verified]`.
+- **Expansion:** Kazakhstan (2 Mt/yr target) and India (5.1 Mt/yr, 40–70% power cost) `[Verified]`.
+- **Global TAM:** **500+ SAF plants** (`SiMn, FeMn, FeCr, FeSi`) = **USD 30–60M/yr recurring SaaS ARR** `[Assumption]`.
+- Same platform across alloys — only the chemistry module swaps.
 
-**Visual / Diagram Recommendation:**
-Waterfall chart from `850 mln kWh/yr Baseline` → `Engine 1 + Engine 2 Energy Cut (3–5% = USD 1.4–2.7M/yr)` + `Engine 1 Mn Recovery (+1–1.5% = USD 1M+/yr)` = `USD 2.4–3.7M+/yr Total Potential [Assumption]`.
+**ეკრანის ტექსტი (KA):**
+- **სასტარტო ბაზარი:** საქართველოს ~20 მწარმოებელი (ზესტაფონი ≈ წარმოების 80%) `[Verified]`.
+- **გაფართოება:** ყაზახეთი (2 მლნ ტ/წ მიზანი) და ინდოეთი (5.1 მლნ ტ/წ, 40–70% დენის წილი) `[Verified]`.
+- **გლობალური TAM:** **500+ SAF ქარხანა** (`SiMn, FeMn, FeCr, FeSi`) = **USD 30–60M/წ SaaS ARR** `[Assumption]`.
+- ერთი პლატფორმა ყველა შენადნობისთვის — იცვლება მხოლოდ ქიმიის მოდული.
 
-**Speaker Notes (KA):**
-ეკონომიკური მათემატიკა გამჭვირვალეა და ყველა დაშვება მკაფიოდ გვაქვს მონიშნული. ზესტაფონის წლიური ენერგომოხმარება 700 მილიონიდან 1 მილიარდ კილოვატ-საათამდეა — 2023 წლის 11 თვეში ოფიციალურად 808 მილიონი დაფიქსირდა. 850 მილიონის საშუალო ბაზაზე 3-დან 5%-მდე დაზოგვა წელიწადში 25.5-დან 42.5 მილიონ კილოვატ-საათს უდრის, რაც 0.055–0.065 დოლარიან შეწონილ ტარიფზე წელიწადში 1.4-დან 2.7 მილიონ დოლარამდეა. ამას ემატება წიდაში დაკარგული მანგანუმის 1–1.5%-ით შემცირება — დამატებით 1 მილიონ დოლარზე მეტი, რასაც პილოტში გადავამოწმებთ. ზესტაფონისთვის ეს ზამთრის ძვირი იმპორტის შემცირება და ვარციხის ჰესის ენერგიის გასაყიდად გამოთავისუფლებაა, ხოლო ბაზარზე დენის მყიდველი ქარხნებისთვის — პირდაპირი ქეში.
+**Speaker Notes (EN — ~32 words):**
+We start across Georgia's twenty producers, then scale to Kazakhstan and India where electricity hits 40 to 70 percent of cost. Five hundred submerged arc plants globally represent 30 to 60 million dollars in recurring SaaS ARR.
+
+**სპიკერის ტექსტი (KA — ~30 სიტყვა):**
+ვიწყებთ საქართველოს 20 ქარხნით და ვფართოვდებით ყაზახეთსა და ინდოეთში, სადაც დენი ხარჯის 40–70%-ია. გლობალურად 500-ზე მეტი ქარხანა 30–60 მილიონ დოლარიან განმეორებად SaaS ბაზარს ქმნის.
 
 ---
 
-### Slide 8 — Market & TAM: 500+ Ferroalloy Plants Globally
-**Timing:** 15 seconds (`2:45–3:00`)
+### Slide 8 — Business Model: Risk-Reversed Hybrid Pricing `[Assumption]` / სლაიდი 8 — ბიზნეს მოდელი: რისკისგან დაზღვეული ფასწარმოქმნა `[Assumption]`
+**Timing / დრო:** 14 seconds (`2:18–2:32`)
 
 **On-Screen Text (EN):**
-- Global TAM: 500+ ferroalloy plants (SiMn, FeMn, FeCr, FeSi) \[Assumption\].
-- Recurring SaaS potential: USD 30–60M/yr ARR, excluding Year-1 gain-share \[Assumption\].
-- Beachhead: Georgia's ~20 producers; Zestafoni makes ~80% of output \[Verified\].
-- Expansion: Kazakhstan (2 Mt/yr target) and India (5.1 Mt/yr) \[Verified\].
-- Same SAF platform across alloys; only the chemistry module swaps.
+- **Step 1:** 6-week read-only pilot on 1–2 furnaces (zero upfront CAPEX).
+- **Step 2 (Year 1):** **USD 5–10k/mo SaaS** + **10–15% gain-share** on verified savings (M&V baseline).
+- **Step 3 (Year 2+):** Pure SaaS (**USD 5–10k/mo**, <5% of savings, no attribution disputes).
+- Conservative payback: **under 2.5 months**; plant keeps **76–86%** in Year 1.
 
-**Visual / Diagram Recommendation:**
-Concentric regional expansion map highlighting `Georgia (~20 plants)` → `Kazakhstan (FeCr/SiMn)` & `India (5.1 Mt/yr, 40–70% power cost)` → `Global 500+ Plants (SiMn, FeMn, FeCr, FeSi)`, with `USD 30–60M/yr SaaS ARR` callout.
+**ეკრანის ტექსტი (KA):**
+- **ეტაპი 1:** 6-კვირიანი read-only პილოტი 1–2 ღუმელზე (წინასწარი CAPEX-ის გარეშე).
+- **ეტაპი 2 (წელი 1):** **USD 5–10k/თვე SaaS** + დადასტურებული დაზოგვის **10–15% gain-share**.
+- **ეტაპი 3 (წელი 2+):** მხოლოდ ფიქსირებული SaaS (**USD 5–10k/თვე**, დაზოგვის <5%).
+- კონსერვატიული უკუგება: **2.5 თვეზე ნაკლები**; ქარხანას პირველ წელს **76–86%** რჩება.
 
-**Speaker Notes (KA):**
-ჩვენი სასტარტო ბაზარი საქართველოა — დაახლოებით 20 ფეროშენადნობების მწარმოებელი, სადაც ზესტაფონი წარმოების 80%-ს იკავებს, ხოლო მცირე ქარხნები დენს მთლიანად ბაზარზე ყიდულობენ. მაგრამ იგივე მადან-თერმული ღუმელების პლატფორმა მხოლოდ ქიმიის მოდულის შეცვლით მუშაობს SiMn, FeMn, FeCr და FeSi ქარხნებზე. მეორე ეტაპზე ვფართოვდებით ყაზახეთში, სადაც რუსულენოვანი კოპილოტი და პოსტსაბჭოთა პრაქტიკა გვეხმარება, და ინდოეთში, სადაც 5.1 მილიონი ტონა სიმძლავრე და 40–70%-იანი ელექტროენერგიის წილია. გლობალურად 500-ზე მეტი ქარხანა მხოლოდ საბაზისო SaaS-ით წელიწადში 30–60 მილიონი დოლარის განმეორებად ბაზარს ქმნის.
+**Speaker Notes (EN — ~34 words):**
+To remove buyer risk, we start with a six-week read-only pilot on one to two furnaces, then convert to 5 to 10 thousand dollars monthly SaaS plus 10 to 15 percent Year-1 gain-share — paying back in under three months.
+
+**სპიკერის ტექსტი (KA — ~32 სიტყვა):**
+ქარხნის რისკის მოსახსნელად ვიწყებთ 6-კვირიანი პილოტით 1–2 ღუმელზე, შემდეგ კი გადავდივართ 5–10 ათასდოლარიან თვიურ SaaS-ზე პლუს პირველი წლის დაზოგვის 10–15% წილზე — უკუგება 2.5 თვეზე ნაკლებია.
 
 ---
 
-### Slide 9 — Business Model: Risk-Reversed Hybrid Pricing \[Assumption\]
-**Timing:** 15 seconds (`3:00–3:15`)
+### Slide 9 — Competition & Defensible Moat / სლაიდი 9 — კონკურენცია და უპირატესობა
+**Timing / დრო:** 13 seconds (`2:32–2:45`)
 
 **On-Screen Text (EN):**
-- Step 1: 6-week read-only pilot on 1–2 furnaces (no upfront CAPEX).
-- Step 2: USD 5–10k/month SaaS (USD 60–120k/yr) across full plant.
-- Step 3: 10–15% gain-share on verified Year-1 savings (M&V baseline).
-- Year 2+: Pure SaaS (<5% of annual savings, zero attribution disputes).
-- Conservative case: plant keeps 76–86% Year-1 savings; payback under 2.5 months.
+- In-house R&D (Kazchrome) & integrators (Probayes) exclude mid-size plants `[Verified]`.
+- Hardware OEMs (Tenova, ABB, Siemens): heavy CAPEX & furnace downtime `[Verified]`.
+- ExtractMet (India): single-alloy FeCr focus, no multi-furnace tariff dispatch `[Verified]`.
+- **Our Moat:** Coupled metallurgy + 24h tariff orchestrator, physics-grounded SAF core, and **bilingual English/Georgian** operator UX.
 
-**Visual / Diagram Recommendation:**
-3-stage horizontal commercial funnel (`6-Week Pilot: 1–2 Furnaces` → `Year 1: USD 5–10k/mo + 10–15% Gain-Share` → `Year 2+: Pure SaaS USD 5–10k/mo`) with a visual split bar showing `Plant Keeps 76–86% in Yr 1 / >91% in Yr 2+`.
+**ეკრანის ტექსტი (KA):**
+- შიდა R&D (Kazchrome) და ინტეგრატორები (Probayes) მიუწვდომელია საშუალო ქარხნებისთვის `[Verified]`.
+- OEM-ები (Tenova, ABB, Siemens): მაღალი CAPEX და ღუმელის გაჩერება `[Verified]`.
+- ExtractMet (ინდოეთი): მხოლოდ FeCr, ენერგო-დისპეტჩერის გარეშე `[Verified]`.
+- **ჩვენი უპირატესობა:** მეტალურგიის + 24სთ ტარიფული დისპეტჩერის წყვილი, SAF ფიზიკა და **ორენოვანი ქართული/ინგლისური** ოპერატორის ინტერფეისი.
 
-**Speaker Notes (KA):**
-კომერციული მოდელი აგებულია ქარხნის რისკის მოსახსნელად და მარტივი ბიუჯეტირებისთვის. ვიწყებთ 6-კვირიანი read-only პილოტით 1–2 ღუმელზე, წინასწარ შეთანხმებული მონაცემთა გაზიარების ხელშეკრულებითა და შიდა სპონსორით. წარმატებული პილოტის შემდეგ ქარხანა გადადის ჰიბრიდულ მოდელზე: 5–10 ათასი დოლარი თვეში SaaS ლიცენზია პლუს პირველი წლის დადასტურებული დაზოგვის 10–15% gain-share, რაც ინტერესებს სრულად ათანხმებს. მეორე წლიდან რჩება მხოლოდ ფიქსირებული SaaS, რათა აღარ იყოს წლიდან წლამდე დაზოგვის ატრიბუციაზე დავა. კონსერვატიული 1.4 მილიონიანი დაზოგვის პირობებშიც ქარხანას პირველ წელს 76–86% რჩება და ინვესტიციას 2.5 თვეზე ნაკლებში იღებს.
+**Speaker Notes (EN — ~32 words):**
+Hardware OEMs demand millions and downtime; custom integrators take a year; single-alloy tools ignore peak tariffs. FurnaceMind is the only six-week software copilot coupling SAF metallurgy with multi-furnace energy dispatch in both English and Georgian.
+
+**სპიკერის ტექსტი (KA — ~30 სიტყვა):**
+OEM-ები მილიონებსა და ღუმელის გაჩერებას ითხოვენ, ინტეგრატორები — ერთ წელს. FurnaceMind ერთადერთი 6-კვირიანი სოფტვეარ კოპილოტია, რომელიც აერთიანებს მეტალურგიას, ენერგო-დისპეტჩერიზაციას და ორენოვან ქართულ/ინგლისურ ოპერატორის მხარდაჭერას.
 
 ---
 
-### Slide 10 — Competition & Defensible Moat
-**Timing:** 15 seconds (`3:15–3:30`)
+### Slide 10 — Validation, 6-Week Pilot, Team & Ask / სლაიდი 10 — ვალიდაცია, 6-კვირიანი პილოტი, გუნდი და მოთხოვნა
+**Timing / დრო:** 15 seconds (`2:45–3:00`)
 
 **On-Screen Text (EN):**
-- In-house R&D (Kazchrome) and integrators (Probayes) exclude mid-size plants \[Verified\].
-- Hardware OEMs (Tenova AutoFurn, ABB, Siemens): high CAPEX, furnace downtime \[Verified\].
-- ExtractMet (India): single-alloy FeCr focus, no multi-furnace tariff dispatch \[Verified\].
-- Moat 1: Coupled metallurgical soft-sensor + 12-furnace peak-tariff orchestrator.
-- Moat 2: Embedded SAF physics, Georgian/Russian LLM copilot, cross-plant benchmarks.
+- **Validated:** 11 active furnaces, `4.5–4.9 MWh/t` spread, digital melt logs `[Contact]`.
+- **6-Week Pilot:** Wks 1–2 Read-Only Audit → Wks 3–4 Shadow Mode → Wks 5–6 Advisory Trial (KPIs: SEC MAE ≤2%, ≥98% in-spec, ≥2–3% saving) `[Assumption]`.
+- **Team:** ML/optimization & full-stack engineers + Zestafoni shop-floor access; onboarding named Metallurgy Advisor (GTU / ex-chief technologist).
+- **Ask: ₾10,000 grant** (40% connectors/on-prem, 40% pilot delivery, 20% advisor/travel) → first SaaS contract in 6 months.
 
-**Visual / Diagram Recommendation:**
-2×2 positioning matrix: X-axis = `Deployment Speed & Cost (Heavy CAPEX/Months → Software-Only/6 Weeks)`, Y-axis = `Scope (Single-Layer → Closed-Loop Metallurgy + Power Dispatch)`. FurnaceMind sits alone in top-right; Tenova/ABB bottom-left; Probayes/Kazchrome top-left; Excel bottom-right.
+**ეკრანის ტექსტი (KA):**
+- **დადასტურებულია:** 11 მოქმედი ღუმელი, `4.5–4.9 მგვტ·სთ/ტ` გაფანტვა, ციფრული ჟურნალები `[Contact]`.
+- **6-კვირიანი პილოტი:** კვირა 1–2 აუდიტი → კვირა 3–4 Shadow რეჟიმი → კვირა 5–6 სარეკომენდაციო ცდა (KPI: SEC MAE ≤2%, ≥98% მარკა, ≥2–3% დაზოგვა) `[Assumption]`.
+- **გუნდი:** ML/ოპტიმიზაციის და full-stack ინჟინრები + ზესტაფონთან პირდაპირი კავშირი; ემატება მეტალურგიის მრჩეველი (სტუ / ყოფილი მთავარი ტექნოლოგი).
+- **მოთხოვნა: ₾10,000 გრანტი** (40% კონექტორები/on-prem, 40% პილოტი, 20% მრჩეველი/ვიზიტები) → პირველი SaaS კონტრაქტი 6 თვეში.
 
-**Speaker Notes (KA):**
-დღეს ბაზარზე ოთხი ალტერნატივაა და არც ერთი არ ფარავს საშუალო ქარხნებს. Kazchrome-ის მსგავსად შიდა AI გუნდის აწყობა ან Probayes-ისა და Rubius-ის შეკვეთა ძალიან ძვირი და ხანგრძლივია. Tenova AutoFurn, ABB და Siemens აპარატურულ მოდერნიზაციასა და ღუმელის გაჩერებას ითხოვენ. ინდური ExtractMet კი ფეროქრომზე ფოკუსირდება და არ აქვს 12-ღუმელიანი ტარიფული დისპეტჩერი. ჩვენი მთავარი ბარიერი სამი რამეა: მეტალურგიისა და ენერგო-ორკესტრაციის დახურული წყვილი, ჩაშენებული SAF ფიზიკა ქართული და რუსული ოპერატორის კოპილოტით, და მრავალქარხნიანი ბენჩმარკინგის მონაცემები.
+**Speaker Notes (EN — ~38 words):**
+Field interviews at Zestafoni confirmed the spread and digital logs. We're asking for a 10,000 GEL grant to run our 6-week read-only pilot with a named metallurgy advisor and sign our first SaaS contract within six months. Thank you!
 
----
-
-### Slide 11 — Validation & 6-Week Pilot Plan
-**Timing:** 15 seconds (`3:30–3:45`)
-
-**On-Screen Text (EN):**
-- Confirmed: 11 active furnaces, 4.5–4.9 MWh/t, digital per-melt logs \[Contact\].
-- Kazchrome Aksu #64 and Eramet Dunkerque confirm industry AI demand \[Verified\].
-- Pilot Weeks 1–2: Read-only audit of SCADA/LIMS data and spread causes.
-- Pilot Weeks 3–6: Shadow mode validation → controlled advisory trial (1–2 furnaces).
-- Gate KPIs: SEC MAE ≤2%, ≥98% in-spec, ≥2–3% saving \[Assumption\].
-
-**Visual / Diagram Recommendation:**
-Horizontal 6-week Gantt bar split into 3 blocks (`Wks 1–2: Ingest & Energy Audit` → `Wks 3–4: Live Shadow Mode` → `Wks 5–6: Advisory Trial on 1–2 Furnaces`) with a green `Conversion Gate KPIs` checklist underneath.
-
-**Speaker Notes (KA):**
-რა დავადასტურეთ დღემდე? ზესტაფონის მდნობელთან ინტერვიუთი დადასტურდა 11 მოქმედი ღუმელი, 4.5–4.9 მეგავატ-საათიანი გაფანტვა და ციფრული დნობის ჟურნალები; საერთაშორისო ბაზარზე კი Kazchrome-ის და Eramet-ის პროექტები ადასტურებს რეალურ მოთხოვნას. შემდეგი ნაბიჯი მკაფიოდ გაზომვადი 6-კვირიანი პილოტია 1–2 ღუმელზე: პირველ ორ კვირაში ვაკეთებთ read-only აუდიტს და ვაზუსტებთ PLC/LIMS სქემას, მე-3–4 კვირას ვუშვებთ shadow რეჟიმს ღუმელში ჩარევის გარეშე, მე-5–6 კვირას კი — ოპერატორის რეკომენდაციებს. კომერციულ კონტრაქტზე გადასვლის კრიტერიუმებია: SEC შეცდომა ≤2%, ≥98% მარკაში სიზუსტე და ≥2–3% დადასტურებული ეფექტი.
+**სპიკერის ტექსტი (KA — ~36 სიტყვა):**
+ზესტაფონთან ინტერვიუმ დაადასტურა გაფანტვა და ციფრული ჟურნალები. ვითხოვთ 10,000 ლარის გრანტს მეტალურგიის მრჩეველთან ერთად 6-კვირიანი read-only პილოტის ჩასატარებლად და 6 თვეში პირველი SaaS კონტრაქტის გასაფორმებლად. მადლობა!
 
 ---
 
-### Slide 12 — Team & The Ask
-**Timing:** 15 seconds (`3:45–4:00`)
+## Part 2: Judge Q&A Bank (`EN / KA`)
+## ნაწილი 2: ჟიურის კითხვა-პასუხის ბანკი (`EN / KA`)
 
-**On-Screen Text (EN):**
-- Team: ML/optimization engineers, full-stack builders, Zestafoni shop-floor access \[Insert names\].
-- Pre-pilot priority: onboard named Metallurgy Advisor (GTU or former chief technologist).
-- Ask: ₾10,000 hackathon grant to execute the 6-week pilot \[Assumption\].
-- Allocation: 40% read-only connectors/on-prem, 40% pilot delivery, 20% advisor/travel.
-- 6-month goal: verified case study and first USD 5–10k/mo SaaS contract.
-
-**Visual / Diagram Recommendation:**
-Team profile cards (with photo/role slots + dedicated `Metallurgy Advisor [In Progress]` slot) on the left; clean donut chart of `₾10,000` grant split (`40% / 40% / 20%`) and `6-Month Milestone` banner on the right.
-
-**Speaker Notes (KA):**
-ჩვენი გუნდი აერთიანებს ML და ოპტიმიზაციის ინჟინერიას, სრულფასოვან სოფტვეარ დეველოპმენტს, GITA-სა და სტარტაპ აკადემიის გამოცდილებას და პირდაპირ წვდომას ზესტაფონის ქარხნის პერსონალთან. პილოტის დაწყებამდე ჩვენი პრიორიტეტია ოფიციალური მეტალურგიის მრჩევლის — სტუ-ს პროფესორის ან ყოფილი მთავარი ტექნოლოგის — დამატება. დღეს ვითხოვთ 10,000 ლარის გრანტს, რომლის 40% მოხმარდება read-only კონექტორებსა და on-premise შეფუთვას, 40% — 6-კვირიანი პილოტის ჩატარებას, 20% კი — მეტალურგიის ადვაიზერსა და ქარხანაში ვიზიტებს. 6 თვის მიზანია დადასტურებული ქეის-სტადი და პირველი 5–10 ათასდოლარიანი ყოველთვიური SaaS კონტრაქტი. მადლობა!
-
----
-
-## Part 2: Judge Q&A Bank (12 High-Probability Questions)
-
-| # | Question | Short Fact-Based Answer |
-| --- | --- | --- |
-| **1** | **Why isn't this just Excel? (რატომ არაა ეს უბრალოდ Excel?)** | Plant Excel charge sheets use fixed textbook recovery coefficients, optimize only for alloy grade (`SiMn65`), react **2–4 hours late** after LIMS assays arrive, and treat each furnace in isolation. FurnaceMind learns nonlinear, furnace-specific residuals (real Mn recovery, real SEC, electrode/heel dynamics) every **15–30 minutes** before lab arrival, warns of phase imbalance **30–60 min ahead**, and solves a 12-furnace MILP tariff schedule (`PuLP`) across 24 hours—impossible in static spreadsheets. |
-| **2** | **How do you verify savings without disputes? (როგორ ამოწმებთ დაზოგვას?)** | Before pilot kickoff, we lock a Measurement & Verification (M&V) baseline normalized for incoming ore Mn grade, target alloy spec (`SiMn65`), and seasonal hydro/tariff mix. During Weeks 5–6 we compare 1–2 pilot furnaces against both their own historical normalized baseline and control furnaces running the same ore batches. Gain-share (`10–15%`) applies **only in Year 1**; Year 2+ converts to flat SaaS (`USD 5–10k/mo`), eliminating perpetual attribution disputes. |
-| **3** | **What if 1-min PLC/SCADA data isn't available on older furnaces? (რა ხდება თუ მონაცემები არ არის ხელმისაწვდომი?)** | Our Zestafoni contact already confirmed that per-melt electricity consumption, metal weights, and chemical analyses exist digitally in a plant computer (`[Contact]`). While 1-min PLC telemetry unlocks 30–60 min phase-imbalance warnings (`[To validate in pilot]`, especially on upgraded No. 26 & No. 28 `[Verified]`), FurnaceMind degrades gracefully to per-melt/per-shift digital logs + hourly furnace meters—still delivering SEC/MnO audit, burden optimization, and peak-tariff pause scheduling with zero new hardware. |
-| **4** | **Who are your competitors and why won't they crush you? (კონკურენტები?)** | In-house R&D teams (Kazchrome) and custom integrators (Probayes, Rubius) require enterprise budgets and 12–18 month projects (`[Verified]`). Hardware OEMs (Tenova AutoFurn, ABB, Siemens) sell CAPEX-heavy retrofits requiring sensors and downtime (`[Verified]`). ExtractMet (IIT Madras) focuses on Indian FeCr without multi-furnace hydro/tariff dispatch or Georgian/Russian operator copilots (`[Verified]`). FurnaceMind serves the 500+ mid-size plants they ignore with a 6-week software-only dual-engine rollout. |
-| **5** | **What about OT cybersecurity and recipe confidentiality? (უსაფრთხოება?)** | Strictly **unidirectional read-only** ingestion (OPC UA/Modbus read-only client, SQL historian replica, or scheduled SFTP/CSV drop)—**zero PLC write-back** exists, so software can never move an electrode or tap autonomously. The entire Python/FastAPI + LightGBM/SciPy/PuLP + SQLite/DuckDB stack deploys **on-premise inside the plant's DMZ** so raw recipes never leave the factory. The optional Gemini copilot receives only anonymized metric deltas under zero-retention settings, with an offline deterministic fallback for air-gapped sites. |
-| **6** | **Why will Zestafoni pay if it owns Vartsikhe HPP and is under state special management? (რატომ გადაიხდის ქარხანა?)** | Two reasons: (1) Vartsikhe is run-of-river (`[Verified]`)—output drops in winter, forcing expensive grid imports, while saved summer MWh can be sold onto the market; plus **+1–1.5% Mn recovery (USD 1M+/yr)** saves ore regardless of electricity price (`[Assumption]`). (2) The hybrid model keeps fixed OPEX low (`USD 5–10k/mo`) after a zero-CAPEX 6-week pilot, fitting state-managed budgeting. Simultaneously, we target Georgia's private grid-buying producers where power savings are 100% direct cash. |
-| **7** | **Isn't the 4.5–4.9 MWh/t spread just furnace size or age?** | Possibly in part—and that is the **exact first question** Pilot Weeks 1–2 answer by decomposing furnace-fixed vs controllable variance on real historical logs. Even if structural differences explain half the spread, Engine 1 still optimizes within-furnace drift and slag MnO recovery, maintenance teams get data-backed relining priorities, and Engine 2's 24h peak-tariff load/pause shifting delivers independent savings. |
-| **8** | **Why use simulated data—aren't you simulating your own success?** | No public melt-by-melt silicomanganese dataset exists anywhere. To prevent circularity, we calibrate our 12-furnace physics simulator to Zestafoni's real parameters (`4.5–4.9 MWh/t`, `8–9 t metal`, `6–7 t slag`, `~2.5h taps` `[Contact]`), **freeze the SQLite dataset before training**, enforce strict time-splits with 2–4h LIMS delay, and never expose hidden simulator recovery parameters to the gradient-boosted model. Real plant accuracy is proved strictly in the 6-week pilot. |
-| **9** | **Ore is 55–65% of cost, not electricity—why lead with energy?** | Agreed (`[Verified]`): ore is the biggest cost line, which is why Engine 1 explicitly predicts and minimizes **slag MnO loss** (`+1–1.5% Mn recovery = USD 1M+/yr` `[Assumption / To validate in pilot]`). We lead with electricity as the wedge because Zestafoni already meters SEC per furnace with a visible `4.5–4.9 MWh/t` spread (`[Contact]`), and across India (`40–70%`) and Ukraine (`53%`) power is the acute survival trigger (`[Verified]`). |
-| **10** | **Won't ±5–8% power shifting freeze the furnace or push SiMn off-spec?** | Submerged arc furnaces have significant thermal inertia (including the ~20 cm liquid metal heel `[Contact]`), and ±5–8% modulation plus shifting planned electrode-burning pauses is bounded strictly by **plant technologists' hard limits** (`[To validate in pilot]`). Engine 1 monitors hearth thermal state continuously, `PuLP` preserves daily tonnage and ramp-rate limits, and human shift foremen approve every dispatch schedule. |
-| **11** | **Why would veteran shop-floor operators trust an AI recommendation?** | Because FurnaceMind never acts as a black box or overrides them. Every 15–30 min card shows concrete physical deltas (`+16 kg coke, −50 kg quartzite, tap 16→14`), **Top Detected Drivers**, and a plain **Georgian explanation** from the offline copilot. Operators click Accept or Reject with one tap; their feedback is logged for retraining. |
-| **12** | **You don't have a senior metallurgist on the founding team—how do we trust the chemistry?** | Fair critique, and we flag it openly. Our physics baseline uses established textbook SiMn mass/energy balances and slag basicity `(CaO+MgO)/SiO2` constraints (`[Industry]`), calibrated to real Zestafoni smelter input (`[Contact]`). Before signing the 6-week pilot, 20% of our `₾10,000` grant is explicitly allocated to onboarding a named **Metallurgy Advisor** (GTU professor or former ferroalloy chief technologist) to audit all constraints. |
-
----
-
-## Part 3: 3-Minute Live Demo Script (`3:00` / `180 s`)
-
-Use this extended step-by-step script for the booth demo, mentor sessions, or Q&A deep-dive (during the 4-minute stage pitch, run the compressed 60-second highlight on Slide 5). All figures come from the frozen physics-based synthetic **SQLite** dataset calibrated to Zestafoni actuals (`[Simulated / Calibrated to Zestafoni]`). The MVP is a **single-page Next.js dashboard** — walk it top to bottom; there are no separate `/furnace`, `/dispatch` or `/simulator` routes.
-
-| Time | Section | Step-by-Step Action & Spoken Script (KA/EN cues) | What Is Actually on Screen |
+| # | Question (EN / KA) | Answer (EN) | პასუხი (KA) |
 | --- | --- | --- | --- |
-| **0:00–0:35** *(35 s)* | **Control Tower** (single-page app `/`, top section) | Open the dashboard. State the disclosure: *"12-furnace physics simulator calibrated to Zestafoni's real 4.5–4.9 MWh/t spread."* Point to the 12 tiles (11 active + F-12 standby), the fleet SEC, and the **F-04** alert. Explain that Engine 1 flags rising 3-phase asymmetry and cosφ drift **30–60 minutes before** an impending burden collapse. | • 12 tiles: **11 active / 1 standby**<br>• Live fleet ≈ **210–215 MW**, ≈ **4,650–4,700 kWh/t**<br>• **F-04: `⚠ Phase Imbalance Risk`, ≈ 11.7%**<br>• ROI strip: **34.0 mln kWh/yr** modeled, **USD 1.4–2.7M/yr** range `[Assumption]` |
-| **0:35–1:25** *(50 s)* | **Furnace Deep-Dive & Georgian Copilot** (same page, click the F-04 tile) | Click **F-04**. Show the 3-phase current chart, then the SEC chart: LIMS dots stop **2–4 hours ago**, while the gradient-boosted soft-sensor keeps predicting. Show the SLSQP burden card (`SiMn65` + slag basicity), the **Top Detected Drivers** list, and read the Georgian copilot aloud. Click **Accept Recommendation** to show human-in-the-loop logging with zero PLC write-back. | • Soft-sensor now: **SEC ≈ 5,100 kWh/t**<br>• Recommendation: **coke +15.8 kg · quartzite −50 kg · dolomite +13.3 kg · ore +29.3 kg · tap 16→14**<br>• Expected: **−253.7 kWh/t**, **USD 85/h**, **Mn recovery +0.9 pp**<br>• **SiMn65: In Spec**, basicity **0.69**<br>• Accept/Reject logged locally (no PLC write) |
-| **1:25–2:10** *(45 s)* | **24h Multi-Furnace Dispatch** (same page, scroll down) | Scroll to Engine 2. The MILP runs automatically — there is no "Run" button. Show the Vartsikhe HPP area, the tariff bars peaking at **17:00–21:00**, and baseline vs optimized MW. Explain that planned pauses move into the peak window inside the ±7% thermal band while total tonnage is preserved. | • Thermal band: **±7%**<br>• Planned pauses in peak: **4 furnace-hours**<br>• Peak grid import: **−136.7 MWh/day**<br>• Daily cost: **≈ USD 194.3k → 188.0k (−3.24%, ≈ USD 6.3k/day)**<br>• Annualized dispatch lever: **≈ USD 1.0M/yr** (one lever of the 3–5% programme, not additive) |
-| **2:10–2:50** *(40 s)* | **What-If Crisis Simulator** (same page, bottom section) | Use the presets **`Winter Hydro −35 MW`**, **`Wet Ore +4.5%`**, **`F-04 Imbalance 16%`**, or drag the sliders, then click **Run**. Show the before/after tiles and the Georgian summary. If asked, explain that the same crisis is applied to both sides, so the delta is the optimization value, and the programme saving is capped at 3–5%. | • Annualized energy: **25.5–42.5 mln kWh/yr**<br>• Annualized USD: **USD 1.4–2.7M/yr** `[Assumption]`<br>• CO₂: **0.18 kg/kWh** grid factor `[Assumption]`<br>• Mn recovery upside: **USD 1M+/yr** `[To validate in pilot]` |
-| **2:50–3:00** *(10 s)* | **Close & pilot bridge** | Conclude: *"Everything you saw runs on Python/FastAPI, gradient boosting, SciPy, PuLP, and Next.js on a local SQLite store — fully offline. In the 6-week pilot we swap the simulator for read-only SCADA/LIMS exports: zero hardware, zero PLC control, validated on real melts."* | • Next step: **6-week read-only pilot (1–2 furnaces) → USD 5–10k/mo SaaS + 10–15% Yr-1 gain-share** |
+| **1** | **Why isn't this just Excel?** / **რატომ არაა ეს უბრალოდ Excel?** | Plant Excel sheets use fixed textbook coefficients, target grade only (`SiMn65`), react **2–4h late**, and isolate each furnace. FurnaceMind learns nonlinear furnace residuals every 15–30 min pre-lab, warns of phase imbalance 30–60 min ahead, and solves a 24h MILP tariff schedule (`PuLP`). | ქარხნის Excel ფიქსირებული კოეფიციენტებით მუშაობს, მხოლოდ მარკას (`SiMn65`) უმიზნებს, 2–4 საათით აგვიანებს და ღუმელებს ცალ-ცალკე უყურებს. FurnaceMind ყოველ 15–30 წუთში ლაბორატორიამდე სწავლობს რეალურ გადახრებს, 30–60 წთ ადრე აფრთხილებს დისბალანსზე და 24სთ MILP განრიგს აგებს. |
+| **2** | **How do you verify savings without disputes?** / **როგორ ამოწმებთ დაზოგვას დავის გარეშე?** | Before kickoff we lock an M&V baseline normalized for ore Mn grade, alloy spec, and hydro/tariff mix, comparing 1–2 pilot furnaces against historical baseline and control units. Gain-share (`10–15%`) applies **only in Year 1**; Year 2+ is flat SaaS. | პილოტამდე ფიქსირდება M&V საბაზისო მოდელი (მადნის Mn, მარკა, ტარიფები) და საპილოტე ღუმელები დარდება როგორც ისტორიას, ისე საკონტროლო ღუმელებს. Gain-share (`10–15%`) მხოლოდ 1-ლ წელს მოქმედებს, მე-2 წლიდან კი ფიქსირებული SaaS რჩება. |
+| **3** | **What if 1-min PLC data isn't available on older furnaces?** / **რა ხდება თუ ძველ ღუმელებზე 1-წუთიანი PLC მონაცემი არ არის?** | Our Zestafoni contact confirmed per-melt power, weights, and lab assays exist digitally (`[Contact]`). Where 1-min PLC tags aren't available, FurnaceMind falls back cleanly to per-melt/shift digital logs + hourly meters — still delivering SEC/MnO audit, burden optimization, and peak-tariff pause shifting. | ზესტაფონის კონტაქტმა დაადასტურა, რომ დნობის ენერგია, წონები და ანალიზები უკვე კომპიუტერში ინახება (`[Contact]`). 1-წუთიანი PLC-ს არარსებობისას სისტემა მუშაობს დნობის/ცვლის ციფრულ ჟურნალებსა და საათობრივ მრიცხველებზე. |
+| **4** | **Why won't competitors crush you?** / **კონკურენტები რატომ ვერ გაჯობებენ?** | In-house R&D (Kazchrome) and integrators (Probayes, Rubius) need enterprise budgets and 12–18 months (`[Verified]`). OEMs (Tenova, ABB, Siemens) require heavy CAPEX and downtime (`[Verified]`). ExtractMet focuses on Indian FeCr without multi-furnace tariff dispatch or English/Georgian operator copilots (`[Verified]`). | შიდა R&D და ინტეგრატორები ძვირი და 12–18 თვიანია; OEM-ები (Tenova, ABB, Siemens) მილიონიან CAPEX-ს და გაჩერებას ითხოვენ; ExtractMet მხოლოდ FeCr-ზეა და არ აქვს ენერგო-დისპეტჩერი ან ქართულ/ინგლისური კოპილოტი. |
+| **5** | **What about OT cybersecurity and recipe confidentiality?** / **როგორ იცავთ OT უსაფრთხოებას და რეცეპტებს?** | Strict **unidirectional read-only** ingestion (OPC UA, Modbus, SQL/CSV) with **zero PLC write-back**. The full stack deploys **on-premise inside the plant DMZ** so raw recipes never leave the factory, with 100% offline deterministic copilot fallback. | მხოლოდ **ცალმხრივი read-only** წაკითხვა და **PLC-ზე ჩაწერის სრული არარსებობა**. სისტემა დგას **ქარხნის შიდა DMZ სერვერზე**, მუშაობს 100% ოფლაინ და რეცეპტები ქარხნიდან არ გადის. |
+| **6** | **Why will Zestafoni pay if it owns Vartsikhe HPP?** / **რატომ გადაიხდის ზესტაფონი თუ საკუთარი ვარციხის ჰესი აქვს?** | Vartsikhe is run-of-river (`[Verified]`) — winter lows force expensive grid imports, and saved summer MWh can be sold to the market; plus **+1–1.5% Mn recovery (USD 1M+/yr)** saves ore regardless of tariff (`[Assumption]`). We also target private grid-buying Georgian plants in parallel. | ვარციხე მოდინებაზე მომუშავე ჰესია (`[Verified]`) — ზამთარში ქარხანა ძვირ დენს ყიდულობს, ზაფხულში კი დაზოგილი ენერგია იყიდება; პლუს **+1–1.5% Mn ამოკრეფა (USD 1M+/წ)** მადანს ზოგავს. პარალელურად ვმუშაობთ კერძო ქარხნებთანაც. |
+| **7** | **Isn't the 4.5–4.9 MWh/t spread just furnace age/size?** / **4.5–4.9 მგვტ·სთ/ტ გაფანტვა ღუმელების ასაკის ბრალი არ არის?** | Pilot Weeks 1–2 directly decompose furnace-fixed vs controllable variance on real logs. Even if structural differences explain half the spread, Engine 1 cuts within-furnace drift & slag MnO, and Engine 2 delivers independent peak-tariff savings. | პილოტის 1–2 კვირაში სწორედ ამას ვყოფთ — სტრუქტურულ და მართვად გაფანტვას. ნახევარიც რომ ასაკზე მოდიოდეს, ძრავი 1 ამცირებს შიდა გადახრებს და წიდის MnO-ს, ძრავი 2 კი დამოუკიდებლად ზოგავს პიკურ ტარიფს. |
+| **8** | **Aren't you simulating your own success?** / **სიმულაციით საკუთარ წარმატებას ხომ არ აჩვენებთ?** | No public SiMn melt dataset exists. We calibrate to real Zestafoni parameters, **freeze the SQLite dataset before training**, enforce strict 2–4h LIMS delay & chronological splits, and hide simulator truth parameters from the ML model. Real accuracy is proven strictly in the 6-week pilot. | საჯარო SiMn მონაცემები არ არსებობს. სიმულატორი კალიბრირებულია ზესტაფონის მაჩვენებლებზე, მონაცემები გაყინულია სწავლებამდე, დაცულია 2–4სთ დაყოვნება და ქრონოლოგიური გაყოფა. რეალური სიზუსტე მხოლოდ 6-კვირიან პილოტში დასტურდება. |
+| **9** | **Ore is 55–65% of cost — why lead with electricity?** / **მადანი ხარჯის 55–65%-ია — დენით რატომ იწყებთ?** | Agreed (`[Verified]`) — that's why Engine 1 minimizes **slag MnO loss** (`USD 1M+/yr` `[Assumption]`). We lead with electricity because Zestafoni already meters SEC per furnace (`4.5–4.9 MWh/t` `[Contact]`), and in India (`40–70%`) & Ukraine (`53%`) power is the survival trigger (`[Verified]`). | სწორია — ამიტომაც ამცირებს ძრავი 1 **წიდაში MnO დანაკარგს** (`USD 1M+/წ`). დენით იმიტომ ვიწყებთ, რომ SEC უკვე იზომება თითოეულ ღუმელზე (`4.5–4.9 მგვტ·სთ/ტ`), ინდოეთსა და უკრაინაში კი დენი გადარჩენის მთავარი ფაქტორია. |
+| **10** | **Won't ±5–8% power shifting freeze the furnace?** / **±5–8% დატვირთვის ცვლილება ღუმელს არ გააციებს?** | SAFs have large thermal inertia (including ~20 cm liquid heel `[Contact]`), and all bands & ramp limits are **hard-locked by plant technologists** (`[To validate in pilot]`). Human shift foremen approve every dispatch plan. | მადან-თერმულ ღუმელს დიდი თერმული ინერცია აქვს (~20 სმ თხევადი ფენა `[Contact]`), ხოლო ყველა ზღვარს თავად ქარხნის ტექნოლოგები აფიქსირებენ და ცვლის უფროსი ამტკიცებს. |
+| **11** | **Why would shop-floor operators trust AI?** / **რატომ ენდობიან მდნობელები AI-ს?** | FurnaceMind is never a black box: it shows exact physical deltas (`coke, quartzite, tap`), **Detected Drivers**, a status-specific **"What To Do"** checklist, and plain **Georgian/English** explanations. Operators click Accept or Reject with full authority. | სისტემა არ არის „შავი ყუთი“: აჩვენებს ზუსტ კილოგრამებსა და საფეხურს, მიზეზებს, „რა უნდა გაკეთდეს“ სიას და გასაგებ ქართულ/ინგლისურ ახსნას. საბოლოო გადაწყვეტილება ყოველთვის ოპერატორისაა. |
+| **12** | **You lack a senior metallurgist on the team — how do we trust the chemistry?** / **გუნდში მთავარი მეტალურგი არ გყავთ — ქიმიას როგორ ვენდოთ?** | We flag this transparently: our baseline uses textbook SiMn balances & slag basicity `(CaO+MgO)/SiO2` (`[Industry]`) calibrated to Zestafoni input (`[Contact]`), and **20% of our ₾10,000 grant** is earmarked to onboard a named **Metallurgy Advisor** (GTU / ex-chief technologist) before pilot launch. | ამას ღიად ვაღიარებთ: მოდელი სტანდარტულ SiMn ბალანსებსა და ზესტაფონის მონაცემებს ეფუძნება, ხოლო **₾10,000 გრანტის 20%** პირდაპირ გამოყოფილია მეტალურგიის მრჩევლის (სტუ / ყოფილი მთავარი ტექნოლოგი) ჩასართავად პილოტამდე. |
 
 ---
 
-## Part 4: Visual Asset Checklist (Prepare Before Demo Day)
+## Part 3: 3-Minute Booth / Deep-Dive Demo Script (`3:00` / `180 s`)
+## ნაწილი 3: 3-წუთიანი დეტალური დემო სცენარი (`3:00` / `180 წმ`)
 
-- [ ] **Slide 1 Hero Visual:** Clean SAF schematic/silhouette with `4.5–4.9 MWh/t [Contact]` vs `3,800–4,500+ kWh/t [Industry]` comparison callout and `Zero Hardware / Advisory AI` badges.
-- [ ] **Slide 2 Regional Cost Chart:** Horizontal bar chart of electricity share of SiMn cost (`15–20%` cheap power, `53%` Ukraine, `40–70%` India `[Verified]`) + `2–4h LIMS Delay` timeline graphic.
-- [ ] **Slide 3 Venn Diagram:** `Metallurgical Soft-Sensing` ∩ `Multi-Furnace Energy Dispatch` = `FurnaceMind Closed-Loop Copilot`.
-- [ ] **Slide 4 Two-Engine Graphic:** Side-by-side cards showing Engine 1 setpoint card (`+18 kg coke, −12 kg quartzite, tap 14`) and Engine 2 24h tariff/pause shift graphic.
-- [ ] **Slide 5 Backup Demo Screenshots (4× high-res PNGs):**
-  - [ ] 12-Furnace Control Tower with Furnace #4 `45 min` phase-imbalance alert visible.
-  - [ ] Furnace Deep-Dive showing pre-lab soft-sensor curve, delayed LIMS dots, Top Detected Drivers, SciPy setpoint card, and Georgian offline copilot box.
-  - [ ] 24h Load Dispatcher before/after `PuLP` optimization overlay on Vartsikhe HPP + tariff curve.
-  - [ ] What-If Crisis Simulator showing before/after `kWh`, `USD`, and `CO₂` comparison cards.
-- [ ] **Offline Backup Video (2–3 min MP4):** Full screen recording of the live demo (with fixed random seed and cached Georgian copilot responses) in case venue Wi-Fi or laptop projector glitches.
-- [ ] **Slide 6 IT/OT Security Architecture Diagram:** Left-to-right data flow with explicit `Unidirectional Read-Only OT Boundary (Zero PLC Write-Back)` wall and `On-Premise DMZ Appliance` box.
-- [ ] **Slide 7 ROI Waterfall Chart:** `850 mln kWh/yr` mid-point → `USD 1.4–2.7M/yr` energy (`3–5%` at `USD 0.055–0.065/kWh`) + `USD 1M+/yr` Mn recovery (`+1–1.5%`) = `USD 2.4–3.7M+/yr [Assumption]`.
-- [ ] **Slide 8 Regional Expansion Map:** Georgia (`~20 plants`) → Kazakhstan (`2 Mt/yr target`) → India (`5.1 Mt/yr`) → Global `500+ Plants` (`SiMn, FeMn, FeCr, FeSi`).
-- [ ] **Slide 9 Commercial Funnel & Split Bar:** `6-Week Pilot` → `USD 5–10k/mo SaaS + 10–15% Yr-1 Gain-Share` → `Year 2+ Pure SaaS` with `76–86% kept by plant in Yr 1`.
-- [ ] **Slide 10 2×2 Competitive Matrix:** FurnaceMind vs In-house R&D (Kazchrome), Integrators (Probayes/Rubius), OEMs (Tenova/ABB/Siemens), ExtractMet, and Excel.
-- [ ] **Slide 11 6-Week Pilot Timeline & Gate KPI Card:** Weeks 1–2 Audit → Weeks 3–4 Shadow Mode → Weeks 5–6 Advisory Trial + measurable conversion KPIs.
-- [ ] **Slide 12 Team Photos & ₾10,000 Grant Donut Chart:** Real founder photos/names filled in, `Metallurgy Advisor` slot updated, and `40% / 40% / 20%` grant split chart.
+Use this for booth demos or Q&A (during the 3-minute stage pitch, use the compressed 45-second highlight on Slide 4).  
+გამოიყენეთ სტენდის დემოსა და Q&A-სთვის (3-წუთიან სცენის პიჩში გამოიყენეთ სლაიდ 4-ის 45-წამიანი მოკლე ვერსია).
 
----
-
-## Part 5: Slide Count and Timing Check
-
-| Slide # | Section | Timing (Seconds) | Cumulative Time |
+| Time / დრო | View / ხედი | Action & Script (EN) | მოქმედება და ტექსტი (KA) |
 | --- | --- | --- | --- |
-| 1 | Hook | 15 s | 0:15 |
-| 2 | Problem | 20 s | 0:35 |
-| 3 | Insight | 15 s | 0:50 |
-| 4 | Solution (2 Engines) | 20 s | 1:10 |
-| 5 | Live Demo | 60 s | 2:10 |
-| 6 | Architecture / Data Flow | 15 s | 2:25 |
-| 7 | ROI Math | 20 s | 2:45 |
-| 8 | Market / TAM | 15 s | 3:00 |
-| 9 | Business Model | 15 s | 3:15 |
-| 10 | Competition / Moat | 15 s | 3:30 |
-| 11 | Validation & 6-Week Pilot | 15 s | 3:45 |
-| 12 | Team & Ask | 15 s | 4:00 |
-| **Total** | **12 Slides** | **240 s** | **4:00** |
+| **0:00–0:35** *(35 s)* | **Furnaces Tab (`01`–`05`)** | Open `http://127.0.0.1:3000`. Disclose synthetic calibration to Zestafoni (`4.5–4.9 MWh/t`). Show the 5 numbered furnace logos covering all 4 states (**Optimal**, **Watch**, **Alert**, **Reserve**). Toggle **`EN | ქარ`** to prove zero layout shift. | გახსენით `http://127.0.0.1:3000`. აღნიშნეთ ზესტაფონზე კალიბრირებული სიმულატორი. აჩვენეთ 5 დანომრილი ღუმელი ოთხივე სტატუსით (**ოპტიმალური**, **დაკვირვება**, **განგაში**, **რეზერვი**) და გადართეთ **`EN | ქარ`**. |
+| **0:35–1:30** *(55 s)* | **Multi-Furnace Open (`04` Alert + `03` Watch + `05` Reserve)** | Click **`04` (Alert)** and **`03` (Watch)** simultaneously to compare them side-by-side. Show 3-phase currents, Soft-Sensor SEC vs 2–4h delayed LIMS dots, SLSQP burden deltas (`SiMn65 OK`), and the color-coded **"What To Do"** checklist + bilingual Copilot. Click **Accept** (logged locally, zero PLC write). Briefly click **`05` (Reserve)** to show standby safety instructions. | ერთდროულად დააწკაპუნეთ **`04` (განგაში)** და **`03` (დაკვირვება)**. აჩვენეთ 3-ფაზა დენები, სოფტ-სენსორი vs დაყოვნებული LIMS წერტილები, შიხტის კორექცია და ფერადი **„რა უნდა გაკეთდეს“** სია + კოპილოტი. დააჭირეთ **მიღებას**. მოკლედ აჩვენეთ **`05` (რეზერვი)**. |
+| **1:30–2:15** *(45 s)* | **Dispatch Tab (24h MILP)** | Switch to **Dispatch / განრიგი**. Show Vartsikhe HPP area, peak tariff bars (`17:00–21:00`), baseline vs optimized MW inside `±7%` thermal band, `−136.7 MWh` peak import cut, and `−3.24%` daily cost saving. | გადადით **განრიგის** ჩანართზე. აჩვენეთ ვარციხის ჰესის ზონა, პიკური ტარიფები (`17:00–21:00`), საბაზისო vs ოპტიმალური MW `±7%` ზღვარში, `−136.7 მგვტ·სთ` პიკური იმპორტის კლება და `−3.24%` დღიური დაზოგვა. |
+| **2:15–2:50** *(35 s)* | **Simulator Tab (What-If)** | Switch to **Simulator / სიმულატორი**. Click **`Hydro −35 MW`** or **`F-04 16%`**, show live Before vs After `MWh`, `USD`, `CO₂` (`0.18 kg/kWh`), and bilingual scenario brief. Note both sides face the same crisis, capped at `3–5%` (`USD 1.4–2.7M/yr`). | გადადით **სიმულატორის** ჩანართზე. დააჭირეთ **`ჰესი −35 მგვტ`** ან **`F-04 16%`**, აჩვენეთ დაზოგილი `მგვტ·სთ`, `USD` და `CO₂` და ორენოვანი შეჯამება. |
+| **2:50–3:00** *(10 s)* | **Close / დასკვნა** | *"100% offline Python + Next.js stack. In our 6-week read-only pilot we swap the simulator for plant SCADA/LIMS exports — zero hardware, zero PLC write-back."* | *„100% ოფლაინ Python + Next.js სისტემა. 6-კვირიან read-only პილოტში სიმულატორს ვცვლით ქარხნის რეალური მონაცემებით — ახალი აპარატურისა და PLC ჩარევის გარეშე.“* |
+
+---
+
+## Part 4: Slide Count & 3-Minute Timing Check (`180 s`)
+## ნაწილი 4: სლაიდებისა და 3-წუთიანი ტაიმინგის ცხრილი (`180 წმ`)
+
+| Slide # / სლაიდი | Section (EN / KA) | Timing / დრო | Cumulative / ჯამური |
+| --- | --- | --- | --- |
+| 1 | Hook / ჰუკი | 15 s | 0:15 |
+| 2 | Problem / პრობლემა | 15 s | 0:30 |
+| 3 | Insight & Two Engines / ინსაითი და ორი ძრავი | 20 s | 0:50 |
+| 4 | Live Demo / ცოცხალი დემო | 45 s | 1:35 |
+| 5 | Architecture & OT Security / არქიტექტურა და უსაფრთხოება | 15 s | 1:50 |
+| 6 | ROI Math / ROI მათემატიკა | 15 s | 2:05 |
+| 7 | Market & TAM / ბაზარი და TAM | 13 s | 2:18 |
+| 8 | Business Model / ბიზნეს მოდელი | 14 s | 2:32 |
+| 9 | Competition & Moat / კონკურენცია და უპირატესობა | 13 s | 2:45 |
+| 10 | Validation, Pilot, Team & Ask / პილოტი, გუნდი და მოთხოვნა | 15 s | 3:00 |
+| **Total / სულ** | **10 Slides / 10 სლაიდი** | **180 s** | **3:00** |
