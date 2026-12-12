@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { DispatchPanel, SimulatorPanel } from "@/components/EnergyAndWhatIf";
 import { FleetControlTower } from "@/components/FleetControlTower";
 import { FurnaceDeepDive } from "@/components/FurnaceDeepDive";
@@ -27,9 +27,9 @@ export default function DashboardPage() {
   const [locale, setLocale] = useState<Locale>("en");
   const [activeTab, setActiveTab] = useState<DashboardTab>("furnaces");
   const [fleet, setFleet] = useState<FurnaceListResponse | null>(null);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [series, setSeries] = useState<FurnaceSeriesResponse | null>(null);
-  const [rec, setRec] = useState<FurnaceRecommendationResponse | null>(null);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [seriesById, setSeriesById] = useState<Record<number, FurnaceSeriesResponse>>({});
+  const [recById, setRecById] = useState<Record<number, FurnaceRecommendationResponse>>({});
   const [dispatch, setDispatch] = useState<DispatchResponse | null>(null);
 
   const [whatIfReq, setWhatIfReq] = useState<WhatIfRequest>({
@@ -74,20 +74,30 @@ export default function DashboardPage() {
     }
   }, []);
 
-  const loadFleetAndSelected = useCallback(async (furnaceId: number | null) => {
+  const loadFleetAndSelected = useCallback(async (ids: number[]) => {
     try {
-      if (furnaceId === null) {
-        const f = await api.furnaces();
-        setFleet(f);
-      } else {
-        const [f, s, recRes] = await Promise.all([
-          api.furnaces(),
-          api.series(furnaceId, 180),
-          api.recommendation(furnaceId),
-        ]);
-        setFleet(f);
-        setSeries(s);
-        setRec(recRes);
+      const [f, ...details] = await Promise.all([
+        api.furnaces(),
+        ...ids.map(async (id) => {
+          const [s, r] = await Promise.all([
+            api.series(id, 180),
+            api.recommendation(id),
+          ]);
+          return { id, s, r };
+        }),
+      ]);
+      setFleet(f);
+      if (details.length > 0) {
+        setSeriesById((prev) => {
+          const next = { ...prev };
+          for (const item of details) next[item.id] = item.s;
+          return next;
+        });
+        setRecById((prev) => {
+          const next = { ...prev };
+          for (const item of details) next[item.id] = item.r;
+          return next;
+        });
       }
       setError(null);
     } catch (err) {
@@ -120,29 +130,22 @@ export default function DashboardPage() {
   }, [loadDispatch, runWhatIf]);
 
   useEffect(() => {
-    loadFleetAndSelected(selectedId);
+    loadFleetAndSelected(selectedIds);
     const timer = setInterval(() => {
-      loadFleetAndSelected(selectedId);
+      loadFleetAndSelected(selectedIds);
     }, 5000);
     return () => clearInterval(timer);
-  }, [selectedId, loadFleetAndSelected]);
+  }, [selectedIds, loadFleetAndSelected]);
 
-  const handleSelectFurnace = useCallback((id: number) => {
-    setSelectedId((prev) => {
-      if (prev === id) return null;
-      setSeries(null);
-      setRec(null);
-      return id;
-    });
+  const handleToggleFurnace = useCallback((id: number) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   }, []);
 
-  const selectedFurnace = useMemo(
-    () =>
-      selectedId === null
-        ? null
-        : fleet?.furnaces.find((f) => f.id === selectedId) ?? null,
-    [fleet, selectedId]
-  );
+  const handleCloseFurnace = useCallback((id: number) => {
+    setSelectedIds((prev) => prev.filter((item) => item !== id));
+  }, []);
 
   const handleDecision = useCallback(
     (furnaceId: number, action: "accepted" | "rejected") => {
@@ -186,6 +189,10 @@ export default function DashboardPage() {
     [runWhatIf]
   );
 
+  const openFurnaces = selectedIds
+    .map((id) => fleet?.furnaces.find((f) => f.id === id))
+    .filter((f): f is NonNullable<typeof f> => Boolean(f));
+
   return (
     <main className="shell">
       <TopBar
@@ -196,7 +203,7 @@ export default function DashboardPage() {
         error={error}
         onRetry={() => {
           loadDispatch();
-          loadFleetAndSelected(selectedId);
+          loadFleetAndSelected(selectedIds);
         }}
       />
 
@@ -206,21 +213,30 @@ export default function DashboardPage() {
             locale={locale}
             furnaces={fleet?.furnaces ?? []}
             loading={loading}
-            selectedId={selectedId}
-            onSelect={handleSelectFurnace}
+            selectedIds={selectedIds}
+            onSelect={handleToggleFurnace}
           />
 
-          <FurnaceDeepDive
-            locale={locale}
-            selectedFurnace={selectedFurnace}
-            series={series}
-            rec={rec}
-            decisionEntry={
-              selectedFurnace ? decisionLog[selectedFurnace.id] : undefined
-            }
-            onDecision={handleDecision}
-            onClose={() => setSelectedId(null)}
-          />
+          {openFurnaces.length === 0 ? (
+            <div className="select-hint-bar">
+              {MESSAGES[locale].fleet.selectHint}
+            </div>
+          ) : (
+            <div className="open-furnaces-stack">
+              {openFurnaces.map((furnace) => (
+                <FurnaceDeepDive
+                  key={furnace.id}
+                  locale={locale}
+                  selectedFurnace={furnace}
+                  series={seriesById[furnace.id] ?? null}
+                  rec={recById[furnace.id] ?? null}
+                  decisionEntry={decisionLog[furnace.id]}
+                  onDecision={handleDecision}
+                  onClose={() => handleCloseFurnace(furnace.id)}
+                />
+              ))}
+            </div>
+          )}
         </>
       )}
 

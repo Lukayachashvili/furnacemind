@@ -32,7 +32,7 @@ import type {
 
 interface FurnaceDeepDiveProps {
   locale: Locale;
-  selectedFurnace: FurnaceSummary | null;
+  selectedFurnace: FurnaceSummary;
   series: FurnaceSeriesResponse | null;
   rec: FurnaceRecommendationResponse | null;
   decisionEntry: DecisionEntry | undefined;
@@ -78,10 +78,6 @@ export function FurnaceDeepDive({
             : `${p.minute_offset}${td.minSuffix}`,
       }));
   }, [series, td.minSuffix, td.nowLabel]);
-
-  if (!selectedFurnace) {
-    return <div className="select-hint-bar">{tf.selectHint}</div>;
-  }
 
   const scoreColor =
     selectedFurnace.status === "STANDBY"

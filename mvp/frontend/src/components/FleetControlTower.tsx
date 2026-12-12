@@ -13,7 +13,7 @@ interface FleetControlTowerProps {
   locale: Locale;
   furnaces: FurnaceSummary[];
   loading: boolean;
-  selectedId: number | null;
+  selectedIds: number[];
   onSelect: (id: number) => void;
 }
 
@@ -88,7 +88,7 @@ export function FleetControlTower({
   locale,
   furnaces,
   loading,
-  selectedId,
+  selectedIds,
   onSelect,
 }: FleetControlTowerProps) {
   const t = MESSAGES[locale].fleet;
@@ -113,7 +113,7 @@ export function FleetControlTower({
       <div className="furnace-logo-grid">
         {visibleFurnaces.map((f, index) => {
           const num = String(index + 1).padStart(2, "0");
-          const isSelected = selectedId === f.id;
+          const isSelected = selectedIds.includes(f.id);
 
           return (
             <button

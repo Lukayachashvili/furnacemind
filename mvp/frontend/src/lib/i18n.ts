@@ -137,7 +137,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     },
     fleet: {
       title: "Furnaces",
-      selectHint: "Click any furnace to view full information.",
+      selectHint: "Click one or more furnaces to inspect details.",
       loading: "Loading furnaces...",
       furnaceAria: (num, status) => `Furnace ${num} — ${status}`,
       closeDetails: "Close",
@@ -244,7 +244,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     },
     fleet: {
       title: "ღუმელები",
-      selectHint: "დააწკაპუნეთ ღუმელზე სრული ინფორმაციის სანახავად.",
+      selectHint: "აირჩიეთ ერთი ან მეტი ღუმელი დეტალების სანახავად.",
       loading: "იტვირთება...",
       furnaceAria: (num, status) => `ღუმელი ${num} — ${status}`,
       closeDetails: "დახურვა",

@@ -462,6 +462,12 @@ body {
   font-size: 13px;
 }
 
+.open-furnaces-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 /* Panels */
 .panel {
   background: linear-gradient(180deg, rgba(16, 24, 39, 0.94) 0%, rgba(11, 17, 29, 0.96) 100%);
