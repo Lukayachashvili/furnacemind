@@ -159,3 +159,30 @@ def test_model_metrics_accuracy_and_anti_leakage():
         row_count = conn.execute("SELECT COUNT(*) FROM historical_telemetry").fetchone()[0]
     assert min_delay >= 120
     assert row_count > 50_000
+
+
+def test_recommendation_returns_english_copilot_and_georgian_drivers():
+    for fid in (4, 12):
+        resp = client.get(f"/api/furnaces/{fid}/recommendation")
+        assert resp.status_code == 200
+        body = resp.json()
+        assert isinstance(body["copilot_en"], str) and len(body["copilot_en"]) > 20
+        assert not any("\u10a0" <= ch <= "\u10ff" for ch in body["copilot_en"])
+        assert isinstance(body["top_drivers_ka"], list)
+        assert len(body["top_drivers_ka"]) == len(body["top_drivers"])
+        assert all(any("\u10a0" <= ch <= "\u10ff" for ch in d) for d in body["top_drivers_ka"])
+
+
+def test_whatif_returns_english_summary_alongside_georgian():
+    payload = {
+        "ore_moisture_delta_pct": 3.0,
+        "hydro_delta_mw": -30.0,
+        "furnace_id": 4,
+        "phase_imbalance_pct": 12.0,
+    }
+    resp = client.post("/api/whatif", json=payload)
+    assert resp.status_code == 200
+    body = resp.json()
+    assert isinstance(body["copilot_summary_en"], str) and len(body["copilot_summary_en"]) > 20
+    assert not any("\u10a0" <= ch <= "\u10ff" for ch in body["copilot_summary_en"])
+    assert "F-04" in body["copilot_summary_en"]

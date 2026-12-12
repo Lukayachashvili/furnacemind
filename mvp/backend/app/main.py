@@ -15,7 +15,9 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.copilot import (
+    generate_english_recommendation,
     generate_georgian_recommendation,
+    generate_whatif_english_summary,
     generate_whatif_georgian_summary,
 )
 from app.ml.predictor import SoftSensorPredictor
@@ -273,18 +275,36 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
     )
 
     drivers: List[str] = []
+    drivers_ka: List[str] = []
     if float(latest["phase_imbalance_pct"]) >= 6.0:
         drivers.append(f"3-phase current asymmetry ({latest['phase_imbalance_pct']:.1f}%)")
+        drivers_ka.append(f"3-ფაზა დენების ასიმეტრია ({latest['phase_imbalance_pct']:.1f}%)")
     if float(latest["ore_moisture_pct"]) >= 8.0:
         drivers.append(f"Elevated ore moisture ({latest['ore_moisture_pct']:.1f}%)")
+        drivers_ka.append(f"მადნის გაზრდილი ტენიანობა ({latest['ore_moisture_pct']:.1f}%)")
     if float(latest["electrode_depth_m"]) < 1.35 and profile.default_active:
         drivers.append(f"Shallow electrode immersion ({latest['electrode_depth_m']:.2f} m)")
+        drivers_ka.append(f"ელექტროდის არასაკმარისი ჩაძირვა ({latest['electrode_depth_m']:.2f} მ)")
     if abs(opt["deltas"]["coke_kg"]) >= 3.0 or abs(opt["deltas"]["quartzite_kg"]) >= 3.0:
         drivers.append("Sub-optimal carbon/silica ratio & slag basicity balance")
+        drivers_ka.append("ნახშირბადი/კვარციტის არაოპტიმალური თანაფარდობა და წიდის ფუძიანობა")
     if not drivers:
         drivers.append("Furnace near local thermal & stoichiometric optimum")
+        drivers_ka.append("ღუმელი ახლოსაა თერმულ და სტექიომეტრიულ ოპტიმუმთან")
 
     copilot_text, copilot_src = generate_georgian_recommendation(
+        furnace_code=profile.code,
+        deltas=opt["deltas"],
+        recommended_tap=opt["recommended_recipe"]["transformer_tap"],
+        delta_kwh_t=opt["delta_kwh_t"],
+        saving_usd_h=opt["saving_usd_h"],
+        mn_delta_pct=opt["mn_delta"],
+        alloy_si_pct=opt["alloy_si_pct"],
+        slag_basicity=opt["slag_basicity"],
+        phase_imbalance_pct=float(latest["phase_imbalance_pct"]),
+        alert_badge=badge,
+    )
+    copilot_en = generate_english_recommendation(
         furnace_code=profile.code,
         deltas=opt["deltas"],
         recommended_tap=opt["recommended_recipe"]["transformer_tap"],
@@ -318,6 +338,8 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
         optimizer_success=opt["optimizer_success"],
         alert_badge=badge,
         top_drivers=drivers,
+        top_drivers_ka=drivers_ka,
+        copilot_en=copilot_en,
         copilot_ka=copilot_text,
         copilot_source=copilot_src,
         assumption_note="SLSQP burden optimization enforcing SiMn65 & basicity (CaO+MgO)/SiO2 on calibrated synthetic physics [Assumption / To validate in pilot].",
@@ -414,6 +436,15 @@ def whatif_simulator(req: WhatIfRequest) -> WhatIfResponse:
         delta_usd_day=delta_usd,
         delta_co2_kg_day=delta_co2,
     )
+    summary_en = generate_whatif_english_summary(
+        furnace_code=profile.code,
+        moisture_delta=req.ore_moisture_delta_pct,
+        hydro_delta=req.hydro_delta_mw,
+        imbalance_pct=req.phase_imbalance_pct,
+        delta_kwh_day=delta_kwh,
+        delta_usd_day=delta_usd,
+        delta_co2_kg_day=delta_co2,
+    )
 
     return WhatIfResponse(
         scenario=req,
@@ -438,6 +469,7 @@ def whatif_simulator(req: WhatIfRequest) -> WhatIfResponse:
         annualized_saving_kwh=round(delta_kwh * 365.0, 0),
         annualized_co2_tons=round((delta_co2 * 365.0) / 1000.0, 1),
         co2_factor_kg_per_kwh=CO2_KG_PER_KWH_GEORGIA,
+        copilot_summary_en=summary_en,
         copilot_summary_ka=summary_ka,
         assumption_note=(
             "Both BEFORE (traditional control) and AFTER (FurnaceMind) are simulated under the SAME stress scenario; "

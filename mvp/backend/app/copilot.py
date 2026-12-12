@@ -103,6 +103,58 @@ def generate_georgian_recommendation(
     return deterministic_text, "deterministic_offline"
 
 
+def generate_english_recommendation(
+    furnace_code: str,
+    deltas: Dict[str, Any],
+    recommended_tap: int,
+    delta_kwh_t: float,
+    saving_usd_h: float,
+    mn_delta_pct: float,
+    alloy_si_pct: float,
+    slag_basicity: float,
+    phase_imbalance_pct: float,
+    alert_badge: str | None,
+) -> str:
+    """Generate clear English operator recommendation text (100% offline deterministic)."""
+    parts = []
+    if abs(deltas["coke_kg"]) >= 1.0:
+        parts.append(f"coke {_fmt_signed(deltas['coke_kg'], 'kg')}")
+    if abs(deltas["quartzite_kg"]) >= 1.0:
+        parts.append(f"quartzite {_fmt_signed(deltas['quartzite_kg'], 'kg')}")
+    if abs(deltas["dolomite_kg"]) >= 1.0:
+        parts.append(f"dolomite {_fmt_signed(deltas['dolomite_kg'], 'kg')}")
+    if abs(deltas["ore_kg"]) >= 1.0:
+        parts.append(f"ore {_fmt_signed(deltas['ore_kg'], 'kg')}")
+    parts.append(f"transformer tap {recommended_tap}")
+
+    action_str = ", ".join(parts)
+
+    if alert_badge:
+        lead = (
+            f"Attention ({furnace_code}): phase imbalance detected ({phase_imbalance_pct:.1f}%) — "
+            f"elevated risk of burden slip and energy overrun within the next 30–60 minutes. "
+        )
+    elif phase_imbalance_pct >= 5.0:
+        lead = f"{furnace_code}: electrical regime requires close monitoring (phase imbalance {phase_imbalance_pct:.1f}%). "
+    else:
+        lead = f"{furnace_code}: operating steadily, with room to trim specific energy via burden adjustment. "
+
+    if delta_kwh_t > 0:
+        body = (
+            f"Next-charge recommendation (advisory only): {action_str}. "
+            f"Expected impact: −{delta_kwh_t:.0f} kWh/t (~${saving_usd_h:.1f}/h saved), "
+            f"Mn recovery +{max(0.0, mn_delta_pct):.2f}%. "
+            f"SiMn65 grade stays in spec (predicted Si {alloy_si_pct:.1f}%, slag basicity {slag_basicity:.2f})."
+        )
+    else:
+        body = (
+            f"Current recipe and tap ({recommended_tap}) are near optimum "
+            f"(Si {alloy_si_pct:.1f}%, slag basicity {slag_basicity:.2f}). Maintain current operating settings."
+        )
+
+    return lead + body
+
+
 def generate_whatif_georgian_summary(
     furnace_code: str,
     moisture_delta: float,
@@ -118,4 +170,22 @@ def generate_whatif_georgian_summary(
         f"{furnace_code} დისბალანსი {imbalance_pct:.1f}%): FurnaceMind-ის ორივე ძრავის ერთობლივი მუშაობა "
         f"დღეში ზოგავს {delta_kwh_day:,.0f} კვტ·სთ-ს, ${delta_usd_day:,.0f}-ს და {delta_co2_kg_day:,.0f} კგ CO₂-ს "
         f"(შეფასება ეფუძნება კალიბრირებულ სინთეზურ მოდელს [Assumption])."
+    )
+
+
+def generate_whatif_english_summary(
+    furnace_code: str,
+    moisture_delta: float,
+    hydro_delta: float,
+    imbalance_pct: float,
+    delta_kwh_day: float,
+    delta_usd_day: float,
+    delta_co2_kg_day: float,
+) -> str:
+    """Deterministic English summary for What-If crisis simulator."""
+    return (
+        f"Crisis scenario (ore moisture {_fmt_signed(moisture_delta, '%')}, Vartsikhe HPP {_fmt_signed(hydro_delta, 'MW')}, "
+        f"{furnace_code} imbalance {imbalance_pct:.1f}%): both FurnaceMind engines together save "
+        f"{delta_kwh_day:,.0f} kWh/day, ${delta_usd_day:,.0f}/day, and {delta_co2_kg_day:,.0f} kg CO₂/day "
+        f"(calibrated synthetic model estimate [Assumption])."
     )

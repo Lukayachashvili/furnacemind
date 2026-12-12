@@ -122,6 +122,8 @@ class FurnaceRecommendationResponse(BaseModel):
     optimizer_success: bool
     alert_badge: Optional[str] = None
     top_drivers: List[str]
+    top_drivers_ka: List[str]
+    copilot_en: str
     copilot_ka: str
     copilot_source: Literal["deterministic_offline", "gemini_api"]
     assumption_note: str
@@ -186,6 +188,7 @@ class WhatIfResponse(BaseModel):
     annualized_co2_tons: float
     co2_factor_kg_per_kwh: float = 0.18
     co2_factor_note: str = "0.18 kg CO2/kWh Georgia grid approximation [Assumption]"
+    copilot_summary_en: str
     copilot_summary_ka: str
     assumption_note: str
 
