@@ -1,0 +1,37 @@
+{
+  "trained_at": "2026-12-12T15:29:49.936679+00:00",
+  "ml_backend": "sklearn.HistGradientBoostingRegressor (fallback)",
+  "dataset_days": 90,
+  "step_minutes": 30,
+  "lab_delay_hours_range": "2\u20134 hours",
+  "leakage_prevention": "Chronological 80/20 time split; all LIMS features strictly lagged by 2\u20134h (4\u20138 steps).",
+  "sec_model": {
+    "target": "SEC",
+    "unit": "kWh/t",
+    "mae": 36.12,
+    "rmse": 45.04,
+    "r2": 0.9394,
+    "train_rows": 41376,
+    "test_rows": 10368
+  },
+  "mn_recovery_model": {
+    "target": "Mn Recovery",
+    "unit": "%",
+    "mae": 0.377,
+    "rmse": 0.475,
+    "r2": 0.8928,
+    "train_rows": 41376,
+    "test_rows": 10368
+  },
+  "top_sec_features": {
+    "textbook_sec_baseline_kwh_t": 0.3468,
+    "prev_lab_sec_kwh_t": 0.2142,
+    "textbook_c_ratio_est": 0.1145,
+    "furnace_id": 0.106,
+    "quartzite_kg": 0.0892,
+    "electrode_depth_m": 0.0386,
+    "tap_pos": 0.0222,
+    "ore_sio2_pct": 0.0186
+  },
+  "data_note": "Trained on frozen synthetic 12-furnace SAF dataset calibrated to Zestafoni figures [Assumption]."
+}

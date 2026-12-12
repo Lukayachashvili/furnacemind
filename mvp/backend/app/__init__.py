@@ -1,0 +1,1 @@
+"""FurnaceMind MVP backend package."""
