@@ -24,63 +24,107 @@ function FurnaceLogoIcon({
   status: FurnaceSummary["status"];
   selected: boolean;
 }) {
-  const glowColor =
+  const moltenTop =
     status === "ALERT"
-      ? "#ef4444"
+      ? "#fca5a5"
       : status === "WATCH"
-      ? "#f59e0b"
+      ? "#fde047"
       : status === "STANDBY"
-      ? "#64748b"
-      : "#10b981";
+      ? "#57534e"
+      : "#ffd07b";
+
+  const moltenBottom =
+    status === "ALERT"
+      ? "#dc2626"
+      : status === "WATCH"
+      ? "#ea580c"
+      : status === "STANDBY"
+      ? "#292524"
+      : "#ff7b1c";
 
   const shellStroke = selected
-    ? "#fbbf24"
+    ? "#ffb84d"
     : status === "ALERT"
     ? "#f87171"
     : status === "WATCH"
     ? "#f59e0b"
     : status === "OPTIMAL"
-    ? "#34d399"
-    : "#64748b";
+    ? "#4ade80"
+    : "#78716c";
+
+  const isAlert = status === "ALERT";
+  const isStandby = status === "STANDBY";
+  const gradId = `bath-${status}`;
 
   return (
     <svg
       className="furnace-svg"
-      viewBox="0 0 64 64"
+      viewBox="0 0 68 68"
       fill="none"
       aria-hidden="true"
     >
-      {/* Three vertical graphite electrodes */}
-      <rect x="20" y="7" width="4" height="23" rx="2" fill="#94a3b8" />
-      <rect x="30" y="5" width="4" height="25" rx="2" fill="#cbd5e1" />
-      <rect x="40" y="7" width="4" height="23" rx="2" fill="#94a3b8" />
+      <defs>
+        <linearGradient id={gradId} x1="16" y1="38" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={moltenTop} />
+          <stop offset="100%" stopColor={moltenBottom} />
+        </linearGradient>
+      </defs>
 
-      {/* Top electrode busbar */}
-      <rect x="16" y="12" width="32" height="3" rx="1.5" fill="#475569" />
+      {/* Overhead busbar & electrode clamps */}
+      <rect x="16" y="12" width="36" height="3.2" rx="1.6" fill="#44403c" />
 
-      {/* Furnace roof & crucible shell */}
+      {/* Three Søderberg graphite electrodes (Phase C asymmetrically lifted on ALERT) */}
+      <rect x="21" y="6" width="4.4" height="26" rx="1.6" fill={isStandby ? "#57534e" : "#d6cfc4"} />
+      <rect x="31.8" y="4.5" width="4.4" height="28.5" rx="1.6" fill={isStandby ? "#57534e" : "#f5efe6"} />
+      <rect
+        x="42.6"
+        y={isAlert ? "4" : "6"}
+        width="4.4"
+        height={isAlert ? "20" : "26"}
+        rx="1.6"
+        fill={isAlert ? "#fca5a5" : isStandby ? "#57534e" : "#d6cfc4"}
+      />
+
+      {/* Refractory furnace vessel cutaway */}
       <path
-        d="M12 24H52L49 49C48.5 53.5 44.8 57 40.2 57H23.8C19.2 57 15.5 53.5 15 49L12 24Z"
-        fill="#0b1220"
+        d="M11 24H57L53 51C52.4 55.6 48.5 59 43.9 59H24.1C19.5 59 15.6 55.6 15 51L11 24Z"
+        fill="#0d0b09"
         stroke={shellStroke}
-        strokeWidth="2.4"
+        strokeWidth="2.2"
         strokeLinejoin="round"
       />
 
-      {/* Molten bath glow inside furnace */}
+      {/* Tap-hole notch on right lower wall */}
+      <path d="M53.5 47H58.5" stroke={shellStroke} strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* Slag + molten SiMn hearth layer */}
       <path
-        d="M17.5 39C22 36.5 26 41.5 32 39C38 36.5 42 41.5 46.5 39L45.4 48.2C45 51.3 42.4 53.5 39.3 53.5H24.7C21.6 53.5 19 51.3 18.6 48.2L17.5 39Z"
-        fill={glowColor}
-        fillOpacity={status === "STANDBY" ? 0.25 : 0.85}
+        d="M17.2 40.5C22.4 38 27.6 42.5 34 40C40.4 37.5 45.6 42.2 50.8 40.5L49.5 50.2C49.1 53.3 46.5 55.5 43.4 55.5H24.6C21.5 55.5 18.9 53.3 18.5 50.2L17.2 40.5Z"
+        fill={`url(#${gradId})`}
+        fillOpacity={isStandby ? 0.35 : 0.92}
       />
 
-      {/* Electric arc sparks */}
-      {status !== "STANDBY" && (
-        <>
-          <circle cx="22" cy="34" r="1.8" fill="#fde68a" />
-          <circle cx="32" cy="33" r="2.2" fill="#fef3c7" />
-          <circle cx="42" cy="34" r="1.8" fill="#fde68a" />
-        </>
+      {/* Electric arc glow beneath electrode tips */}
+      {!isStandby && (
+        <g className="furnace-arc-glow">
+          <circle cx="23.2" cy="35" r="2.1" fill="#fde68a" />
+          <circle cx="34" cy="35.5" r="2.5" fill="#ffffff" />
+          <circle
+            cx="44.8"
+            cy={isAlert ? "28.5" : "35"}
+            r={isAlert ? "3.2" : "2.1"}
+            fill={isAlert ? "#ef4444" : "#fde68a"}
+          />
+          {isAlert && (
+            <path
+              d="M44.8 31.5L42.5 36.2L46.5 35.8L44.2 39.8"
+              stroke="#fca5a5"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+        </g>
       )}
     </svg>
   );

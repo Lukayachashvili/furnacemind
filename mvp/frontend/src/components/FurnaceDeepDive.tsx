@@ -42,11 +42,11 @@ interface FurnaceDeepDiveProps {
 }
 
 const TOOLTIP_STYLE: React.CSSProperties = {
-  background: "rgba(8, 13, 23, 0.96)",
-  border: "1px solid rgba(148, 163, 184, 0.3)",
+  background: "rgba(16, 13, 11, 0.97)",
+  border: "1px solid rgba(232, 212, 188, 0.28)",
   borderRadius: 10,
   fontSize: 12,
-  boxShadow: "0 10px 28px rgba(0, 0, 0, 0.55)",
+  boxShadow: "0 12px 28px rgba(0, 0, 0, 0.65)",
 };
 
 export function FurnaceDeepDive({
@@ -212,12 +212,12 @@ export function FurnaceDeepDive({
                   margin={{ top: 6, right: 14, left: -14, bottom: 0 }}
                 >
                   <CartesianGrid
-                    stroke="rgba(148, 163, 184, 0.12)"
+                    stroke="rgba(232, 212, 188, 0.1)"
                     strokeDasharray="3 3"
                   />
-                  <XAxis dataKey="timeLabel" stroke="#64748b" fontSize={11} />
+                  <XAxis dataKey="timeLabel" stroke="#8a7f72" fontSize={11} />
                   <YAxis
-                    stroke="#64748b"
+                    stroke="#8a7f72"
                     fontSize={11}
                     domain={["auto", "auto"]}
                   />
@@ -227,7 +227,7 @@ export function FurnaceDeepDive({
                     type="monotone"
                     dataKey="i_a_ka"
                     name={td.phaseA}
-                    stroke="#38bdf8"
+                    stroke="#ffb84d"
                     dot={false}
                     strokeWidth={2.1}
                   />
@@ -235,7 +235,7 @@ export function FurnaceDeepDive({
                     type="monotone"
                     dataKey="i_b_ka"
                     name={td.phaseB}
-                    stroke="#f59e0b"
+                    stroke="#ff6b1a"
                     dot={false}
                     strokeWidth={2.1}
                   />
@@ -243,7 +243,7 @@ export function FurnaceDeepDive({
                     type="monotone"
                     dataKey="i_c_ka"
                     name={td.phaseC}
-                    stroke="#a78bfa"
+                    stroke="#c084fc"
                     dot={false}
                     strokeWidth={2.1}
                   />
@@ -263,12 +263,12 @@ export function FurnaceDeepDive({
                   margin={{ top: 6, right: 14, left: -8, bottom: 0 }}
                 >
                   <CartesianGrid
-                    stroke="rgba(148, 163, 184, 0.12)"
+                    stroke="rgba(232, 212, 188, 0.1)"
                     strokeDasharray="3 3"
                   />
-                  <XAxis dataKey="timeLabel" stroke="#64748b" fontSize={11} />
+                  <XAxis dataKey="timeLabel" stroke="#8a7f72" fontSize={11} />
                   <YAxis
-                    stroke="#64748b"
+                    stroke="#8a7f72"
                     fontSize={11}
                     domain={["dataMin - 80", "dataMax + 80"]}
                   />
@@ -276,11 +276,11 @@ export function FurnaceDeepDive({
                   <Legend wrapperStyle={{ fontSize: 11.5 }} />
                   <ReferenceLine
                     y={4500}
-                    stroke="#10b981"
+                    stroke="#22c55e"
                     strokeDasharray="4 4"
                     label={{
                       value: td.targetLabel,
-                      fill: "#34d399",
+                      fill: "#4ade80",
                       fontSize: 10.5,
                     }}
                   />
@@ -288,14 +288,14 @@ export function FurnaceDeepDive({
                     type="monotone"
                     dataKey="predicted_sec_kwh_t"
                     name={td.softSensorSec}
-                    stroke="#f59e0b"
+                    stroke="#ff7b1c"
                     dot={false}
                     strokeWidth={2.4}
                   />
                   <Scatter
                     dataKey="lab_sec_kwh_t"
                     name={td.limsLabAssay}
-                    fill="#38bdf8"
+                    fill="#c084fc"
                   />
                 </ComposedChart>
               </ResponsiveContainer>

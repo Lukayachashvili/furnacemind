@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { FurnaceMindLogo } from "@/components/FurnaceMindLogo";
 import { MESSAGES, type DashboardTab, type Locale } from "@/lib/i18n";
 
 interface TopBarProps {
@@ -27,10 +28,14 @@ export function TopBar({
       <div className="topbar-wrap">
         <header className="topbar">
           <div className="brand">
-            <div className="brand-mark" aria-hidden="true">
-              FM
+            <FurnaceMindLogo size={40} />
+            <div className="brand-wordmark">
+              <h1>
+                <span className="brand-word-light">FURNACE</span>
+                <span className="brand-word-molten">MIND</span>
+              </h1>
+              <span className="brand-tag mono">SiMn · AI</span>
             </div>
-            <h1>{t.header.title}</h1>
           </div>
 
           <nav className="tab-bar" role="tablist" aria-label={t.header.navLabel}>

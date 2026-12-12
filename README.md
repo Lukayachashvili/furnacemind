@@ -1,3 +1,7 @@
+<p>
+  <img src="mvp/frontend/public/furnacemind-logo.svg" alt="FurnaceMind — SiMn Closed-Loop AI" height="56" />
+</p>
+
 # FurnaceMind
 
 **Live Demo / ცოცხალი დემო:** https://furnacemind.vercel.app · **API Docs:** https://furnacemind-api.vercel.app/docs  

@@ -22,11 +22,11 @@ import type {
 } from "@/lib/types";
 
 const TOOLTIP_STYLE: React.CSSProperties = {
-  background: "rgba(8, 13, 23, 0.96)",
-  border: "1px solid rgba(148, 163, 184, 0.3)",
+  background: "rgba(16, 13, 11, 0.97)",
+  border: "1px solid rgba(232, 212, 188, 0.28)",
   borderRadius: 10,
   fontSize: 12,
-  boxShadow: "0 10px 28px rgba(0, 0, 0, 0.55)",
+  boxShadow: "0 12px 28px rgba(0, 0, 0, 0.65)",
 };
 
 export function DispatchPanel({
@@ -65,20 +65,20 @@ export function DispatchPanel({
             margin={{ top: 8, right: 14, left: -8, bottom: 0 }}
           >
             <CartesianGrid
-              stroke="rgba(148, 163, 184, 0.12)"
+              stroke="rgba(232, 212, 188, 0.1)"
               strokeDasharray="3 3"
             />
-            <XAxis dataKey="label" stroke="#64748b" fontSize={11} />
+            <XAxis dataKey="label" stroke="#8a7f72" fontSize={11} />
             <YAxis
               yAxisId="mw"
-              stroke="#94a3b8"
+              stroke="#a89d90"
               fontSize={11}
               domain={[0, 270]}
             />
             <YAxis
               yAxisId="tariff"
               orientation="right"
-              stroke="#fbbf24"
+              stroke="#ffb84d"
               fontSize={11}
               domain={[0.03, 0.11]}
               tickFormatter={(v) => `$${Number(v).toFixed(2)}`}
@@ -90,8 +90,8 @@ export function DispatchPanel({
               type="monotone"
               dataKey="vartsikhe_hpp_mw"
               name={td.vartsikheHpp}
-              fill="rgba(56, 189, 248, 0.18)"
-              stroke="#38bdf8"
+              fill="rgba(192, 132, 252, 0.18)"
+              stroke="#c084fc"
               strokeWidth={1.6}
             />
             <Line
@@ -99,7 +99,7 @@ export function DispatchPanel({
               type="stepAfter"
               dataKey="baseline_total_mw"
               name={td.baselineFleet}
-              stroke="#94a3b8"
+              stroke="#9a8f82"
               strokeDasharray="5 5"
               dot={false}
               strokeWidth={2}
@@ -109,7 +109,7 @@ export function DispatchPanel({
               type="stepAfter"
               dataKey="optimized_total_mw"
               name={td.furnaceMindDispatch}
-              stroke="#10b981"
+              stroke="#22c55e"
               dot={false}
               strokeWidth={2.5}
             />
@@ -117,7 +117,7 @@ export function DispatchPanel({
               yAxisId="tariff"
               dataKey="tariff_usd_kwh"
               name={td.tariffSeries}
-              fill="rgba(245, 158, 11, 0.25)"
+              fill="rgba(255, 123, 28, 0.28)"
               barSize={10}
             />
           </ComposedChart>
@@ -363,23 +363,23 @@ export function SimulatorPanel({
                 margin={{ top: 6, right: 12, left: -12, bottom: 0 }}
               >
                 <CartesianGrid
-                  stroke="rgba(148, 163, 184, 0.12)"
+                  stroke="rgba(232, 212, 188, 0.1)"
                   strokeDasharray="3 3"
                 />
-                <XAxis dataKey="metric" stroke="#94a3b8" fontSize={11} />
-                <YAxis stroke="#64748b" fontSize={11} />
+                <XAxis dataKey="metric" stroke="#a89d90" fontSize={11} />
+                <YAxis stroke="#8a7f72" fontSize={11} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 <Legend wrapperStyle={{ fontSize: 11.5 }} />
                 <Bar
                   dataKey="baseline"
                   name={tw.legendBaseline}
-                  fill="#64748b"
+                  fill="#78716c"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="optimized"
                   name={tw.legendFurnaceMind}
-                  fill="#10b981"
+                  fill="#ff7b1c"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
