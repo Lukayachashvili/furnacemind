@@ -1,8 +1,10 @@
 import type { FurnaceSummary } from "./types";
 
 export type Locale = "en" | "ka";
+export type DashboardTab = "furnaces" | "dispatch" | "simulator";
 
 export const STORAGE_KEY = "furnacemind_lang";
+export const VISIBLE_FURNACE_IDS = [1, 2, 3, 4, 5] as const;
 
 export interface DecisionEntry {
   action: "accepted" | "rejected";
@@ -13,68 +15,39 @@ export interface Messages {
   metaTitle: string;
   header: {
     title: string;
-    subtitle: string;
-    navFleet: string;
-    navDeepDive: string;
-    navDispatch: string;
-    navWhatIf: string;
-    livePoll: string;
+    tabFurnaces: string;
+    tabDispatch: string;
+    tabSimulator: string;
+    live: string;
     languageLabel: string;
-  };
-  system: {
-    installedActive: (installed: number, active: number) => string;
-    furnacesFallback: string;
-    mlPrefix: string;
-    secMae: string;
-    dispatchPrefix: string;
-    readOnlyBadge: string;
+    navLabel: string;
   };
   banner: {
     errorPrefix: string;
-    errorHint: string;
     retryNow: string;
-    disclosureTitle: string;
-    disclosureBody: string;
-    co2Factor: string;
-  };
-  roi: {
-    ariaLabel: string;
-    energySavedLabel: string;
-    mlnKwhUnit: string;
-    targetSuffix: string;
-    energyValueLabel: string;
-    tariffAtPrefix: string;
-    paybackPrefix: string;
-    monthsShort: string;
-    mnRecoveryLabel: string;
-    mnRecoveryValue: string;
-    mnRecoverySub: string;
-    co2AvoidedLabel: string;
-    co2Unit: string;
-    commercialSummary: string;
-    loading: string;
   };
   fleet: {
     title: string;
-    subtitle: string;
-    fleetLoad: string;
-    fleetAvgSec: string;
-    activeAlerts: string;
-    loadingTelemetry: string;
+    selectHint: string;
+    loading: string;
+    furnaceAria: (num: string, status: string) => string;
+    closeDetails: string;
     power: string;
     predSec: string;
     imbalance: string;
     score: string;
+    mnRecovery: string;
+    tap: string;
+    resistance: string;
+    cosPhi: string;
+    production: string;
     off: string;
     leadSuffix: string;
     mwUnit: string;
     kwhTUnit: string;
+    tphUnit: string;
   };
   deepDive: {
-    titlePrefix: string;
-    subtitle: string;
-    tapLabel: string;
-    tphUnit: string;
     currentsChartTitle: string;
     phaseA: string;
     phaseB: string;
@@ -88,7 +61,6 @@ export interface Messages {
   };
   engine1: {
     title: string;
-    subtitle: string;
     inSpec: string;
     checkSpec: string;
     cokeAdjustment: string;
@@ -104,8 +76,6 @@ export interface Messages {
     predictedGrade: string;
     perHourUnit: string;
     copilotTitle: string;
-    sourceGemini: string;
-    sourceOffline: string;
     topDriversTitle: string;
     acceptBtn: string;
     rejectBtn: string;
@@ -113,7 +83,6 @@ export interface Messages {
   };
   dispatch: {
     title: string;
-    subtitle: (bandPct: number) => string;
     perDayUnit: string;
     peakImportChip: (mwh: string) => string;
     peakPauseChip: (hours: number) => string;
@@ -121,12 +90,10 @@ export interface Messages {
     baselineFleet: string;
     furnaceMindDispatch: string;
     tariffSeries: string;
-    summaryNote: string;
     dailyCostLabel: string;
   };
   whatIf: {
     title: string;
-    subtitle: string;
     presetHydro: string;
     presetMoisture: string;
     presetImbalance: string;
@@ -149,316 +116,222 @@ export interface Messages {
     barCo2: string;
     legendBaseline: string;
     legendFurnaceMind: string;
-    summaryHeading: string;
-  };
-  footer: {
-    note: string;
   };
 }
 
 export const MESSAGES: Record<Locale, Messages> = {
   en: {
-    metaTitle: "FurnaceMind — Closed-Loop Furnace & Energy Copilot",
+    metaTitle: "FurnaceMind",
     header: {
       title: "FurnaceMind",
-      subtitle: "Closed-Loop Furnace & Energy Copilot · Read-Only OT Boundary",
-      navFleet: "Fleet Tower",
-      navDeepDive: "Deep-Dive",
-      navDispatch: "24h Dispatch",
-      navWhatIf: "What-If Crisis",
-      livePoll: "Live 5s",
-      languageLabel: "Interface language",
-    },
-    system: {
-      installedActive: (installed, active) => `${installed} Installed / ${active} Active`,
-      furnacesFallback: "12 Furnaces",
-      mlPrefix: "Soft-Sensor",
-      secMae: "SEC MAE",
-      dispatchPrefix: "Dispatch",
-      readOnlyBadge: "Zero PLC Write-Back · Human-in-the-Loop",
+      tabFurnaces: "Furnaces",
+      tabDispatch: "Dispatch",
+      tabSimulator: "Simulator",
+      live: "Live",
+      languageLabel: "Language",
+      navLabel: "Views",
     },
     banner: {
-      errorPrefix: "Backend connection issue:",
-      errorHint: "Ensure uvicorn is running on port 8000.",
-      retryNow: "Retry Now",
-      disclosureTitle: "Synthetic Calibrated Demo [Assumption]:",
-      disclosureBody:
-        "12-furnace physics simulator calibrated to Zestafoni actuals (4.5–4.9 MWh/t [Contact], 12 installed [Verified] / 11 operating [Contact], 2–4h LIMS delay). Real plant accuracy is validated in the 6-week read-only pilot.",
-      co2Factor: "CO₂: 0.18 kg/kWh [Assumption]",
-    },
-    roi: {
-      ariaLabel: "Annual ROI Summary",
-      energySavedLabel: "Annual Energy Saved [Assumption]",
-      mlnKwhUnit: "mln kWh",
-      targetSuffix: "target",
-      energyValueLabel: "Annual Energy Value [Assumption]",
-      tariffAtPrefix: "At",
-      paybackPrefix: "Payback",
-      monthsShort: "mo",
-      mnRecoveryLabel: "Mn Recovery Upside [To Validate]",
-      mnRecoveryValue: "USD 1M+/yr",
-      mnRecoverySub: "+1.0–1.5% Mn recovery (less MnO trapped in slag)",
-      co2AvoidedLabel: "Annual CO₂ Avoided [Assumption]",
-      co2Unit: "t CO₂",
-      commercialSummary: "6-week pilot (1–2 furnaces) → USD 5–10k/mo SaaS + 10–15% Year-1 gain-share",
-      loading: "Loading...",
+      errorPrefix: "Connection error:",
+      retryNow: "Retry",
     },
     fleet: {
-      title: "12-Furnace Control Tower",
-      subtitle:
-        "Select any furnace to inspect 3-phase telemetry, pre-lab Soft-Sensor SEC, and operator copilot guidance.",
-      fleetLoad: "Fleet Load",
-      fleetAvgSec: "Fleet Avg SEC",
-      activeAlerts: "Active Alerts",
-      loadingTelemetry: "Loading 12-furnace live telemetry...",
+      title: "Furnaces",
+      selectHint: "Click any furnace to view full information.",
+      loading: "Loading furnaces...",
+      furnaceAria: (num, status) => `Furnace ${num} — ${status}`,
+      closeDetails: "Close",
       power: "Power",
       predSec: "Pred SEC",
       imbalance: "Imbalance",
       score: "Score",
+      mnRecovery: "Mn Recov.",
+      tap: "Tap",
+      resistance: "Resist.",
+      cosPhi: "cosφ",
+      production: "Output",
       off: "OFF",
-      leadSuffix: "m lead",
+      leadSuffix: "m",
       mwUnit: "MW",
       kwhTUnit: "kWh/t",
+      tphUnit: "t/h",
     },
     deepDive: {
-      titlePrefix: "Furnace Deep-Dive",
-      subtitle:
-        "180-minute 3-phase currents (kA) and Pre-Lab Soft-Sensor SEC vs delayed LIMS lab points (2–4h lag).",
-      tapLabel: "Tap",
-      tphUnit: "t/h",
-      currentsChartTitle: "3-Phase Electrode Currents (I_A, I_B, I_C in kA)",
-      phaseA: "Phase A (kA)",
-      phaseB: "Phase B (kA)",
-      phaseC: "Phase C (kA)",
-      secChartTitle: "Pre-Lab Soft-Sensor Predicted SEC (kWh/t) vs Delayed LIMS Lab Assays (2–4h lag)",
-      targetLabel: "4,500 Target",
-      softSensorSec: "Soft-Sensor SEC (kWh/t)",
-      limsLabAssay: "LIMS Lab Assay (Delayed)",
+      currentsChartTitle: "3-Phase Currents (kA)",
+      phaseA: "Phase A",
+      phaseB: "Phase B",
+      phaseC: "Phase C",
+      secChartTitle: "Soft-Sensor SEC vs LIMS (kWh/t)",
+      targetLabel: "4,500",
+      softSensorSec: "Soft-Sensor",
+      limsLabAssay: "LIMS Lab",
       nowLabel: "Now",
       minSuffix: "m",
     },
     engine1: {
-      title: "Engine 1 — Burden Optimizer & Operator Copilot",
-      subtitle: "SciPy SLSQP constrained to SiMn65 spec & slag basicity (CaO+MgO)/SiO₂.",
-      inSpec: "SiMn65 In Spec",
+      title: "Burden Optimizer & Copilot",
+      inSpec: "SiMn65 OK",
       checkSpec: "Check Spec",
-      cokeAdjustment: "Coke Adjustment",
-      quartziteAdjustment: "Quartzite Adjustment",
+      cokeAdjustment: "Coke",
+      quartziteAdjustment: "Quartzite",
       dolomiteOre: "Dolomite / Ore",
-      transformerTap: "Transformer Tap",
-      basicityPrefix: "Basicity B =",
+      transformerTap: "Tap",
+      basicityPrefix: "B =",
       tapPrefix: "Tap",
-      currentTapPrefix: "Current: Tap",
+      currentTapPrefix: "Now:",
       kgUnit: "kg",
-      expectedSecCut: "Expected SEC Cut",
-      expectedSaving: "Expected Saving",
-      predictedGrade: "Predicted Grade",
+      expectedSecCut: "SEC Cut",
+      expectedSaving: "Saving",
+      predictedGrade: "Grade",
       perHourUnit: "/h",
-      copilotTitle: "Operator Copilot (English · Advisory)",
-      sourceGemini: "Gemini API",
-      sourceOffline: "Offline Deterministic",
-      topDriversTitle: "Top Detected Drivers",
-      acceptBtn: "Accept Recommendation",
-      rejectBtn: "Reject / Keep Current",
-      loadingOpt: "Loading SLSQP optimization...",
+      copilotTitle: "Operator Copilot",
+      topDriversTitle: "Detected Drivers",
+      acceptBtn: "Accept",
+      rejectBtn: "Reject",
+      loadingOpt: "Optimizing...",
     },
     dispatch: {
-      title: "Engine 2 — 24h Multi-Furnace Energy Dispatch",
-      subtitle: (bandPct) =>
-        `Baseline vs PuLP MILP schedule within ±${bandPct}% thermal band + Vartsikhe HPP & hourly tariffs.`,
+      title: "24h Energy Dispatch",
       perDayUnit: "/day",
-      peakImportChip: (mwh) => `Peak Import −${mwh} MWh`,
-      peakPauseChip: (hours) => `${hours} Peak Pause Hrs`,
-      vartsikheHpp: "Vartsikhe HPP (MW)",
-      baselineFleet: "Baseline Fleet (MW)",
-      furnaceMindDispatch: "FurnaceMind Dispatch (MW)",
+      peakImportChip: (mwh) => `Peak −${mwh} MWh`,
+      peakPauseChip: (hours) => `${hours}h Pause`,
+      vartsikheHpp: "Vartsikhe HPP",
+      baselineFleet: "Baseline (MW)",
+      furnaceMindDispatch: "Optimized (MW)",
       tariffSeries: "Tariff ($/kWh)",
-      summaryNote:
-        "24h MILP dispatch shifts planned technological pauses into evening peaks within the safe ±7% thermal band [Assumption].",
       dailyCostLabel: "Daily cost:",
     },
     whatIf: {
-      title: "Interactive What-If Crisis Simulator",
-      subtitle:
-        "Stress-test hydro drought, wet ore, or phase imbalance — live before/after kWh, USD & CO₂.",
-      presetHydro: "Winter Hydro −35 MW",
-      presetMoisture: "Wet Ore +4.5%",
-      presetImbalance: "F-04 Imbalance 16%",
-      oreMoistureShock: "Ore Moisture Shock",
-      hppDelta: "Vartsikhe HPP Generation Delta",
-      targetImbalance: "Target Furnace Phase Imbalance",
+      title: "What-If Simulator",
+      presetHydro: "Hydro −35 MW",
+      presetMoisture: "Moisture +4.5%",
+      presetImbalance: "F-04 16%",
+      oreMoistureShock: "Ore Moisture",
+      hppDelta: "Vartsikhe HPP",
+      targetImbalance: "Phase Imbalance",
       runBtn: "Run",
-      runningBtn: "Running...",
-      dailyEnergySaved: "Daily Energy Saved",
-      dailyCostSaved: "Daily Cost Saved",
-      co2AvoidedLabel: "CO₂ Avoided (0.18 kg/kWh)",
+      runningBtn: "...",
+      dailyEnergySaved: "Energy Saved",
+      dailyCostSaved: "Cost Saved",
+      co2AvoidedLabel: "CO₂ Avoided",
       mwhPerDay: "MWh/d",
       mwhUnit: "MWh",
       perDayShort: "/d",
       perYearShort: "/yr",
       tonsPerDay: "t/d",
-      tonsCo2PerYear: "t CO₂/yr",
-      barCost: "Daily Cost ($)",
-      barMwh: "Daily MWh",
-      barCo2: "Daily CO₂ (t)",
+      tonsCo2PerYear: "t/yr",
+      barCost: "Cost ($)",
+      barMwh: "MWh",
+      barCo2: "CO₂ (t)",
       legendBaseline: "Baseline",
-      legendFurnaceMind: "FurnaceMind",
-      summaryHeading: "Scenario Copilot Brief",
-    },
-    footer: {
-      note: "FurnaceMind MVP · Advisory / Read-Only Architecture · Synthetic data calibrated to Zestafoni [Contact] & [Verified] figures; commercial & environmental factors marked [Assumption] to validate in 6-week pilot.",
+      legendFurnaceMind: "Optimized",
     },
   },
   ka: {
-    metaTitle: "FurnaceMind — ღუმელებისა და ენერგიის დახურული ციკლის კოპილოტი",
+    metaTitle: "FurnaceMind",
     header: {
       title: "FurnaceMind",
-      subtitle: "ღუმელებისა და ენერგიის კოპილოტი · მხოლოდ წაკითხვის OT საზღვარი",
-      navFleet: "ღუმელების პანელი",
-      navDeepDive: "დეტალური ანალიზი",
-      navDispatch: "24სთ დისპეტჩერი",
-      navWhatIf: "კრიზისის სიმულატორი",
-      livePoll: "ცოცხალი 5წმ",
-      languageLabel: "ინტერფეისის ენა",
-    },
-    system: {
-      installedActive: (installed, active) => `${installed} დამონტაჟებული / ${active} მუშა`,
-      furnacesFallback: "12 ღუმელი",
-      mlPrefix: "სოფტ-სენსორი",
-      secMae: "SEC MAE",
-      dispatchPrefix: "დისპეტჩერი",
-      readOnlyBadge: "PLC-ზე ჩაწერის გარეშე · ოპერატორის კონტროლით",
+      tabFurnaces: "ღუმელები",
+      tabDispatch: "განრიგი",
+      tabSimulator: "სიმულატორი",
+      live: "ცოცხალი",
+      languageLabel: "ენა",
+      navLabel: "განყოფილებები",
     },
     banner: {
-      errorPrefix: "სერვერთან კავშირის შეცდომა:",
-      errorHint: "დარწმუნდით, რომ uvicorn გაშვებულია 8000 პორტზე.",
-      retryNow: "თავიდან ცდა",
-      disclosureTitle: "კალიბრირებული სინთეზური დემო [Assumption]:",
-      disclosureBody:
-        "12-ღუმელიანი ფიზიკური სიმულატორი, კალიბრირებული ზესტაფონის მაჩვენებლებზე (4.5–4.9 მგვტ·სთ/ტ [Contact], 12 დამონტაჟებული [Verified] / 11 მუშა [Contact], 2–4სთ LIMS დაყოვნება). რეალური სიზუსტე მოწმდება 6-კვირიან პილოტში.",
-      co2Factor: "CO₂: 0.18 კგ/კვტ·სთ [Assumption]",
-    },
-    roi: {
-      ariaLabel: "წლიური ეკონომიკური ეფექტი",
-      energySavedLabel: "წლიური ენერგიის დაზოგვა [Assumption]",
-      mlnKwhUnit: "მლნ კვტ·სთ",
-      targetSuffix: "მიზანი",
-      energyValueLabel: "წლიური ენერგიის ეფექტი [Assumption]",
-      tariffAtPrefix: "ტარიფით",
-      paybackPrefix: "უკუგება",
-      monthsShort: "თვე",
-      mnRecoveryLabel: "Mn ამოკრეფის პოტენციალი [To Validate]",
-      mnRecoveryValue: "USD 1M+/წ",
-      mnRecoverySub: "+1.0–1.5% Mn ამოკრეფა (ნაკლები MnO დანაკარგი წიდაში)",
-      co2AvoidedLabel: "წლიური CO₂ შემცირება [Assumption]",
-      co2Unit: "ტ CO₂",
-      commercialSummary: "6-კვირიანი პილოტი (1–2 ღუმელი) → USD 5–10k/თვე SaaS + 10–15% 1-ლი წლის წილი",
-      loading: "იტვირთება...",
+      errorPrefix: "კავშირის შეცდომა:",
+      retryNow: "ცდა",
     },
     fleet: {
-      title: "12-ღუმელიანი მართვის ცენტრი",
-      subtitle:
-        "აირჩიეთ ნებისმიერი ღუმელი 3-ფაზა ტელემეტრიის, ლაბორატორიამდელი სოფტ-სენსორისა და ოპერატორის კოპილოტის სანახავად.",
-      fleetLoad: "ჯამური დატვირთვა",
-      fleetAvgSec: "საშუალო SEC",
-      activeAlerts: "აქტიური გაფრთხილება",
-      loadingTelemetry: "იტვირთება 12 ღუმელის ცოცხალი ტელემეტრია...",
+      title: "ღუმელები",
+      selectHint: "დააწკაპუნეთ ღუმელზე სრული ინფორმაციის სანახავად.",
+      loading: "იტვირთება...",
+      furnaceAria: (num, status) => `ღუმელი ${num} — ${status}`,
+      closeDetails: "დახურვა",
       power: "სიმძლავრე",
-      predSec: "პროგნ. SEC",
+      predSec: "SEC",
       imbalance: "დისბალანსი",
       score: "ქულა",
+      mnRecovery: "Mn ამოკრ.",
+      tap: "საფეხური",
+      resistance: "წინაღობა",
+      cosPhi: "cosφ",
+      production: "წარმადობა",
       off: "გამორთ.",
-      leadSuffix: "წთ წინასწარ",
+      leadSuffix: "წთ",
       mwUnit: "მგვტ",
       kwhTUnit: "კვტ·სთ/ტ",
+      tphUnit: "ტ/სთ",
     },
     deepDive: {
-      titlePrefix: "ღუმელის დეტალური ანალიზი",
-      subtitle:
-        "180-წუთიანი 3-ფაზა დენები (კა) და სოფტ-სენსორის SEC პროგნოზი დაყოვნებულ LIMS ანალიზებთან შედარებით (2–4სთ).",
-      tapLabel: "საფეხური",
-      tphUnit: "ტ/სთ",
-      currentsChartTitle: "3-ფაზა ელექტროდების დენები (I_A, I_B, I_C კა-ში)",
-      phaseA: "ფაზა A (კა)",
-      phaseB: "ფაზა B (კა)",
-      phaseC: "ფაზა C (კა)",
-      secChartTitle: "სოფტ-სენსორის პროგნოზირებული SEC (კვტ·სთ/ტ) vs დაყოვნებული LIMS ანალიზი (2–4სთ)",
-      targetLabel: "4,500 მიზანი",
-      softSensorSec: "სოფტ-სენსორი SEC (კვტ·სთ/ტ)",
-      limsLabAssay: "LIMS ლაბორატორია (დაყოვნებული)",
+      currentsChartTitle: "3-ფაზა დენები (კა)",
+      phaseA: "ფაზა A",
+      phaseB: "ფაზა B",
+      phaseC: "ფაზა C",
+      secChartTitle: "სოფტ-სენსორი SEC vs LIMS",
+      targetLabel: "4,500",
+      softSensorSec: "სოფტ-სენსორი",
+      limsLabAssay: "LIMS ლაბ.",
       nowLabel: "ახლა",
       minSuffix: "წთ",
     },
     engine1: {
-      title: "ძრავი 1 — შიხტის ოპტიმიზატორი და კოპილოტი",
-      subtitle: "SciPy SLSQP ოპტიმიზაცია SiMn65 მარკისა და წიდის ფუძიანობის (CaO+MgO)/SiO₂ დაცვით.",
-      inSpec: "SiMn65 სტანდარტშია",
-      checkSpec: "შეამოწმეთ სტანდარტი",
-      cokeAdjustment: "კოქსის კორექცია",
-      quartziteAdjustment: "კვარციტის კორექცია",
-      dolomiteOre: "დოლომიტი / მადანი",
-      transformerTap: "ტრანსფორმატორის საფეხური",
-      basicityPrefix: "ფუძიანობა B =",
-      tapPrefix: "საფეხური",
-      currentTapPrefix: "მიმდინარე: საფეხური",
+      title: "შიხტის ოპტიმიზატორი",
+      inSpec: "SiMn65 OK",
+      checkSpec: "სტანდარტი",
+      cokeAdjustment: "კოქსი",
+      quartziteAdjustment: "კვარციტი",
+      dolomiteOre: "დოლომ. / მადანი",
+      transformerTap: "საფეხური",
+      basicityPrefix: "B =",
+      tapPrefix: "საფ.",
+      currentTapPrefix: "ახლა:",
       kgUnit: "კგ",
-      expectedSecCut: "მოსალოდნელი SEC კლება",
-      expectedSaving: "მოსალოდნელი დაზოგვა",
-      predictedGrade: "პროგნოზირებული მარკა",
+      expectedSecCut: "SEC კლება",
+      expectedSaving: "დაზოგვა",
+      predictedGrade: "მარკა",
       perHourUnit: "/სთ",
-      copilotTitle: "ოპერატორის კოპილოტი (ქართული · სარეკომენდაციო)",
-      sourceGemini: "Gemini API",
-      sourceOffline: "ოფლაინ დეტერმინისტული",
-      topDriversTitle: "ძირითადი გამოვლენილი ფაქტორები",
-      acceptBtn: "რეკომენდაციის მიღება",
-      rejectBtn: "უარყოფა / მიმდინარის შენარჩუნება",
-      loadingOpt: "იტვირთება SLSQP ოპტიმიზაცია...",
+      copilotTitle: "ოპერატორის კოპილოტი",
+      topDriversTitle: "ფაქტორები",
+      acceptBtn: "მიღება",
+      rejectBtn: "უარყოფა",
+      loadingOpt: "ითვლება...",
     },
     dispatch: {
-      title: "ძრავი 2 — 24-საათიანი ენერგიის დისპეტჩერიზაცია",
-      subtitle: (bandPct) =>
-        `საბაზისო vs PuLP MILP გრაფიკი ±${bandPct}% თერმულ დიაპაზონში + ვარციხის ჰესი და საათობრივი ტარიფები.`,
+      title: "24სთ ენერგიის განრიგი",
       perDayUnit: "/დღე",
-      peakImportChip: (mwh) => `პიკური იმპორტი −${mwh} მგვტ·სთ`,
-      peakPauseChip: (hours) => `${hours} პიკური პაუზის სთ`,
-      vartsikheHpp: "ვარციხის ჰესი (მგვტ)",
-      baselineFleet: "საბაზისო დატვირთვა (მგვტ)",
-      furnaceMindDispatch: "FurnaceMind განრიგი (მგვტ)",
+      peakImportChip: (mwh) => `პიკი −${mwh} მგვტ·სთ`,
+      peakPauseChip: (hours) => `${hours}სთ პაუზა`,
+      vartsikheHpp: "ვარციხის ჰესი",
+      baselineFleet: "საბაზისო (მგვტ)",
+      furnaceMindDispatch: "ოპტიმალური (მგვტ)",
       tariffSeries: "ტარიფი ($/კვტ·სთ)",
-      summaryNote:
-        "24სთ MILP დისპეტჩერი გეგმურ ტექნოლოგიურ პაუზებს პიკურ საათებში გადააქვს ±7% უსაფრთხო თერმულ ზღვარში [Assumption].",
       dailyCostLabel: "დღიური ხარჯი:",
     },
     whatIf: {
-      title: "ინტერაქტიული What-If კრიზისის სიმულატორი",
-      subtitle:
-        "გამოსცადეთ ჰესის ვარდნა, ტენიანი მადანი ან ფაზური დისბალანსი — ცოცხალი შედარება კვტ·სთ, USD და CO₂.",
-      presetHydro: "ზამთრის ჰესი −35 მგვტ",
-      presetMoisture: "ტენიანი მადანი +4.5%",
-      presetImbalance: "F-04 დისბალანსი 16%",
-      oreMoistureShock: "მადნის ტენიანობის ცვლილება",
-      hppDelta: "ვარციხის ჰესის გენერაციის ცვლილება",
-      targetImbalance: "სამიზნე ღუმელის ფაზური დისბალანსი",
+      title: "What-If სიმულატორი",
+      presetHydro: "ჰესი −35 მგვტ",
+      presetMoisture: "ტენი +4.5%",
+      presetImbalance: "F-04 16%",
+      oreMoistureShock: "მადნის ტენი",
+      hppDelta: "ვარციხის ჰესი",
+      targetImbalance: "დისბალანსი",
       runBtn: "გაშვება",
-      runningBtn: "ითვლება...",
-      dailyEnergySaved: "დღიური ენერგიის დაზოგვა",
-      dailyCostSaved: "დღიური ხარჯის დაზოგვა",
-      co2AvoidedLabel: "CO₂ შემცირება (0.18 კგ/კვტ·სთ)",
+      runningBtn: "...",
+      dailyEnergySaved: "ენერგია",
+      dailyCostSaved: "დაზოგვა",
+      co2AvoidedLabel: "CO₂ კლება",
       mwhPerDay: "მგვტ·სთ/დ",
       mwhUnit: "მგვტ·სთ",
-      perDayShort: "/დღე",
+      perDayShort: "/დ",
       perYearShort: "/წ",
       tonsPerDay: "ტ/დ",
-      tonsCo2PerYear: "ტ CO₂/წ",
-      barCost: "დღიური ხარჯი ($)",
-      barMwh: "დღიური მგვტ·სთ",
-      barCo2: "დღიური CO₂ (ტ)",
+      tonsCo2PerYear: "ტ/წ",
+      barCost: "ხარჯი ($)",
+      barMwh: "მგვტ·სთ",
+      barCo2: "CO₂ (ტ)",
       legendBaseline: "საბაზისო",
-      legendFurnaceMind: "FurnaceMind",
-      summaryHeading: "სცენარის კოპილოტის შეჯამება",
-    },
-    footer: {
-      note: "FurnaceMind MVP · სარეკომენდაციო / მხოლოდ წაკითხვის არქიტექტურა · ზესტაფონის [Contact] და [Verified] მაჩვენებლებზე კალიბრირებული სინთეზური მონაცემები; კომერციული და გარემოსდაცვითი ფაქტორები [Assumption] მოწმდება 6-კვირიან პილოტში.",
+      legendFurnaceMind: "ოპტიმალური",
     },
   },
 };
@@ -477,9 +350,9 @@ const ALERT_BADGE_MAP_KA: Record<string, string> = {
 
 const FURNACE_SUFFIX_KA: Record<string, string> = {
   Legacy: "საბაზისო",
-  "Mid-Life": "საშუალო რესურსი",
-  "Alert Unit": "განგაშის ერთეული",
-  "Watch Unit": "დაკვირვების ქვეშ",
+  "Mid-Life": "საშუალო",
+  "Alert Unit": "განგაში",
+  "Watch Unit": "დაკვირვება",
   Upgraded: "განახლებული",
   Modern: "მოდერნიზებული",
   Standby: "რეზერვი",
@@ -525,15 +398,15 @@ export function persistLocale(
 }
 
 export function localizeStatus(status: FurnaceSummary["status"], locale: Locale): string {
-  if (locale === "ka") {
-    return STATUS_MAP_KA[status] ?? status;
+  if (locale === "ka" && Object.hasOwn(STATUS_MAP_KA, status)) {
+    return STATUS_MAP_KA[status];
   }
   return status;
 }
 
 export function localizeAlertBadge(badge: string, locale: Locale): string {
-  if (locale === "ka") {
-    return ALERT_BADGE_MAP_KA[badge] ?? badge;
+  if (locale === "ka" && Object.hasOwn(ALERT_BADGE_MAP_KA, badge)) {
+    return ALERT_BADGE_MAP_KA[badge];
   }
   return badge;
 }
@@ -543,22 +416,21 @@ export function localizeFurnaceName(name: string, locale: Locale): string {
   const match = /^Furnace #(\d+)\s*\((.+)\)$/.exec(name.trim());
   if (!match) return name;
   const [, num, suffix] = match;
-  const localizedSuffix = FURNACE_SUFFIX_KA[suffix];
-  if (!localizedSuffix) return name;
-  return `ღუმელი #${num} (${localizedSuffix})`;
+  if (!Object.hasOwn(FURNACE_SUFFIX_KA, suffix)) return name;
+  return `ღუმელი #${num} (${FURNACE_SUFFIX_KA[suffix]})`;
 }
 
 export function formatDecisionLog(entry: DecisionEntry, locale: Locale): string {
   if (locale === "ka") {
     if (entry.action === "accepted") {
-      return `მიღებულია ${entry.time}-ზე (ჩანიშნულია გადასწავლებისთვის; PLC-ზე ჩაწერა გამორთულია)`;
+      return `მიღებულია · ${entry.time}`;
     }
-    return `უარყოფილია ცვლის ოპერატორის მიერ ${entry.time}-ზე`;
+    return `უარყოფილია · ${entry.time}`;
   }
   if (entry.action === "accepted") {
-    return `ACCEPTED at ${entry.time} (logged for retraining; zero PLC write)`;
+    return `ACCEPTED · ${entry.time}`;
   }
-  return `REJECTED by shift operator at ${entry.time}`;
+  return `REJECTED · ${entry.time}`;
 }
 
 export function formatSignedDelta(value: number, unit: string): string {

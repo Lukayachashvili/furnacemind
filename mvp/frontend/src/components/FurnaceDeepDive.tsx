@@ -18,7 +18,9 @@ import {
   MESSAGES,
   formatDecisionLog,
   formatSignedDelta,
+  localizeAlertBadge,
   localizeFurnaceName,
+  localizeStatus,
   type DecisionEntry,
   type Locale,
 } from "@/lib/i18n";
@@ -30,12 +32,12 @@ import type {
 
 interface FurnaceDeepDiveProps {
   locale: Locale;
-  selectedId: number;
   selectedFurnace: FurnaceSummary | null;
   series: FurnaceSeriesResponse | null;
   rec: FurnaceRecommendationResponse | null;
   decisionEntry: DecisionEntry | undefined;
   onDecision: (furnaceId: number, action: "accepted" | "rejected") => void;
+  onClose: () => void;
 }
 
 const TOOLTIP_STYLE: React.CSSProperties = {
@@ -48,12 +50,12 @@ const TOOLTIP_STYLE: React.CSSProperties = {
 
 export function FurnaceDeepDive({
   locale,
-  selectedId,
   selectedFurnace,
   series,
   rec,
   decisionEntry,
   onDecision,
+  onClose,
 }: FurnaceDeepDiveProps) {
   const td = MESSAGES[locale].deepDive;
   const te = MESSAGES[locale].engine1;
@@ -77,6 +79,28 @@ export function FurnaceDeepDive({
       }));
   }, [series, td.minSuffix, td.nowLabel]);
 
+  if (!selectedFurnace) {
+    return <div className="select-hint-bar">{tf.selectHint}</div>;
+  }
+
+  const scoreColor =
+    selectedFurnace.status === "STANDBY"
+      ? "#64748b"
+      : selectedFurnace.efficiency_score >= 82
+      ? "#10b981"
+      : selectedFurnace.efficiency_score >= 70
+      ? "#f59e0b"
+      : "#ef4444";
+
+  const statusPill =
+    selectedFurnace.status === "ALERT"
+      ? "pill-red"
+      : selectedFurnace.status === "WATCH"
+      ? "pill-amber"
+      : selectedFurnace.status === "OPTIMAL"
+      ? "pill-green"
+      : "pill-muted";
+
   const drivers = rec
     ? locale === "ka"
       ? rec.top_drivers_ka
@@ -89,288 +113,334 @@ export function FurnaceDeepDive({
     : "";
 
   return (
-    <section id="deep-dive" className="two-col section-anchor">
-      <div className="panel" style={{ marginBottom: 0 }}>
-        <div className="panel-header">
-          <div>
-            <h2 className="panel-title">
-              {td.titlePrefix} —{" "}
-              {selectedFurnace
-                ? `${selectedFurnace.code} · ${localizeFurnaceName(selectedFurnace.name, locale)}`
-                : `F-${String(selectedId).padStart(2, "0")}`}
-            </h2>
-            <p className="panel-subtitle">{td.subtitle}</p>
-          </div>
-          {selectedFurnace && selectedFurnace.is_active && (
-            <div className="badges">
-              <span className="pill mono">
-                {td.tapLabel} {selectedFurnace.transformer_tap}
-              </span>
-              <span className="pill mono">
-                R = {selectedFurnace.resistance_mohm.toFixed(2)} mΩ
-              </span>
-              <span className="pill mono">
-                cosφ {selectedFurnace.cos_phi.toFixed(2)}
-              </span>
-              <span className="pill mono">
-                {selectedFurnace.production_tph.toFixed(2)} {td.tphUnit}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="subcard">
-          <div className="kpi-label" style={{ marginBottom: 8 }}>
-            {td.currentsChartTitle}
-          </div>
-          <div className="chart-box">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart
-                data={chartSeries}
-                margin={{ top: 6, right: 16, left: -12, bottom: 0 }}
-              >
-                <CartesianGrid
-                  stroke="rgba(148, 163, 184, 0.12)"
-                  strokeDasharray="3 3"
-                />
-                <XAxis dataKey="timeLabel" stroke="#64748b" fontSize={11} />
-                <YAxis
-                  stroke="#64748b"
-                  fontSize={11}
-                  domain={["auto", "auto"]}
-                />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Legend wrapperStyle={{ fontSize: 11.5 }} />
-                <Line
-                  type="monotone"
-                  dataKey="i_a_ka"
-                  name={td.phaseA}
-                  stroke="#38bdf8"
-                  dot={false}
-                  strokeWidth={2.1}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="i_b_ka"
-                  name={td.phaseB}
-                  stroke="#f59e0b"
-                  dot={false}
-                  strokeWidth={2.1}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="i_c_ka"
-                  name={td.phaseC}
-                  stroke="#a78bfa"
-                  dot={false}
-                  strokeWidth={2.1}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="subcard">
-          <div className="kpi-label" style={{ marginBottom: 8 }}>
-            {td.secChartTitle}
-          </div>
-          <div className="chart-box">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart
-                data={chartSeries}
-                margin={{ top: 6, right: 16, left: -6, bottom: 0 }}
-              >
-                <CartesianGrid
-                  stroke="rgba(148, 163, 184, 0.12)"
-                  strokeDasharray="3 3"
-                />
-                <XAxis dataKey="timeLabel" stroke="#64748b" fontSize={11} />
-                <YAxis
-                  stroke="#64748b"
-                  fontSize={11}
-                  domain={["dataMin - 80", "dataMax + 80"]}
-                />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Legend wrapperStyle={{ fontSize: 11.5 }} />
-                <ReferenceLine
-                  y={4500}
-                  stroke="#10b981"
-                  strokeDasharray="4 4"
-                  label={{
-                    value: td.targetLabel,
-                    fill: "#34d399",
-                    fontSize: 10.5,
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="predicted_sec_kwh_t"
-                  name={td.softSensorSec}
-                  stroke="#f59e0b"
-                  dot={false}
-                  strokeWidth={2.4}
-                />
-                <Scatter
-                  dataKey="lab_sec_kwh_t"
-                  name={td.limsLabAssay}
-                  fill="#38bdf8"
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* Engine 1 Recommendation & Bilingual Copilot */}
-      <div className="panel" style={{ marginBottom: 0 }}>
-        <div className="panel-header">
-          <div>
-            <h2 className="panel-title">{te.title}</h2>
-            <p className="panel-subtitle">{te.subtitle}</p>
-          </div>
-          {rec && (
-            <span
-              className={`pill ${rec.simn65_in_spec ? "pill-green" : "pill-red"}`}
-            >
-              {rec.simn65_in_spec ? te.inSpec : te.checkSpec}
+    <section className="panel">
+      <div className="panel-header">
+        <div className="panel-title-row">
+          <h2 className="panel-title">
+            {selectedFurnace.code} ·{" "}
+            {localizeFurnaceName(selectedFurnace.name, locale)}
+          </h2>
+          <span className={`pill ${statusPill}`}>
+            {selectedFurnace.status === "ALERT" && <span className="dot-alert" />}
+            {localizeStatus(selectedFurnace.status, locale)}
+          </span>
+          {selectedFurnace.alert_badge && (
+            <span className="pill pill-red">
+              ⚠ {localizeAlertBadge(selectedFurnace.alert_badge, locale)}
+              {selectedFurnace.alert_lead_time_min
+                ? ` (${selectedFurnace.alert_lead_time_min}${tf.leadSuffix})`
+                : ""}
             </span>
           )}
         </div>
 
-        {rec ? (
-          <>
-            <div className="delta-grid">
-              <div className="delta-tile">
-                <div className="delta-tile-label">{te.cokeAdjustment}</div>
-                <div
-                  className="delta-tile-val mono"
-                  style={{ color: "#fbbf24" }}
-                >
-                  {formatSignedDelta(rec.deltas.coke_kg, te.kgUnit)}
-                </div>
-                <div className="kpi-sub mono">
-                  {rec.current_recipe.coke_kg} → {rec.recommended_recipe.coke_kg}{" "}
-                  {te.kgUnit}
-                </div>
-              </div>
+        <button type="button" className="btn btn-ghost" onClick={onClose}>
+          {tf.closeDetails}
+        </button>
+      </div>
 
-              <div className="delta-tile">
-                <div className="delta-tile-label">{te.quartziteAdjustment}</div>
-                <div
-                  className="delta-tile-val mono"
-                  style={{ color: "#38bdf8" }}
-                >
-                  {formatSignedDelta(rec.deltas.quartzite_kg, te.kgUnit)}
-                </div>
-                <div className="kpi-sub mono">
-                  {rec.current_recipe.quartzite_kg} →{" "}
-                  {rec.recommended_recipe.quartzite_kg} {te.kgUnit}
-                </div>
-              </div>
+      {/* Complete Live Metrics for Clicked Furnace */}
+      <div className="detail-metrics-grid">
+        <div className="metric-tile">
+          <div className="metric-label">{tf.power}</div>
+          <div className="metric-val mono">
+            {selectedFurnace.is_active
+              ? `${selectedFurnace.active_mw.toFixed(1)} ${tf.mwUnit}`
+              : `0.0 ${tf.mwUnit}`}
+          </div>
+        </div>
+        <div className="metric-tile">
+          <div className="metric-label">{tf.predSec}</div>
+          <div className="metric-val mono">
+            {selectedFurnace.is_active
+              ? `${selectedFurnace.predicted_sec_kwh_t.toFixed(0)} ${tf.kwhTUnit}`
+              : "—"}
+          </div>
+        </div>
+        <div className="metric-tile">
+          <div className="metric-label">{tf.imbalance}</div>
+          <div className="metric-val mono">
+            {selectedFurnace.is_active
+              ? `${selectedFurnace.phase_imbalance_pct.toFixed(1)}%`
+              : "—"}
+          </div>
+        </div>
+        <div className="metric-tile">
+          <div className="metric-label">{tf.score}</div>
+          <div className="metric-val mono" style={{ color: scoreColor }}>
+            {selectedFurnace.is_active
+              ? `${selectedFurnace.efficiency_score}/100`
+              : tf.off}
+          </div>
+        </div>
+        <div className="metric-tile">
+          <div className="metric-label">
+            {tf.tap} · {tf.cosPhi} · R
+          </div>
+          <div className="metric-val mono">
+            {selectedFurnace.transformer_tap} ·{" "}
+            {selectedFurnace.cos_phi.toFixed(2)} ·{" "}
+            {selectedFurnace.resistance_mohm.toFixed(2)}mΩ
+          </div>
+        </div>
+        <div className="metric-tile">
+          <div className="metric-label">
+            {tf.production} · {tf.mnRecovery}
+          </div>
+          <div className="metric-val mono">
+            {selectedFurnace.is_active
+              ? `${selectedFurnace.production_tph.toFixed(1)} ${tf.tphUnit} · ${selectedFurnace.predicted_mn_recovery_pct.toFixed(1)}%`
+              : "—"}
+          </div>
+        </div>
+      </div>
 
-              <div className="delta-tile">
-                <div className="delta-tile-label">{te.dolomiteOre}</div>
-                <div className="delta-tile-val mono">
-                  {formatSignedDelta(rec.deltas.dolomite_kg, te.kgUnit)} ·{" "}
-                  {formatSignedDelta(rec.deltas.ore_kg, te.kgUnit)}
-                </div>
-                <div className="kpi-sub mono">
-                  {te.basicityPrefix} {rec.predicted_slag_basicity.toFixed(2)}
-                </div>
-              </div>
-
-              <div className="delta-tile">
-                <div className="delta-tile-label">{te.transformerTap}</div>
-                <div
-                  className="delta-tile-val mono"
-                  style={{ color: "#a78bfa" }}
-                >
-                  {te.tapPrefix} {rec.recommended_recipe.transformer_tap}
-                </div>
-                <div className="kpi-sub mono">
-                  {te.currentTapPrefix} {rec.current_recipe.transformer_tap}
-                </div>
-              </div>
+      {/* Charts + Burden Optimizer & Copilot */}
+      <div className="two-col">
+        <div>
+          <div className="subcard">
+            <div className="kpi-label" style={{ marginBottom: 8 }}>
+              {td.currentsChartTitle}
             </div>
-
-            <div className="compare-grid">
-              <div className="compare-tile">
-                <div className="fc-metric-label">{te.expectedSecCut}</div>
-                <div
-                  className="fc-metric-val mono"
-                  style={{ color: "#34d399" }}
+            <div className="chart-box">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart
+                  data={chartSeries}
+                  margin={{ top: 6, right: 14, left: -14, bottom: 0 }}
                 >
-                  −{rec.expected_delta_kwh_t.toFixed(0)} {tf.kwhTUnit}
+                  <CartesianGrid
+                    stroke="rgba(148, 163, 184, 0.12)"
+                    strokeDasharray="3 3"
+                  />
+                  <XAxis dataKey="timeLabel" stroke="#64748b" fontSize={11} />
+                  <YAxis
+                    stroke="#64748b"
+                    fontSize={11}
+                    domain={["auto", "auto"]}
+                  />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <Legend wrapperStyle={{ fontSize: 11.5 }} />
+                  <Line
+                    type="monotone"
+                    dataKey="i_a_ka"
+                    name={td.phaseA}
+                    stroke="#38bdf8"
+                    dot={false}
+                    strokeWidth={2.1}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="i_b_ka"
+                    name={td.phaseB}
+                    stroke="#f59e0b"
+                    dot={false}
+                    strokeWidth={2.1}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="i_c_ka"
+                    name={td.phaseC}
+                    stroke="#a78bfa"
+                    dot={false}
+                    strokeWidth={2.1}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="subcard">
+            <div className="kpi-label" style={{ marginBottom: 8 }}>
+              {td.secChartTitle}
+            </div>
+            <div className="chart-box">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart
+                  data={chartSeries}
+                  margin={{ top: 6, right: 14, left: -8, bottom: 0 }}
+                >
+                  <CartesianGrid
+                    stroke="rgba(148, 163, 184, 0.12)"
+                    strokeDasharray="3 3"
+                  />
+                  <XAxis dataKey="timeLabel" stroke="#64748b" fontSize={11} />
+                  <YAxis
+                    stroke="#64748b"
+                    fontSize={11}
+                    domain={["dataMin - 80", "dataMax + 80"]}
+                  />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <Legend wrapperStyle={{ fontSize: 11.5 }} />
+                  <ReferenceLine
+                    y={4500}
+                    stroke="#10b981"
+                    strokeDasharray="4 4"
+                    label={{
+                      value: td.targetLabel,
+                      fill: "#34d399",
+                      fontSize: 10.5,
+                    }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="predicted_sec_kwh_t"
+                    name={td.softSensorSec}
+                    stroke="#f59e0b"
+                    dot={false}
+                    strokeWidth={2.4}
+                  />
+                  <Scatter
+                    dataKey="lab_sec_kwh_t"
+                    name={td.limsLabAssay}
+                    fill="#38bdf8"
+                  />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+
+        {/* Engine 1 Burden Optimizer & Copilot */}
+        <div className="subcard">
+          <div className="panel-header" style={{ marginBottom: 12, paddingBottom: 10 }}>
+            <h3 className="panel-title">{te.title}</h3>
+            {rec && (
+              <span
+                className={`pill ${rec.simn65_in_spec ? "pill-green" : "pill-red"}`}
+              >
+                {rec.simn65_in_spec ? te.inSpec : te.checkSpec}
+              </span>
+            )}
+          </div>
+
+          {rec ? (
+            <>
+              <div className="delta-grid">
+                <div className="delta-tile">
+                  <div className="delta-tile-label">{te.cokeAdjustment}</div>
+                  <div
+                    className="delta-tile-val mono"
+                    style={{ color: "#fbbf24" }}
+                  >
+                    {formatSignedDelta(rec.deltas.coke_kg, te.kgUnit)}
+                  </div>
+                  <div className="kpi-sub mono">
+                    {rec.current_recipe.coke_kg} → {rec.recommended_recipe.coke_kg}{" "}
+                    {te.kgUnit}
+                  </div>
+                </div>
+
+                <div className="delta-tile">
+                  <div className="delta-tile-label">{te.quartziteAdjustment}</div>
+                  <div
+                    className="delta-tile-val mono"
+                    style={{ color: "#38bdf8" }}
+                  >
+                    {formatSignedDelta(rec.deltas.quartzite_kg, te.kgUnit)}
+                  </div>
+                  <div className="kpi-sub mono">
+                    {rec.current_recipe.quartzite_kg} →{" "}
+                    {rec.recommended_recipe.quartzite_kg} {te.kgUnit}
+                  </div>
+                </div>
+
+                <div className="delta-tile">
+                  <div className="delta-tile-label">{te.dolomiteOre}</div>
+                  <div className="delta-tile-val mono">
+                    {formatSignedDelta(rec.deltas.dolomite_kg, te.kgUnit)} ·{" "}
+                    {formatSignedDelta(rec.deltas.ore_kg, te.kgUnit)}
+                  </div>
+                  <div className="kpi-sub mono">
+                    {te.basicityPrefix} {rec.predicted_slag_basicity.toFixed(2)}
+                  </div>
+                </div>
+
+                <div className="delta-tile">
+                  <div className="delta-tile-label">{te.transformerTap}</div>
+                  <div
+                    className="delta-tile-val mono"
+                    style={{ color: "#a78bfa" }}
+                  >
+                    {te.tapPrefix} {rec.recommended_recipe.transformer_tap}
+                  </div>
+                  <div className="kpi-sub mono">
+                    {te.currentTapPrefix} {rec.current_recipe.transformer_tap}
+                  </div>
                 </div>
               </div>
-              <div className="compare-tile">
-                <div className="fc-metric-label">{te.expectedSaving}</div>
-                <div
-                  className="fc-metric-val mono"
-                  style={{ color: "#34d399" }}
-                >
-                  ${rec.expected_saving_usd_h.toFixed(1)}
-                  {te.perHourUnit}
+
+              <div className="compare-grid">
+                <div className="compare-tile">
+                  <div className="fc-metric-label">{te.expectedSecCut}</div>
+                  <div
+                    className="fc-metric-val mono"
+                    style={{ color: "#34d399" }}
+                  >
+                    −{rec.expected_delta_kwh_t.toFixed(0)} {tf.kwhTUnit}
+                  </div>
+                </div>
+                <div className="compare-tile">
+                  <div className="fc-metric-label">{te.expectedSaving}</div>
+                  <div
+                    className="fc-metric-val mono"
+                    style={{ color: "#34d399" }}
+                  >
+                    ${rec.expected_saving_usd_h.toFixed(1)}
+                    {te.perHourUnit}
+                  </div>
+                </div>
+                <div className="compare-tile">
+                  <div className="fc-metric-label">{te.predictedGrade}</div>
+                  <div className="fc-metric-val mono">
+                    Mn {rec.predicted_alloy_mn_pct.toFixed(1)}% · Si{" "}
+                    {rec.predicted_alloy_si_pct.toFixed(1)}%
+                  </div>
                 </div>
               </div>
-              <div className="compare-tile">
-                <div className="fc-metric-label">{te.predictedGrade}</div>
-                <div className="fc-metric-val mono">
-                  Mn {rec.predicted_alloy_mn_pct.toFixed(1)}% · Si{" "}
-                  {rec.predicted_alloy_si_pct.toFixed(1)}%
+
+              <div className="copilot-box">
+                <div className="copilot-title">{te.copilotTitle}</div>
+                <p className="copilot-text">{copilotText}</p>
+              </div>
+
+              <div>
+                <div className="kpi-label">{te.topDriversTitle}</div>
+                <ul className="driver-list">
+                  {drivers.map((d, i) => (
+                    <li key={i} className="driver-item">
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="btn-row">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => onDecision(rec.furnace_id, "accepted")}
+                  >
+                    {te.acceptBtn}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    onClick={() => onDecision(rec.furnace_id, "rejected")}
+                  >
+                    {te.rejectBtn}
+                  </button>
                 </div>
+
+                {decisionEntry && (
+                  <p className="decision-log mono">
+                    {formatDecisionLog(decisionEntry, locale)}
+                  </p>
+                )}
               </div>
-            </div>
-
-            <div className="copilot-box">
-              <div className="copilot-title">
-                <span>{te.copilotTitle}</span>
-                <span className="pill mono" style={{ fontSize: 10.5 }}>
-                  {rec.copilot_source === "gemini_api"
-                    ? te.sourceGemini
-                    : te.sourceOffline}
-                </span>
-              </div>
-              <p className="copilot-text">{copilotText}</p>
-            </div>
-
-            <div className="subcard">
-              <div className="kpi-label">{te.topDriversTitle}</div>
-              <ul className="driver-list">
-                {drivers.map((d, i) => (
-                  <li key={i} className="driver-item">
-                    {d}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="btn-row">
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => onDecision(rec.furnace_id, "accepted")}
-                >
-                  {te.acceptBtn}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-danger"
-                  onClick={() => onDecision(rec.furnace_id, "rejected")}
-                >
-                  {te.rejectBtn}
-                </button>
-              </div>
-
-              {decisionEntry && (
-                <p className="decision-log mono">
-                  {formatDecisionLog(decisionEntry, locale)}
-                </p>
-              )}
-            </div>
-          </>
-        ) : (
-          <div className="subcard">{te.loadingOpt}</div>
-        )}
+            </>
+          ) : (
+            <div className="kpi-sub">{te.loadingOpt}</div>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -1,20 +1,13 @@
 "use client";
 
 import React from "react";
-import { MESSAGES, type Locale } from "@/lib/i18n";
-import type {
-  FurnaceListResponse,
-  HealthResponse,
-  ModelMetricsResponse,
-} from "@/lib/types";
+import { MESSAGES, type DashboardTab, type Locale } from "@/lib/i18n";
 
 interface TopBarProps {
   locale: Locale;
   onLocaleChange: (next: Locale) => void;
-  lastUpdated: string;
-  fleet: FurnaceListResponse | null;
-  metrics: ModelMetricsResponse | null;
-  health: HealthResponse | null;
+  activeTab: DashboardTab;
+  onTabChange: (tab: DashboardTab) => void;
   error: string | null;
   onRetry: () => void;
 }
@@ -22,10 +15,8 @@ interface TopBarProps {
 export function TopBar({
   locale,
   onLocaleChange,
-  lastUpdated,
-  fleet,
-  metrics,
-  health,
+  activeTab,
+  onTabChange,
   error,
   onRetry,
 }: TopBarProps) {
@@ -39,32 +30,43 @@ export function TopBar({
             <div className="brand-mark" aria-hidden="true">
               FM
             </div>
-            <div>
-              <h1>{t.header.title}</h1>
-              <p>{t.header.subtitle}</p>
-            </div>
+            <h1>{t.header.title}</h1>
           </div>
 
-          <nav className="nav-links" aria-label="Dashboard sections">
-            <a className="nav-link" href="#fleet">
-              {t.header.navFleet}
-            </a>
-            <a className="nav-link" href="#deep-dive">
-              {t.header.navDeepDive}
-            </a>
-            <a className="nav-link" href="#dispatch">
-              {t.header.navDispatch}
-            </a>
-            <a className="nav-link" href="#what-if">
-              {t.header.navWhatIf}
-            </a>
+          <nav className="tab-bar" role="tablist" aria-label={t.header.navLabel}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "furnaces"}
+              className={`tab-btn ${activeTab === "furnaces" ? "active" : ""}`}
+              onClick={() => onTabChange("furnaces")}
+            >
+              {t.header.tabFurnaces}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "dispatch"}
+              className={`tab-btn ${activeTab === "dispatch" ? "active" : ""}`}
+              onClick={() => onTabChange("dispatch")}
+            >
+              {t.header.tabDispatch}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "simulator"}
+              className={`tab-btn ${activeTab === "simulator" ? "active" : ""}`}
+              onClick={() => onTabChange("simulator")}
+            >
+              {t.header.tabSimulator}
+            </button>
           </nav>
 
           <div className="topbar-controls">
-            <span className="pill pill-green mono">
+            <span className="live-pill">
               <span className="dot-live" />
-              {t.header.livePoll}
-              {lastUpdated ? ` · ${lastUpdated}` : ""}
+              {t.header.live}
             </span>
 
             <div
@@ -93,48 +95,14 @@ export function TopBar({
         </header>
       </div>
 
-      {/* Compact System & Model Telemetry Strip */}
-      <div className="system-strip">
-        <div className="badges">
-          <span className="pill pill-cyan">
-            {fleet
-              ? t.system.installedActive(fleet.installed_count, fleet.operating_count)
-              : t.system.furnacesFallback}
-          </span>
-          <span className="pill">{t.system.readOnlyBadge}</span>
-        </div>
-
-        <div className="badges">
-          {metrics && (
-            <span className="pill mono">
-              {t.system.mlPrefix}: {metrics.ml_backend} · {t.system.secMae}{" "}
-              {metrics.sec_model.mae} {t.fleet.kwhTUnit} (R² {metrics.sec_model.r2})
-            </span>
-          )}
-          {health && (
-            <span className="pill pill-amber mono">
-              {t.system.dispatchPrefix}: {health.dispatch_solver}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Disclosure / Error Banner */}
-      {error ? (
-        <div className="banner banner-error" role="alert">
+      {error && (
+        <div className="banner-error" role="alert">
           <span>
-            {t.banner.errorPrefix} {error}. {t.banner.errorHint}
+            {t.banner.errorPrefix} {error}
           </span>
           <button type="button" className="btn" onClick={onRetry}>
             {t.banner.retryNow}
           </button>
-        </div>
-      ) : (
-        <div className="banner">
-          <span>
-            <strong>{t.banner.disclosureTitle}</strong> {t.banner.disclosureBody}
-          </span>
-          <span className="mono">{t.banner.co2Factor}</span>
         </div>
       )}
     </>

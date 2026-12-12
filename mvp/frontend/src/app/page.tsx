@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { EnergyAndWhatIf } from "@/components/EnergyAndWhatIf";
+import { DispatchPanel, SimulatorPanel } from "@/components/EnergyAndWhatIf";
 import { FleetControlTower } from "@/components/FleetControlTower";
 import { FurnaceDeepDive } from "@/components/FurnaceDeepDive";
-import { RoiStrip } from "@/components/RoiStrip";
 import { TopBar } from "@/components/TopBar";
 import { api } from "@/lib/api";
 import {
   MESSAGES,
   persistLocale,
   readStoredLocale,
+  type DashboardTab,
   type DecisionEntry,
   type Locale,
 } from "@/lib/i18n";
@@ -19,23 +19,18 @@ import type {
   FurnaceListResponse,
   FurnaceRecommendationResponse,
   FurnaceSeriesResponse,
-  HealthResponse,
-  ModelMetricsResponse,
-  RoiResponse,
   WhatIfRequest,
   WhatIfResponse,
 } from "@/lib/types";
 
 export default function DashboardPage() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [activeTab, setActiveTab] = useState<DashboardTab>("furnaces");
   const [fleet, setFleet] = useState<FurnaceListResponse | null>(null);
-  const [selectedId, setSelectedId] = useState<number>(4);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [series, setSeries] = useState<FurnaceSeriesResponse | null>(null);
   const [rec, setRec] = useState<FurnaceRecommendationResponse | null>(null);
   const [dispatch, setDispatch] = useState<DispatchResponse | null>(null);
-  const [roi, setRoi] = useState<RoiResponse | null>(null);
-  const [metrics, setMetrics] = useState<ModelMetricsResponse | null>(null);
 
   const [whatIfReq, setWhatIfReq] = useState<WhatIfRequest>({
     ore_moisture_delta_pct: 3.0,
@@ -49,7 +44,6 @@ export default function DashboardPage() {
   const [decisionLog, setDecisionLog] = useState<Record<number, DecisionEntry>>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [lastUpdated, setLastUpdated] = useState<string>("");
 
   useEffect(() => {
     const stored = readStoredLocale();
@@ -69,18 +63,10 @@ export default function DashboardPage() {
     persistLocale(next);
   }, []);
 
-  const loadStatic = useCallback(async () => {
+  const loadDispatch = useCallback(async () => {
     try {
-      const [h, d, r, m] = await Promise.all([
-        api.health(),
-        api.dispatch(0),
-        api.roi(),
-        api.modelMetrics(),
-      ]);
-      setHealth(h);
+      const d = await api.dispatch(0);
       setDispatch(d);
-      setRoi(r);
-      setMetrics(m);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to connect to backend API"
@@ -88,18 +74,22 @@ export default function DashboardPage() {
     }
   }, []);
 
-  const loadLive = useCallback(async (furnaceId: number) => {
+  const loadFleetAndSelected = useCallback(async (furnaceId: number | null) => {
     try {
-      const [f, s, recRes] = await Promise.all([
-        api.furnaces(),
-        api.series(furnaceId, 180),
-        api.recommendation(furnaceId),
-      ]);
-      setFleet(f);
-      setSeries(s);
-      setRec(recRes);
+      if (furnaceId === null) {
+        const f = await api.furnaces();
+        setFleet(f);
+      } else {
+        const [f, s, recRes] = await Promise.all([
+          api.furnaces(),
+          api.series(furnaceId, 180),
+          api.recommendation(furnaceId),
+        ]);
+        setFleet(f);
+        setSeries(s);
+        setRec(recRes);
+      }
       setError(null);
-      setLastUpdated(new Date().toLocaleTimeString());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Backend polling error");
     } finally {
@@ -120,25 +110,37 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
-    loadStatic();
+    loadDispatch();
     runWhatIf({
       ore_moisture_delta_pct: 3.0,
       hydro_delta_mw: -30.0,
       furnace_id: 4,
       phase_imbalance_pct: 12.0,
     });
-  }, [loadStatic, runWhatIf]);
+  }, [loadDispatch, runWhatIf]);
 
   useEffect(() => {
-    loadLive(selectedId);
+    loadFleetAndSelected(selectedId);
     const timer = setInterval(() => {
-      loadLive(selectedId);
+      loadFleetAndSelected(selectedId);
     }, 5000);
     return () => clearInterval(timer);
-  }, [selectedId, loadLive]);
+  }, [selectedId, loadFleetAndSelected]);
+
+  const handleSelectFurnace = useCallback((id: number) => {
+    setSelectedId((prev) => {
+      if (prev === id) return null;
+      setSeries(null);
+      setRec(null);
+      return id;
+    });
+  }, []);
 
   const selectedFurnace = useMemo(
-    () => fleet?.furnaces.find((f) => f.id === selectedId) ?? null,
+    () =>
+      selectedId === null
+        ? null
+        : fleet?.furnaces.find((f) => f.id === selectedId) ?? null,
     [fleet, selectedId]
   );
 
@@ -148,7 +150,7 @@ export default function DashboardPage() {
         ...prev,
         [furnaceId]: {
           action,
-          time: new Date().toLocaleTimeString(),
+          time: new Date().toLocaleTimeString([], { hour12: false }),
         },
       }));
     },
@@ -169,7 +171,7 @@ export default function DashboardPage() {
           ? {
               ore_moisture_delta_pct: 4.5,
               hydro_delta_mw: -10,
-              furnace_id: 7,
+              furnace_id: 3,
               phase_imbalance_pct: 8,
             }
           : {
@@ -189,46 +191,54 @@ export default function DashboardPage() {
       <TopBar
         locale={locale}
         onLocaleChange={handleLocaleChange}
-        lastUpdated={lastUpdated}
-        fleet={fleet}
-        metrics={metrics}
-        health={health}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
         error={error}
-        onRetry={() => loadLive(selectedId)}
+        onRetry={() => {
+          loadDispatch();
+          loadFleetAndSelected(selectedId);
+        }}
       />
 
-      <RoiStrip locale={locale} roi={roi} />
+      {activeTab === "furnaces" && (
+        <>
+          <FleetControlTower
+            locale={locale}
+            furnaces={fleet?.furnaces ?? []}
+            loading={loading}
+            selectedId={selectedId}
+            onSelect={handleSelectFurnace}
+          />
 
-      <FleetControlTower
-        locale={locale}
-        fleet={fleet}
-        loading={loading}
-        selectedId={selectedId}
-        onSelect={setSelectedId}
-      />
+          <FurnaceDeepDive
+            locale={locale}
+            selectedFurnace={selectedFurnace}
+            series={series}
+            rec={rec}
+            decisionEntry={
+              selectedFurnace ? decisionLog[selectedFurnace.id] : undefined
+            }
+            onDecision={handleDecision}
+            onClose={() => setSelectedId(null)}
+          />
+        </>
+      )}
 
-      <FurnaceDeepDive
-        locale={locale}
-        selectedId={selectedId}
-        selectedFurnace={selectedFurnace}
-        series={series}
-        rec={rec}
-        decisionEntry={rec ? decisionLog[rec.furnace_id] : undefined}
-        onDecision={handleDecision}
-      />
+      {activeTab === "dispatch" && (
+        <DispatchPanel locale={locale} dispatch={dispatch} />
+      )}
 
-      <EnergyAndWhatIf
-        locale={locale}
-        dispatch={dispatch}
-        whatIfReq={whatIfReq}
-        whatIfRes={whatIfRes}
-        whatIfLoading={whatIfLoading}
-        onWhatIfChange={setWhatIfReq}
-        onRunWhatIf={runWhatIf}
-        onApplyPreset={applyPreset}
-      />
-
-      <footer className="footer-note">{MESSAGES[locale].footer.note}</footer>
+      {activeTab === "simulator" && (
+        <SimulatorPanel
+          locale={locale}
+          whatIfReq={whatIfReq}
+          whatIfRes={whatIfRes}
+          whatIfLoading={whatIfLoading}
+          onWhatIfChange={setWhatIfReq}
+          onRunWhatIf={runWhatIf}
+          onApplyPreset={applyPreset}
+        />
+      )}
     </main>
   );
 }

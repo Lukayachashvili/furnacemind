@@ -3,157 +3,134 @@
 import React from "react";
 import {
   MESSAGES,
-  localizeAlertBadge,
-  localizeFurnaceName,
+  VISIBLE_FURNACE_IDS,
   localizeStatus,
   type Locale,
 } from "@/lib/i18n";
-import type { FurnaceListResponse } from "@/lib/types";
+import type { FurnaceSummary } from "@/lib/types";
 
 interface FleetControlTowerProps {
   locale: Locale;
-  fleet: FurnaceListResponse | null;
+  furnaces: FurnaceSummary[];
   loading: boolean;
-  selectedId: number;
+  selectedId: number | null;
   onSelect: (id: number) => void;
+}
+
+function FurnaceLogoIcon({
+  status,
+  selected,
+}: {
+  status: FurnaceSummary["status"];
+  selected: boolean;
+}) {
+  const glowColor =
+    status === "ALERT"
+      ? "#ef4444"
+      : status === "WATCH"
+      ? "#f59e0b"
+      : status === "STANDBY"
+      ? "#64748b"
+      : selected
+      ? "#fbbf24"
+      : "#f59e0b";
+
+  const shellStroke = selected
+    ? "#fbbf24"
+    : status === "ALERT"
+    ? "#f87171"
+    : "#64748b";
+
+  return (
+    <svg
+      className="furnace-svg"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Three vertical graphite electrodes */}
+      <rect x="20" y="7" width="4" height="23" rx="2" fill="#94a3b8" />
+      <rect x="30" y="5" width="4" height="25" rx="2" fill="#cbd5e1" />
+      <rect x="40" y="7" width="4" height="23" rx="2" fill="#94a3b8" />
+
+      {/* Top electrode busbar */}
+      <rect x="16" y="12" width="32" height="3" rx="1.5" fill="#475569" />
+
+      {/* Furnace roof & crucible shell */}
+      <path
+        d="M12 24H52L49 49C48.5 53.5 44.8 57 40.2 57H23.8C19.2 57 15.5 53.5 15 49L12 24Z"
+        fill="#0b1220"
+        stroke={shellStroke}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+
+      {/* Molten bath glow inside furnace */}
+      <path
+        d="M17.5 39C22 36.5 26 41.5 32 39C38 36.5 42 41.5 46.5 39L45.4 48.2C45 51.3 42.4 53.5 39.3 53.5H24.7C21.6 53.5 19 51.3 18.6 48.2L17.5 39Z"
+        fill={glowColor}
+        fillOpacity={status === "STANDBY" ? 0.25 : 0.85}
+      />
+
+      {/* Electric arc sparks */}
+      {status !== "STANDBY" && (
+        <>
+          <circle cx="22" cy="34" r="1.8" fill="#fde68a" />
+          <circle cx="32" cy="33" r="2.2" fill="#fef3c7" />
+          <circle cx="42" cy="34" r="1.8" fill="#fde68a" />
+        </>
+      )}
+    </svg>
+  );
 }
 
 export function FleetControlTower({
   locale,
-  fleet,
+  furnaces,
   loading,
   selectedId,
   onSelect,
 }: FleetControlTowerProps) {
   const t = MESSAGES[locale].fleet;
 
+  const visibleFurnaces = VISIBLE_FURNACE_IDS.map((id) =>
+    furnaces.find((f) => f.id === id)
+  ).filter((f): f is FurnaceSummary => Boolean(f));
+
+  if (loading && visibleFurnaces.length === 0) {
+    return (
+      <section className="furnace-selector-section">
+        <div className="select-hint-bar">{t.loading}</div>
+      </section>
+    );
+  }
+
   return (
-    <section id="fleet" className="panel section-anchor">
-      <div className="panel-header">
-        <div>
-          <h2 className="panel-title">{t.title}</h2>
-          <p className="panel-subtitle">{t.subtitle}</p>
-        </div>
-        {fleet && (
-          <div className="badges">
-            <span className="pill mono">
-              {t.fleetLoad}: {fleet.fleet_active_mw.toFixed(1)} {t.mwUnit}
-            </span>
-            <span className="pill mono">
-              {t.fleetAvgSec}: {fleet.fleet_avg_sec_kwh_t.toFixed(0)} {t.kwhTUnit}
-            </span>
-            <span
-              className={`pill ${fleet.alert_count > 0 ? "pill-red" : "pill-green"}`}
+    <section
+      className="furnace-selector-section"
+      aria-label={t.title}
+    >
+      <div className="furnace-logo-grid">
+        {visibleFurnaces.map((f, index) => {
+          const num = String(index + 1).padStart(2, "0");
+          const isSelected = selectedId === f.id;
+
+          return (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={isSelected}
+              aria-label={t.furnaceAria(num, localizeStatus(f.status, locale))}
+              onClick={() => onSelect(f.id)}
+              className={`furnace-logo-card status-${f.status} ${isSelected ? "selected" : ""}`}
             >
-              {fleet.alert_count > 0 && <span className="dot-alert" />}
-              {t.activeAlerts}: {fleet.alert_count}
-            </span>
-          </div>
-        )}
+              <span className={`furnace-status-dot ${f.status}`} />
+              <FurnaceLogoIcon status={f.status} selected={isSelected} />
+              <span className="furnace-num-badge mono">{num}</span>
+            </button>
+          );
+        })}
       </div>
-
-      {loading && !fleet ? (
-        <div className="subcard">{t.loadingTelemetry}</div>
-      ) : (
-        <div className="fleet-grid">
-          {fleet?.furnaces.map((f) => {
-            const scoreColor =
-              f.status === "STANDBY"
-                ? "#64748b"
-                : f.efficiency_score >= 82
-                ? "#10b981"
-                : f.efficiency_score >= 70
-                ? "#f59e0b"
-                : "#ef4444";
-            const statusPill =
-              f.status === "ALERT"
-                ? "pill-red"
-                : f.status === "WATCH"
-                ? "pill-amber"
-                : f.status === "OPTIMAL"
-                ? "pill-green"
-                : "pill-muted";
-            const isSelected = selectedId === f.id;
-
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => onSelect(f.id)}
-                className={`furnace-card status-${f.status} ${isSelected ? "selected" : ""}`}
-              >
-                <div className="fc-top">
-                  <div>
-                    <div className="fc-code mono">{f.code}</div>
-                    <div className="fc-name">
-                      {localizeFurnaceName(f.name, locale)}
-                    </div>
-                  </div>
-                  <span className={`pill ${statusPill}`}>
-                    {f.status === "ALERT" && <span className="dot-alert" />}
-                    {localizeStatus(f.status, locale)}
-                  </span>
-                </div>
-
-                <div className="fc-metrics">
-                  <div>
-                    <div className="fc-metric-label">{t.power}</div>
-                    <div className="fc-metric-val mono">
-                      {f.is_active
-                        ? `${f.active_mw.toFixed(1)} ${t.mwUnit}`
-                        : `0.0 ${t.mwUnit}`}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="fc-metric-label">{t.predSec}</div>
-                    <div className="fc-metric-val mono">
-                      {f.is_active ? `${f.predicted_sec_kwh_t.toFixed(0)}` : "—"}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="fc-metric-label">{t.imbalance}</div>
-                    <div className="fc-metric-val mono">
-                      {f.is_active ? `${f.phase_imbalance_pct.toFixed(1)}%` : "—"}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="fc-metric-label">{t.score}</div>
-                    <div
-                      className="fc-metric-val mono"
-                      style={{ color: scoreColor }}
-                    >
-                      {f.is_active ? `${f.efficiency_score}/100` : t.off}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="score-bar-track">
-                  <div
-                    className="score-bar-fill"
-                    style={{
-                      width: `${f.efficiency_score}%`,
-                      background: scoreColor,
-                    }}
-                  />
-                </div>
-
-                {f.alert_badge && (
-                  <div className="fc-alert">
-                    <span aria-hidden="true">⚠</span>
-                    <span>
-                      {localizeAlertBadge(f.alert_badge, locale)}{" "}
-                      {f.alert_lead_time_min
-                        ? `(${f.alert_lead_time_min}${t.leadSuffix})`
-                        : ""}
-                    </span>
-                  </div>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
     </section>
   );
 }
