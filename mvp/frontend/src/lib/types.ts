@@ -114,6 +114,8 @@ export interface FurnaceRecommendationResponse {
   optimizer_success: boolean;
   alert_badge: string | null;
   top_drivers: string[];
+  top_drivers_ka: string[];
+  copilot_en: string;
   copilot_ka: string;
   copilot_source: "deterministic_offline" | "gemini_api";
   assumption_note: string;
@@ -178,6 +180,7 @@ export interface WhatIfResponse {
   annualized_co2_tons: number;
   co2_factor_kg_per_kwh: number;
   co2_factor_note: string;
+  copilot_summary_en: string;
   copilot_summary_ka: string;
   assumption_note: string;
 }
