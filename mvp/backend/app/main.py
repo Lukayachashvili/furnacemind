@@ -15,6 +15,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.copilot import (
+    generate_bilingual_actions,
     generate_english_recommendation,
     generate_georgian_recommendation,
     generate_whatif_english_summary,
@@ -270,7 +271,7 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
         tariff_usd_kwh=tariff,
     )
 
-    _, badge, _ = _classify_furnace_status(
+    status, badge, _ = _classify_furnace_status(
         profile.default_active, float(latest["phase_imbalance_pct"]), opt["sec_before"]
     )
 
@@ -323,6 +324,20 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
         is_active=profile.default_active,
     )
 
+    actions_en, actions_ka = generate_bilingual_actions(
+        status=status,
+        furnace_code=profile.code,
+        deltas=opt["deltas"],
+        recommended_tap=opt["recommended_recipe"]["transformer_tap"],
+        current_tap=opt["current_recipe"]["transformer_tap"],
+        phase_imbalance_pct=float(latest["phase_imbalance_pct"]),
+        ore_moisture_pct=float(latest["ore_moisture_pct"]),
+        electrode_depth_m=float(latest["electrode_depth_m"]),
+        predicted_sec=opt["sec_before"],
+        delta_kwh_t=opt["delta_kwh_t"],
+        slag_basicity=opt["slag_basicity"],
+    )
+
     return FurnaceRecommendationResponse(
         furnace_id=profile.id,
         code=profile.code,
@@ -345,6 +360,8 @@ def furnace_recommendation(furnace_id: int) -> FurnaceRecommendationResponse:
         alert_badge=badge,
         top_drivers=drivers,
         top_drivers_ka=drivers_ka,
+        recommended_actions_en=actions_en,
+        recommended_actions_ka=actions_ka,
         copilot_en=copilot_en,
         copilot_ka=copilot_text,
         copilot_source=copilot_src,

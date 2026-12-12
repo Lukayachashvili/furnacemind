@@ -115,6 +115,8 @@ export interface FurnaceRecommendationResponse {
   alert_badge: string | null;
   top_drivers: string[];
   top_drivers_ka: string[];
+  recommended_actions_en: string[];
+  recommended_actions_ka: string[];
   copilot_en: string;
   copilot_ka: string;
   copilot_source: "deterministic_offline" | "gemini_api";

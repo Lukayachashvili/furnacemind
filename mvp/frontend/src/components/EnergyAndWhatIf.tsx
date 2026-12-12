@@ -287,9 +287,9 @@ export function SimulatorPanel({
                 }))
               }
             >
-              {VISIBLE_FURNACE_IDS.map((id) => (
+              {VISIBLE_FURNACE_IDS.map((id, idx) => (
                 <option key={id} value={id}>
-                  F-{String(id).padStart(2, "0")}
+                  #{String(idx + 1).padStart(2, "0")}
                 </option>
               ))}
             </select>

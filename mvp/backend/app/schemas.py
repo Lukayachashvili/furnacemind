@@ -123,6 +123,8 @@ class FurnaceRecommendationResponse(BaseModel):
     alert_badge: Optional[str] = None
     top_drivers: List[str]
     top_drivers_ka: List[str]
+    recommended_actions_en: List[str]
+    recommended_actions_ka: List[str]
     copilot_en: str
     copilot_ka: str
     copilot_source: Literal["deterministic_offline", "gemini_api"]

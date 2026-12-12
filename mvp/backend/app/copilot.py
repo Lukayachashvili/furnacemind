@@ -53,10 +53,15 @@ def generate_georgian_recommendation(
 
     action_str = ", ".join(parts)
 
-    if alert_badge:
+    if alert_badge == "Phase Imbalance Risk":
         lead = (
             f"ყურადღება ({furnace_code}): დაფიქსირდა ფაზური დისბალანსი ({phase_imbalance_pct:.1f}%) — "
             f"მაღალია შიხტის ჩამოშლისა და ენერგიის გადახარჯვის რისკი მომდევნო 30–60 წუთში. "
+        )
+    elif alert_badge == "Elevated SEC / Drift":
+        lead = (
+            f"დაკვირვება ({furnace_code}): დაფიქსირდა მომატებული SEC / რეჟიმის გადახრა "
+            f"(ფაზური დისბალანსი {phase_imbalance_pct:.1f}%). "
         )
     elif phase_imbalance_pct >= 5.0:
         lead = f"{furnace_code}: ელექტრული რეჟიმი საჭიროებს დაკვირვებას (ფაზური დისბალანსი {phase_imbalance_pct:.1f}%). "
@@ -146,10 +151,15 @@ def generate_english_recommendation(
 
     action_str = ", ".join(parts)
 
-    if alert_badge:
+    if alert_badge == "Phase Imbalance Risk":
         lead = (
             f"Attention ({furnace_code}): phase imbalance detected ({phase_imbalance_pct:.1f}%) — "
             f"elevated risk of burden slip and energy overrun within the next 30–60 minutes. "
+        )
+    elif alert_badge == "Elevated SEC / Drift":
+        lead = (
+            f"Watch ({furnace_code}): elevated SEC / regime drift detected "
+            f"(phase imbalance {phase_imbalance_pct:.1f}%). "
         )
     elif phase_imbalance_pct >= 5.0:
         lead = f"{furnace_code}: electrical regime requires close monitoring (phase imbalance {phase_imbalance_pct:.1f}%). "
@@ -208,3 +218,122 @@ def generate_whatif_english_summary(
         f"{delta_kwh_day:,.0f} kWh/day, ${delta_usd_day:,.0f}/day, and {delta_co2_kg_day:,.0f} kg CO₂/day "
         f"(calibrated synthetic model estimate [Assumption])."
     )
+
+
+def generate_bilingual_actions(
+    status: str,
+    furnace_code: str,
+    deltas: Dict[str, Any],
+    recommended_tap: int,
+    current_tap: int,
+    phase_imbalance_pct: float,
+    ore_moisture_pct: float,
+    electrode_depth_m: float,
+    predicted_sec: float,
+    delta_kwh_t: float,
+    slag_basicity: float,
+) -> Tuple[list[str], list[str]]:
+    """Build concrete bilingual operator actions tailored to status and out-of-place parameters."""
+    if status == "STANDBY":
+        return (
+            [
+                f"{furnace_code} is in reserve (0.0 MW) — do not apply burden or tap changes.",
+                "Verify refractory lining, electrode column, and pre-heat checklist before restart.",
+                "Keep unit ready on reserve slot to back up active furnaces if needed.",
+            ],
+            [
+                f"{furnace_code} რეზერვშია (0.0 მგვტ) — არ შეცვალოთ შიხტი და საფეხური.",
+                "გაშვებამდე შეამოწმეთ ფუტეროვკა, ელექტროდები და გახურების მზადყოფნა.",
+                "შეინარჩუნეთ რეზერვის სლოტი მზადყოფნაში აქტიური ღუმელების ჩასანაცვლებლად.",
+            ],
+        )
+
+    adj_en: list[str] = []
+    adj_ka: list[str] = []
+    if abs(deltas["coke_kg"]) >= 1.0:
+        adj_en.append(f"coke {_fmt_signed(deltas['coke_kg'], 'kg')}")
+        adj_ka.append(f"კოქსი {_fmt_signed(deltas['coke_kg'], 'კგ')}")
+    if abs(deltas["quartzite_kg"]) >= 1.0:
+        adj_en.append(f"quartzite {_fmt_signed(deltas['quartzite_kg'], 'kg')}")
+        adj_ka.append(f"კვარციტი {_fmt_signed(deltas['quartzite_kg'], 'კგ')}")
+    if abs(deltas["dolomite_kg"]) >= 1.0:
+        adj_en.append(f"dolomite {_fmt_signed(deltas['dolomite_kg'], 'kg')}")
+        adj_ka.append(f"დოლომიტი {_fmt_signed(deltas['dolomite_kg'], 'კგ')}")
+    if recommended_tap != current_tap:
+        adj_en.append(f"tap {current_tap} → {recommended_tap}")
+        adj_ka.append(f"საფეხური {current_tap} → {recommended_tap}")
+
+    adj_str_en = ", ".join(adj_en) if adj_en else f"hold tap {recommended_tap}"
+    adj_str_ka = ", ".join(adj_ka) if adj_ka else f"შეინარჩუნეთ საფეხური {recommended_tap}"
+
+    if status == "ALERT":
+        actions_en = [
+            f"Rebalance 3-phase electrodes now — phase imbalance is high ({phase_imbalance_pct:.1f}%).",
+            f"Apply next-charge correction immediately: {adj_str_en}.",
+        ]
+        actions_ka = [
+            f"დაუყოვნებლივ დააბალანსეთ 3-ფაზა ელექტროდები — მაღალი დისბალანსია ({phase_imbalance_pct:.1f}%).",
+            f"მომდევნო ჩატვირთვაზე შეიტანეთ კორექცია: {adj_str_ka}.",
+        ]
+        if electrode_depth_m < 1.35:
+            actions_en.append(
+                f"Increase shallow electrode immersion ({electrode_depth_m:.2f} m → ≥1.35 m) to stabilize arc."
+            )
+            actions_ka.append(
+                f"გაზარდეთ ელექტროდის ჩაძირვა ({electrode_depth_m:.2f} მ → ≥1.35 მ) რკალის სტაბილიზაციისთვის."
+            )
+        else:
+            actions_en.append(
+                f"Verify slag basicity ({slag_basicity:.2f}) and SiMn65 assay on next tap."
+            )
+            actions_ka.append(
+                f"მომდევნო ჩამოსხმაზე გადაამოწმეთ წიდის ფუძიანობა ({slag_basicity:.2f}) და SiMn65."
+            )
+        return actions_en, actions_ka
+
+    if status == "WATCH":
+        actions_en = [
+            f"Trim regime drift (SEC {predicted_sec:.0f} kWh/t, imbalance {phase_imbalance_pct:.1f}%) with: {adj_str_en}.",
+        ]
+        actions_ka = [
+            f"შეასწორეთ რეჟიმის გადახრა (SEC {predicted_sec:.0f} კვტ·სთ/ტ, დისბალანსი {phase_imbalance_pct:.1f}%): {adj_str_ka}.",
+        ]
+        if ore_moisture_pct >= 8.0:
+            actions_en.append(
+                f"Compensate elevated ore moisture ({ore_moisture_pct:.1f}%) and verify charge weighing."
+            )
+            actions_ka.append(
+                f"გაითვალისწინეთ მადნის მაღალი ტენიანობა ({ore_moisture_pct:.1f}%) და გადაამოწმეთ დოზირება."
+            )
+        elif electrode_depth_m < 1.35:
+            actions_en.append(
+                f"Deepen electrode immersion ({electrode_depth_m:.2f} m) to prevent escalation to Alert."
+            )
+            actions_ka.append(
+                f"გააღრმავეთ ელექტროდის ჩაძირვა ({electrode_depth_m:.2f} მ), რომ გადახრა განგაშში არ გადაიზარდოს."
+            )
+        else:
+            actions_en.append("Monitor 3-phase current symmetry over the next 30 minutes.")
+            actions_ka.append("აკონტროლეთ 3-ფაზა დენების სიმეტრია მომდევნო 30 წუთში.")
+        actions_en.append("Confirm SEC trends downward toward 4,500 kWh/t target after charge.")
+        actions_ka.append("გადაამოწმეთ SEC-ის კლება 4,500 კვტ·სთ/ტ მიზნისკენ ჩატვირთვის შემდეგ.")
+        return actions_en, actions_ka
+
+    # OPTIMAL
+    actions_en = [
+        "All key electrical and thermal parameters are within normal limits — keep current regime.",
+    ]
+    actions_ka = [
+        "ყველა ძირითადი ელექტრული და თერმული პარამეტრი ნორმაშია — შეინარჩუნეთ მიმდინარე რეჟიმი.",
+    ]
+    if delta_kwh_t >= 5.0 and adj_en:
+        actions_en.append(
+            f"Optional efficiency trim on next charge: {adj_str_en} (−{delta_kwh_t:.0f} kWh/t)."
+        )
+        actions_ka.append(
+            f"არასავალდებულო ოპტიმიზაცია მომდევნო ჩატვირთვაზე: {adj_str_ka} (−{delta_kwh_t:.0f} კვტ·სთ/ტ)."
+        )
+    else:
+        actions_en.append("Continue routine 3-phase current and LIMS assay monitoring.")
+        actions_ka.append("გააგრძელეთ 3-ფაზა დენებისა და LIMS ანალიზების გეგმური მონიტორინგი.")
+    return actions_en, actions_ka

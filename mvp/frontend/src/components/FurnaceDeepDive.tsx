@@ -32,6 +32,7 @@ import type {
 
 interface FurnaceDeepDiveProps {
   locale: Locale;
+  displayNumber: string;
   selectedFurnace: FurnaceSummary;
   series: FurnaceSeriesResponse | null;
   rec: FurnaceRecommendationResponse | null;
@@ -50,6 +51,7 @@ const TOOLTIP_STYLE: React.CSSProperties = {
 
 export function FurnaceDeepDive({
   locale,
+  displayNumber,
   selectedFurnace,
   series,
   rec,
@@ -102,6 +104,11 @@ export function FurnaceDeepDive({
       ? rec.top_drivers_ka
       : rec.top_drivers
     : [];
+  const actions = rec
+    ? locale === "ka"
+      ? rec.recommended_actions_ka
+      : rec.recommended_actions_en
+    : [];
   const copilotText = rec
     ? locale === "ka"
       ? rec.copilot_ka
@@ -113,7 +120,7 @@ export function FurnaceDeepDive({
       <div className="panel-header">
         <div className="panel-title-row">
           <h2 className="panel-title">
-            {selectedFurnace.code} ·{" "}
+            #{displayNumber} · {selectedFurnace.code} ·{" "}
             {localizeFurnaceName(selectedFurnace.name, locale)}
           </h2>
           <span className={`pill ${statusPill}`}>
@@ -392,6 +399,15 @@ export function FurnaceDeepDive({
                     {rec.predicted_alloy_si_pct.toFixed(1)}%
                   </div>
                 </div>
+              </div>
+
+              <div className={`action-box action-${selectedFurnace.status}`}>
+                <div className="action-title">{te.actionsTitle}</div>
+                <ol className="action-list">
+                  {actions.map((step, i) => (
+                    <li key={i}>{step}</li>
+                  ))}
+                </ol>
               </div>
 
               <div className="copilot-box">

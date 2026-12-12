@@ -8,6 +8,7 @@ import { TopBar } from "@/components/TopBar";
 import { api } from "@/lib/api";
 import {
   MESSAGES,
+  VISIBLE_FURNACE_IDS,
   persistLocale,
   readStoredLocale,
   type DashboardTab,
@@ -174,7 +175,7 @@ export default function DashboardPage() {
           ? {
               ore_moisture_delta_pct: 4.5,
               hydro_delta_mw: -10,
-              furnace_id: 3,
+              furnace_id: 7,
               phase_imbalance_pct: 8,
             }
           : {
@@ -223,18 +224,27 @@ export default function DashboardPage() {
             </div>
           ) : (
             <div className="open-furnaces-stack">
-              {openFurnaces.map((furnace) => (
-                <FurnaceDeepDive
-                  key={furnace.id}
-                  locale={locale}
-                  selectedFurnace={furnace}
-                  series={seriesById[furnace.id] ?? null}
-                  rec={recById[furnace.id] ?? null}
-                  decisionEntry={decisionLog[furnace.id]}
-                  onDecision={handleDecision}
-                  onClose={() => handleCloseFurnace(furnace.id)}
-                />
-              ))}
+              {openFurnaces.map((furnace) => {
+                const slotIdx = VISIBLE_FURNACE_IDS.indexOf(
+                  furnace.id as (typeof VISIBLE_FURNACE_IDS)[number]
+                );
+                const displayNumber = String(
+                  slotIdx >= 0 ? slotIdx + 1 : furnace.id
+                ).padStart(2, "0");
+                return (
+                  <FurnaceDeepDive
+                    key={furnace.id}
+                    locale={locale}
+                    displayNumber={displayNumber}
+                    selectedFurnace={furnace}
+                    series={seriesById[furnace.id] ?? null}
+                    rec={recById[furnace.id] ?? null}
+                    decisionEntry={decisionLog[furnace.id]}
+                    onDecision={handleDecision}
+                    onClose={() => handleCloseFurnace(furnace.id)}
+                  />
+                );
+              })}
             </div>
           )}
         </>

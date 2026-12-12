@@ -351,12 +351,12 @@ body {
 
 .furnace-logo-card {
   position: relative;
-  height: 156px;
+  height: 172px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   background: linear-gradient(180deg, rgba(20, 30, 48, 0.9) 0%, rgba(12, 18, 30, 0.96) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -389,9 +389,29 @@ body {
   box-shadow: 0 0 0 1px var(--amber), 0 0 26px rgba(239, 68, 68, 0.24);
 }
 
+.furnace-logo-card.status-WATCH {
+  border-color: rgba(245, 158, 11, 0.52);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.1) 0%, rgba(14, 21, 35, 0.96) 72%);
+}
+
 .furnace-logo-card.status-STANDBY {
-  opacity: 0.65;
+  opacity: 0.72;
   border-style: dashed;
+  background: rgba(11, 17, 29, 0.76);
+}
+
+.furnace-status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .furnace-status-dot {
@@ -686,6 +706,72 @@ body {
   font-size: 13px;
   line-height: 1.55;
   color: #f4f7fc;
+}
+
+.action-box {
+  min-height: 118px;
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+}
+
+.action-box.action-ALERT {
+  background: rgba(239, 68, 68, 0.11);
+  border-color: rgba(239, 68, 68, 0.42);
+  border-left-color: var(--red);
+}
+
+.action-box.action-WATCH {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.4);
+  border-left-color: var(--amber);
+}
+
+.action-box.action-OPTIMAL {
+  background: rgba(16, 185, 129, 0.09);
+  border-color: rgba(16, 185, 129, 0.36);
+  border-left-color: var(--green);
+}
+
+.action-box.action-STANDBY {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.32);
+  border-left-color: var(--cyan);
+}
+
+.action-title {
+  font-size: 11.5px;
+  font-weight: 750;
+  margin-bottom: 7px;
+  white-space: nowrap;
+}
+
+.action-ALERT .action-title {
+  color: #fca5a5;
+}
+
+.action-WATCH .action-title {
+  color: var(--amber-bright);
+}
+
+.action-OPTIMAL .action-title {
+  color: var(--green-bright);
+}
+
+.action-STANDBY .action-title {
+  color: #7dd3fc;
+}
+
+.action-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #f1f5f9;
 }
 
 .driver-list {

@@ -4,7 +4,8 @@ export type Locale = "en" | "ka";
 export type DashboardTab = "furnaces" | "dispatch" | "simulator";
 
 export const STORAGE_KEY = "furnacemind_lang";
-export const VISIBLE_FURNACE_IDS = [1, 2, 3, 4, 5] as const;
+// 5 furnaces covering all 4 status variants: Optimal (10, 1), Watch (7), Alert (4), Reserve (12)
+export const VISIBLE_FURNACE_IDS = [10, 1, 7, 4, 12] as const;
 
 export interface DecisionEntry {
   action: "accepted" | "rejected";
@@ -76,6 +77,7 @@ export interface Messages {
     predictedGrade: string;
     perHourUnit: string;
     copilotTitle: string;
+    actionsTitle: string;
     topDriversTitle: string;
     acceptBtn: string;
     rejectBtn: string;
@@ -185,6 +187,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       predictedGrade: "Grade",
       perHourUnit: "/h",
       copilotTitle: "Operator Copilot",
+      actionsTitle: "What To Do",
       topDriversTitle: "Detected Drivers",
       acceptBtn: "Accept",
       rejectBtn: "Reject",
@@ -292,6 +295,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       predictedGrade: "მარკა",
       perHourUnit: "/სთ",
       copilotTitle: "ოპერატორის კოპილოტი",
+      actionsTitle: "რა უნდა გაკეთდეს",
       topDriversTitle: "ფაქტორები",
       acceptBtn: "მიღება",
       rejectBtn: "უარყოფა",
@@ -334,6 +338,13 @@ export const MESSAGES: Record<Locale, Messages> = {
       legendFurnaceMind: "ოპტიმალური",
     },
   },
+};
+
+const STATUS_MAP_EN: Record<FurnaceSummary["status"], string> = {
+  OPTIMAL: "Optimal",
+  WATCH: "Watch",
+  ALERT: "Alert",
+  STANDBY: "Reserve",
 };
 
 const STATUS_MAP_KA: Record<FurnaceSummary["status"], string> = {
@@ -400,6 +411,9 @@ export function persistLocale(
 export function localizeStatus(status: FurnaceSummary["status"], locale: Locale): string {
   if (locale === "ka" && Object.hasOwn(STATUS_MAP_KA, status)) {
     return STATUS_MAP_KA[status];
+  }
+  if (Object.hasOwn(STATUS_MAP_EN, status)) {
+    return STATUS_MAP_EN[status];
   }
   return status;
 }

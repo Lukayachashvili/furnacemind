@@ -200,3 +200,21 @@ def test_standby_furnace_returns_standby_bilingual_advisory_and_drivers():
     assert "Si 0.0%" not in body["copilot_ka"]
     assert any("standby" in d.lower() for d in body["top_drivers"])
     assert any("რეზერვ" in d for d in body["top_drivers_ka"])
+
+
+def test_all_four_furnace_variants_return_tailored_bilingual_actions():
+    # 10=OPTIMAL, 7=WATCH, 4=ALERT, 12=STANDBY (Reserve)
+    for fid in (10, 7, 4, 12):
+        resp = client.get(f"/api/furnaces/{fid}/recommendation")
+        assert resp.status_code == 200
+        body = resp.json()
+        assert isinstance(body["recommended_actions_en"], list) and len(body["recommended_actions_en"]) >= 2
+        assert isinstance(body["recommended_actions_ka"], list)
+        assert len(body["recommended_actions_ka"]) == len(body["recommended_actions_en"])
+        assert all(not any("\u10a0" <= ch <= "\u10ff" for ch in a) for a in body["recommended_actions_en"])
+        assert all(any("\u10a0" <= ch <= "\u10ff" for ch in a) for a in body["recommended_actions_ka"])
+
+    # F-07 (WATCH: Elevated SEC / Drift) must not be mislabeled as burden-slip alert
+    f7 = client.get("/api/furnaces/7/recommendation").json()
+    assert "burden slip" not in f7["copilot_en"].lower()
+    assert "ჩამოშლის" not in f7["copilot_ka"]

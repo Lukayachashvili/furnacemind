@@ -31,14 +31,16 @@ function FurnaceLogoIcon({
       ? "#f59e0b"
       : status === "STANDBY"
       ? "#64748b"
-      : selected
-      ? "#fbbf24"
-      : "#f59e0b";
+      : "#10b981";
 
   const shellStroke = selected
     ? "#fbbf24"
     : status === "ALERT"
     ? "#f87171"
+    : status === "WATCH"
+    ? "#f59e0b"
+    : status === "OPTIMAL"
+    ? "#34d399"
     : "#64748b";
 
   return (
@@ -114,19 +116,31 @@ export function FleetControlTower({
         {visibleFurnaces.map((f, index) => {
           const num = String(index + 1).padStart(2, "0");
           const isSelected = selectedIds.includes(f.id);
+          const statusLabel = localizeStatus(f.status, locale);
+          const chipClass =
+            f.status === "ALERT"
+              ? "pill-red"
+              : f.status === "WATCH"
+              ? "pill-amber"
+              : f.status === "OPTIMAL"
+              ? "pill-green"
+              : "pill-muted";
 
           return (
             <button
               key={f.id}
               type="button"
               aria-pressed={isSelected}
-              aria-label={t.furnaceAria(num, localizeStatus(f.status, locale))}
+              aria-label={t.furnaceAria(num, statusLabel)}
               onClick={() => onSelect(f.id)}
               className={`furnace-logo-card status-${f.status} ${isSelected ? "selected" : ""}`}
             >
               <span className={`furnace-status-dot ${f.status}`} />
               <FurnaceLogoIcon status={f.status} selected={isSelected} />
               <span className="furnace-num-badge mono">{num}</span>
+              <span className={`furnace-status-chip ${chipClass}`}>
+                {statusLabel}
+              </span>
             </button>
           );
         })}
