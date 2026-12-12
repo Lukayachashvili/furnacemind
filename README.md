@@ -1,5 +1,6 @@
 # FurnaceMind
 
+**Live Demo / ცოცხალი დემო:** https://furnacemind.vercel.app · **API Docs:** https://furnacemind-api.vercel.app/docs  
 **Language / ენა:** [English](#english) · [ქართული](#ქართული)
 
 ---
