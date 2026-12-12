@@ -38,8 +38,8 @@ cd mvp
 ./start_demo.sh
 ```
 
-- Dashboard: <http://127.0.0.1:3000>
-- API docs: <http://127.0.0.1:8000/docs>
+- Dashboard: <http://127.0.0.1:3001>
+- API docs: <http://127.0.0.1:8001/docs>
 
 The first run bootstraps the Python venv, installs dependencies, generates the synthetic dataset, trains both soft-sensors, and builds the frontend. Everything runs offline — no API key or plant network required.
 
@@ -95,8 +95,8 @@ cd mvp
 ./start_demo.sh
 ```
 
-- პანელი: <http://127.0.0.1:3000>
-- API დოკუმენტაცია: <http://127.0.0.1:8000/docs>
+- პანელი: <http://127.0.0.1:3001>
+- API დოკუმენტაცია: <http://127.0.0.1:8001/docs>
 
 პირველი გაშვება ავტომატურად აყენებს Python გარემოს, აგენერირებს სინთეზურ მონაცემებს, ასწავლის სოფტ-სენსორის მოდელებს და აწყობს ფრონტენდს. ყველაფერი მუშაობს ოფლაინ — API გასაღებისა და ქარხნის ქსელის გარეშე.
 

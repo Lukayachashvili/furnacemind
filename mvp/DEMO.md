@@ -14,15 +14,15 @@ cd mvp
 ```
 
 Wait ~3 seconds for both services to come up:
-- **Dashboard:** `http://127.0.0.1:3000`
-- **API Swagger Docs:** `http://127.0.0.1:8000/docs`
+- **Dashboard:** `http://127.0.0.1:3001`
+- **API Swagger Docs:** `http://127.0.0.1:8001/docs`
 
 > Works **100% offline** — no `GEMINI_API_KEY`, no internet, and no plant network connection required during the demo.
 
 ### 3-Minute Live Demo Walkthrough (`3:00`)
 
 #### Step 1 — 5-Furnace Selector & Instant `EN | ქარ` Switch (`0:00–0:35`)
-1. Open `http://127.0.0.1:3000`. Clearly state this is a **physics-based synthetic simulator calibrated to Zestafoni actuals** (`4.5–4.9 MWh/t [Contact]`, `12 installed [Verified] / 11 operating [Contact]`).
+1. Open `http://127.0.0.1:3001`. Clearly state this is a **physics-based synthetic simulator calibrated to Zestafoni actuals** (`4.5–4.9 MWh/t [Contact]`, `12 installed [Verified] / 11 operating [Contact]`).
 2. Point to the **5 numbered furnace logos (`01`–`05`)** displaying all 4 operational states cleanly at a glance:
    - `01` & `02` — **Optimal** (emerald)
    - `03` — **Watch** (amber — Elevated SEC / Drift)
@@ -53,8 +53,8 @@ Wait ~3 seconds for both services to come up:
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `Address already in use` on port `8000` or `3000` | Previous server running | Run `lsof -ti:8000,3000 \| xargs kill -9` then re-run `./start_demo.sh` |
-| Red `Connection error` banner | Backend stopped or slow boot | Check `curl http://127.0.0.1:8000/api/health`; restart `./start_demo.sh` |
+| `Address already in use` on port `8001` or `3001` | Previous server running | Run `lsof -ti:8001,3001 \| xargs kill -9` then re-run `./start_demo.sh` |
+| Red `Connection error` banner | Backend stopped or slow boot | Check `curl http://127.0.0.1:8001/api/health`; restart `./start_demo.sh` |
 | Need to regenerate data or retrain ML | After physics edits | Run `make data && make train && make test` |
 
 ---
@@ -69,15 +69,15 @@ cd mvp
 ```
 
 დაელოდეთ ~3 წამს:
-- **სამართავი პანელი:** `http://127.0.0.1:3000`
-- **API დოკუმენტაცია:** `http://127.0.0.1:8000/docs`
+- **სამართავი პანელი:** `http://127.0.0.1:3001`
+- **API დოკუმენტაცია:** `http://127.0.0.1:8001/docs`
 
 > მუშაობს **100% ოფლაინ** — დემოს დროს არ სჭირდება ინტერნეტი, API გასაღები ან ქარხნის ქსელი.
 
 ### 3-წუთიანი ცოცხალი დემოს სცენარი (`3:00`)
 
 #### ნაბიჯი 1 — 5 ღუმელის პანელი და `EN | ქარ` გადართვა (`0:00–0:35`)
-1. გახსენით `http://127.0.0.1:3000` და აღნიშნეთ, რომ სიმულატორი კალიბრირებულია ზესტაფონის რეალურ მაჩვენებლებზე (`4.5–4.9 მგვტ·სთ/ტ [Contact]`).
+1. გახსენით `http://127.0.0.1:3001` და აღნიშნეთ, რომ სიმულატორი კალიბრირებულია ზესტაფონის რეალურ მაჩვენებლებზე (`4.5–4.9 მგვტ·სთ/ტ [Contact]`).
 2. აჩვენეთ **5 დანომრილი ღუმელის ლოგო (`01`–`05`)** ოთხივე მდგომარეობით:
    - `01` და `02` — **ოპტიმალური** (მწვანე)
    - `03` — **დაკვირვება** (ქარვისფერი — მომატებული SEC / გადახრა)

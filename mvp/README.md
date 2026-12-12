@@ -18,7 +18,7 @@ This `mvp/` directory is a complete runnable vertical slice matching the [Busine
    └── Live 1-min telemetry generator (U, I, R=U/I, cosφ, tap, electrode depth, burden)
            │
            ▼
-[Backend — Python 3.13 + FastAPI (port 8000)]
+[Backend — Python 3.13 + FastAPI (port 8001)]
    ├── Engine 1A: Physics-Informed ML Soft-Sensor (LightGBM / sklearn HistGBR fallback)
    │              → Predicts SEC (kWh/t) & Mn recovery (%) BEFORE 2–4h lab arrival
    ├── Engine 1B: Burden Recipe Optimizer (SciPy SLSQP)
@@ -29,7 +29,7 @@ This `mvp/` directory is a complete runnable vertical slice matching the [Busine
    └── What-If Crisis Simulator (before/after kWh, USD, CO₂ @ 0.18 kg/kWh)
            │
            ▼
-[Frontend — Next.js 15 + TypeScript + Recharts (port 3000)]
+[Frontend — Next.js 15 + TypeScript + Recharts (port 3001)]
    └── Bilingual EN | ქარ Industrial Control Room (5 enumerated furnaces covering Optimal,
        Watch, Alert & Reserve; multi-furnace simultaneous open; Dispatch & Simulator tabs)
 ```
@@ -42,15 +42,15 @@ chmod +x start_demo.sh
 ./start_demo.sh
 ```
 
-- Dashboard: `http://127.0.0.1:3000`
-- Backend API docs: `http://127.0.0.1:8000/docs`
+- Dashboard: `http://127.0.0.1:3001`
+- Backend API docs: `http://127.0.0.1:8001/docs`
 
 ```bash
 make data      # Generate frozen 90-day synthetic dataset (51,744 rows, 2–4h lab delay)
 make train     # Train SEC & Mn-recovery soft-sensors (chronological 80/20 split)
 make test      # Run full FastAPI pytest suite (15 tests)
 make build-fe  # Production Next.js TypeScript build
-make demo      # Launch both backend (8000) and frontend (3000)
+make demo      # Launch both backend (8001) and frontend (3001)
 ```
 
 Frontend i18n unit tests:
@@ -102,8 +102,8 @@ chmod +x start_demo.sh
 ./start_demo.sh
 ```
 
-- სამართავი პანელი: `http://127.0.0.1:3000`
-- Backend API დოკუმენტაცია: `http://127.0.0.1:8000/docs`
+- სამართავი პანელი: `http://127.0.0.1:3001`
+- Backend API დოკუმენტაცია: `http://127.0.0.1:8001/docs`
 
 ### ძირითადი კომპონენტები
 
