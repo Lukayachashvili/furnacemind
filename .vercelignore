@@ -1,0 +1,17 @@
+.git
+.superpowers
+docs
+pitch-deck.md
+mvp/backend/.venv
+mvp/backend/data/furnacemind.sqlite
+mvp/backend/tests
+mvp/backend/Dockerfile
+mvp/frontend/node_modules
+mvp/frontend/.next
+**/__pycache__
+**/*.pyc
+.pytest_cache
+model/models/*quantile*.json
+model/models/*explain*.json
+model/models/audit_residual.json
+model/results/*.parquet

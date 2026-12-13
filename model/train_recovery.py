@@ -12,7 +12,6 @@ import pandas as pd
 
 from features import GRADE_BASE, SPLIT, build, load_clean
 from textbook import MN_MNO, Textbook
-from train import fit_xgb, mae
 
 COLS = GRADE_BASE + ["kg_quartzite", "kg_coke", "kg_flux", "tb_basicity", "tb_c_ratio", "tb_slag_per_t"]
 MONO = ["tb_basicity", "tb_c_ratio", "kg_coke"]
@@ -23,6 +22,8 @@ def mn_in_t(d):
 
 
 def main():
+    from train import fit_xgb, mae
+
     d, _ = load_clean()
     tb = Textbook.load("models/textbook.json")
     X = build(d, tb)

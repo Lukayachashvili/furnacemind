@@ -27,7 +27,7 @@ REPO = HERE.parent.parent                       # repository root: model/ (model
 SIM = Path(os.environ.get("FM_SIM_DIR", REPO / "simulator"))
 MODEL = Path(os.environ.get("FM_MODEL_DIR", REPO / "model"))
 MODEL_PY = Path(os.environ.get("FM_PYTHON", sys.executable))   # workers run in the same environment (needs xgboost, pandas, pyarrow)
-LOG = HERE / "data" / "pilot_log.jsonl"
+LOG = Path(os.environ.get("FM_LOG_PATH", "/tmp/pilot_log.jsonl" if os.environ.get("VERCEL") else str(HERE / "data" / "pilot_log.jsonl")))
 router = APIRouter(prefix="/api")
 
 
