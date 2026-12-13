@@ -1,0 +1,2 @@
+# the export script needs nothing beyond the runtime requirements
+-r requirements.txt

@@ -1,0 +1,150 @@
+{
+  "title": "Simulator vs plant figures",
+  "simulated": true,
+  "simulator_version": "v2 (frozen)",
+  "data_file": "data/v2/melts.csv",
+  "data_sha256": "c5c55e49a2a9b1edf2817b35c7a1a582b6d1601addad57bc096fd79d5ccfb4ec",
+  "rows": 53479,
+  "furnaces": 11,
+  "period": [
+    "2025-03-20 00:00:00",
+    "2026-12-08 21:18:00"
+  ],
+  "summary": "4 of 4 figures with a plant number are matched by the simulator mean; off-spec share is consistent with 'rare' but the plant gave no number",
+  "agreement_is_by_construction": true,
+  "honesty_line": "Simulated furnace, calibrated to real Zestafoni figures; next step is validation on their real melt data.",
+  "caveat": "The simulator's constants were tuned until these figures matched, so agreement shows the calibration worked, not that the physics is right. The plant figures come from one smelter (not the plant's records) and are approximate.",
+  "checks": [
+    {
+      "key": "metal_t_per_tap",
+      "label": "Metal per tap",
+      "unit": "t",
+      "plant_range": [
+        8,
+        9
+      ],
+      "plant_text": "8-9 t per tap",
+      "plant_source": "plant contact, 4-5 Dec 2026",
+      "sim": {
+        "mean": 8.462,
+        "p10": 8.124,
+        "p90": 8.8
+      },
+      "status": "within_plant_range",
+      "judged_on": "simulated mean",
+      "note": ""
+    },
+    {
+      "key": "slag_t_per_tap",
+      "label": "Slag per tap",
+      "unit": "t",
+      "plant_range": [
+        6,
+        7
+      ],
+      "plant_text": "6-7 t per tap",
+      "plant_source": "plant contact, 4-5 Dec 2026",
+      "sim": {
+        "mean": 6.682,
+        "p10": 6.283,
+        "p90": 7.084
+      },
+      "status": "within_plant_range",
+      "judged_on": "simulated mean",
+      "note": ""
+    },
+    {
+      "key": "mwh_per_t",
+      "label": "Energy per ton of metal",
+      "unit": "MWh/t",
+      "plant_range": [
+        4.5,
+        4.9
+      ],
+      "plant_text": "4.5-4.9 MWh per ton, per furnace on average",
+      "plant_source": "plant contact, 4-5 Dec 2026",
+      "sim": {
+        "mean": 4.711,
+        "p10": 4.519,
+        "p90": 4.926
+      },
+      "status": "within_plant_range",
+      "judged_on": "simulated mean",
+      "note": "Furnace averages run 4.55 to 4.93; the worst furnace averages +0.03 MWh/t against the top of the plant's range, and single taps spread wider (p10 to p90 above)."
+    },
+    {
+      "key": "off_spec_share",
+      "label": "Off-spec metal",
+      "unit": "share of taps",
+      "plant_range": null,
+      "plant_text": "rare, mostly silicon (no number given)",
+      "plant_source": "plant contact, 4-5 Dec 2026",
+      "sim": {
+        "share": 0.0311,
+        "of_which_si": 0.993,
+        "of_which_mn": 0.011,
+        "of_which_c": 0.0
+      },
+      "status": "no_plant_number",
+      "judged_on": "qualitative: 'rare'",
+      "note": "Simulated share is about 3%. The plant gave no figure, so this is consistent with 'rare' but is not a measured match."
+    },
+    {
+      "key": "taps_per_furnace_per_day",
+      "label": "Taps per furnace per day",
+      "unit": "taps",
+      "plant_range": [
+        7.5,
+        8.5
+      ],
+      "plant_text": "about 8 (4 taps per 12 h)",
+      "plant_source": "plant contact, 4-5 Dec 2026",
+      "sim": {
+        "per_operating_day": 7.89,
+        "per_calendar_day_incl_downtime": 7.73
+      },
+      "status": "within_plant_range",
+      "judged_on": "per operating day, tolerance +/-0.5 is ours",
+      "note": "The contact also said a tap every ~2.5 h, which would be 9.6 a day; 4 per 12 h (8 a day) was used. Calendar-day figure includes relining outages and unplanned stops."
+    }
+  ],
+  "furnace_mwh_per_t": {
+    "1": 4.934,
+    "2": 4.675,
+    "3": 4.555,
+    "4": 4.816,
+    "5": 4.623,
+    "6": 4.684,
+    "7": 4.735,
+    "8": 4.739,
+    "9": 4.682,
+    "10": 4.568,
+    "11": 4.813
+  },
+  "derived_cross_checks": [
+    {
+      "key": "metal_per_furnace_day",
+      "label": "Metal per furnace per calendar day",
+      "unit": "t",
+      "sim": 65.4,
+      "reference": "about 68 t (8 taps x ~8.5 t); plant lists up to 75 t/day for furnace No. 28",
+      "reference_kind": "estimate / verified (No. 28)"
+    },
+    {
+      "key": "annual_metal",
+      "label": "Metal, last 365 days",
+      "unit": "kt",
+      "sim": 260.3,
+      "reference": "250-270 kt a year at full load; 289.8 kt in 2017",
+      "reference_kind": "estimate / verified (USGS)"
+    },
+    {
+      "key": "annual_energy",
+      "label": "Energy, last 365 days",
+      "unit": "TWh",
+      "sim": 1.22,
+      "reference": "about 1.2 TWh a year (estimate); 0.81 TWh in 11 months of 2023 (reported)",
+      "reference_kind": "estimate / verified (bm.ge)"
+    }
+  ]
+}

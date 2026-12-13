@@ -11,8 +11,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-MODEL = "/home/david/Desktop/furnacemind-model"
-SIM = "/home/david/Desktop/furnacemind"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # repository root
+MODEL = os.path.join(REPO, "model")
+SIM = os.path.join(REPO, "simulator")
 os.chdir(MODEL)
 sys.path.insert(0, MODEL)
 sys.path.insert(0, SIM)

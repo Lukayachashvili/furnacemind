@@ -1,0 +1,303 @@
+{
+  "prices": {
+    "_note": "PLACEHOLDER material prices (GEL per tonne) - replace with the plant's contract prices. Power price matches POWER_PRICE_GEL_PER_KWH = 0.15.",
+    "power_gel_per_mwh": 150.0,
+    "ore_gel_per_t": 540.0,
+    "coke_gel_per_t": 950.0,
+    "quartzite_gel_per_t": 110.0,
+    "flux_gel_per_t": 270.0
+  },
+  "taps_evaluated": 273,
+  "mean_by_objective": {
+    "cost": {
+      "mwh_saving_pct": 0.997,
+      "cost_saving_pct": 1.059,
+      "cost_saving_gel_per_t": 25.262,
+      "mn_recovery_change_pts": -0.009,
+      "si_target_change": -0.32,
+      "coke_pct": -5.523,
+      "quartzite_pct": -3.852,
+      "flux_pct": -3.247
+    },
+    "mwh": {
+      "mwh_saving_pct": 1.323,
+      "cost_saving_pct": 0.414,
+      "cost_saving_gel_per_t": 9.893,
+      "mn_recovery_change_pts": 0.051,
+      "si_target_change": -0.461,
+      "coke_pct": -1.45,
+      "quartzite_pct": -6.372,
+      "flux_pct": -2.384
+    }
+  },
+  "gel_per_year_plant": {
+    "cost": 6576216,
+    "mwh": 2575351
+  },
+  "per_furnace": [
+    {
+      "objective": "cost",
+      "furnace_id": 1,
+      "mwh_saving_pct": 0.982,
+      "cost_saving_pct": 1.124,
+      "cost_saving_gel_per_t": 27.04,
+      "mn_recovery_change_pts": -0.056,
+      "si_target_change": -0.364,
+      "coke_pct": -6.404,
+      "quartzite_pct": -4.512,
+      "flux_pct": -6.224
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 2,
+      "mwh_saving_pct": 0.979,
+      "cost_saving_pct": 1.324,
+      "cost_saving_gel_per_t": 31.537,
+      "mn_recovery_change_pts": -0.053,
+      "si_target_change": -0.293,
+      "coke_pct": -7.587,
+      "quartzite_pct": -3.208,
+      "flux_pct": -0.313
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 3,
+      "mwh_saving_pct": 0.857,
+      "cost_saving_pct": 0.745,
+      "cost_saving_gel_per_t": 17.44,
+      "mn_recovery_change_pts": 0.062,
+      "si_target_change": -0.332,
+      "coke_pct": -3.092,
+      "quartzite_pct": -4.272,
+      "flux_pct": -4.404
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 4,
+      "mwh_saving_pct": 1.349,
+      "cost_saving_pct": 0.57,
+      "cost_saving_gel_per_t": 13.588,
+      "mn_recovery_change_pts": 0.014,
+      "si_target_change": -0.442,
+      "coke_pct": -1.98,
+      "quartzite_pct": -5.912,
+      "flux_pct": -1.124
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 5,
+      "mwh_saving_pct": 0.663,
+      "cost_saving_pct": 0.431,
+      "cost_saving_gel_per_t": 10.158,
+      "mn_recovery_change_pts": 0.052,
+      "si_target_change": -0.313,
+      "coke_pct": -1.287,
+      "quartzite_pct": -4.233,
+      "flux_pct": -7.129
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 6,
+      "mwh_saving_pct": 1.374,
+      "cost_saving_pct": 1.614,
+      "cost_saving_gel_per_t": 38.692,
+      "mn_recovery_change_pts": 0.105,
+      "si_target_change": -0.398,
+      "coke_pct": -8.0,
+      "quartzite_pct": -4.484,
+      "flux_pct": -1.304
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 7,
+      "mwh_saving_pct": 0.96,
+      "cost_saving_pct": 1.341,
+      "cost_saving_gel_per_t": 31.996,
+      "mn_recovery_change_pts": -0.04,
+      "si_target_change": -0.296,
+      "coke_pct": -7.932,
+      "quartzite_pct": -3.164,
+      "flux_pct": -2.68
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 8,
+      "mwh_saving_pct": 0.74,
+      "cost_saving_pct": 1.364,
+      "cost_saving_gel_per_t": 32.508,
+      "mn_recovery_change_pts": -0.051,
+      "si_target_change": -0.205,
+      "coke_pct": -8.0,
+      "quartzite_pct": -1.8,
+      "flux_pct": -1.976
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 9,
+      "mwh_saving_pct": 1.048,
+      "cost_saving_pct": 1.417,
+      "cost_saving_gel_per_t": 34.26,
+      "mn_recovery_change_pts": -0.0,
+      "si_target_change": -0.278,
+      "coke_pct": -7.956,
+      "quartzite_pct": -2.952,
+      "flux_pct": -0.66
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 10,
+      "mwh_saving_pct": 1.398,
+      "cost_saving_pct": 0.596,
+      "cost_saving_gel_per_t": 13.832,
+      "mn_recovery_change_pts": 0.013,
+      "si_target_change": -0.422,
+      "coke_pct": -1.592,
+      "quartzite_pct": -6.084,
+      "flux_pct": -4.652
+    },
+    {
+      "objective": "cost",
+      "furnace_id": 11,
+      "mwh_saving_pct": 0.6,
+      "cost_saving_pct": 1.111,
+      "cost_saving_gel_per_t": 26.48,
+      "mn_recovery_change_pts": -0.143,
+      "si_target_change": -0.177,
+      "coke_pct": -6.836,
+      "quartzite_pct": -1.736,
+      "flux_pct": -5.284
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 1,
+      "mwh_saving_pct": 1.28,
+      "cost_saving_pct": 0.388,
+      "cost_saving_gel_per_t": 9.292,
+      "mn_recovery_change_pts": 0.041,
+      "si_target_change": -0.503,
+      "coke_pct": -1.436,
+      "quartzite_pct": -7.088,
+      "flux_pct": -6.328
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 2,
+      "mwh_saving_pct": 1.338,
+      "cost_saving_pct": 0.721,
+      "cost_saving_gel_per_t": 17.092,
+      "mn_recovery_change_pts": -0.004,
+      "si_target_change": -0.423,
+      "coke_pct": -3.538,
+      "quartzite_pct": -5.546,
+      "flux_pct": -0.612
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 3,
+      "mwh_saving_pct": 1.16,
+      "cost_saving_pct": 0.05,
+      "cost_saving_gel_per_t": 1.156,
+      "mn_recovery_change_pts": 0.156,
+      "si_target_change": -0.495,
+      "coke_pct": 1.048,
+      "quartzite_pct": -6.94,
+      "flux_pct": -5.288
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 4,
+      "mwh_saving_pct": 1.552,
+      "cost_saving_pct": -0.039,
+      "cost_saving_gel_per_t": -0.948,
+      "mn_recovery_change_pts": 0.088,
+      "si_target_change": -0.52,
+      "coke_pct": 1.868,
+      "quartzite_pct": -7.524,
+      "flux_pct": 1.38
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 5,
+      "mwh_saving_pct": 0.986,
+      "cost_saving_pct": -0.055,
+      "cost_saving_gel_per_t": -1.304,
+      "mn_recovery_change_pts": 0.109,
+      "si_target_change": -0.499,
+      "coke_pct": 1.238,
+      "quartzite_pct": -7.129,
+      "flux_pct": -7.692
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 6,
+      "mwh_saving_pct": 1.544,
+      "cost_saving_pct": 1.341,
+      "cost_saving_gel_per_t": 32.108,
+      "mn_recovery_change_pts": 0.106,
+      "si_target_change": -0.513,
+      "coke_pct": -6.568,
+      "quartzite_pct": -6.372,
+      "flux_pct": -1.452
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 7,
+      "mwh_saving_pct": 1.429,
+      "cost_saving_pct": 0.709,
+      "cost_saving_gel_per_t": 16.912,
+      "mn_recovery_change_pts": -0.005,
+      "si_target_change": -0.478,
+      "coke_pct": -3.764,
+      "quartzite_pct": -6.304,
+      "flux_pct": -0.364
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 8,
+      "mwh_saving_pct": 1.202,
+      "cost_saving_pct": 0.462,
+      "cost_saving_gel_per_t": 11.008,
+      "mn_recovery_change_pts": 0.015,
+      "si_target_change": -0.391,
+      "coke_pct": -2.028,
+      "quartzite_pct": -5.24,
+      "flux_pct": 0.424
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 9,
+      "mwh_saving_pct": 1.53,
+      "cost_saving_pct": 0.947,
+      "cost_saving_gel_per_t": 22.924,
+      "mn_recovery_change_pts": 0.008,
+      "si_target_change": -0.496,
+      "coke_pct": -5.056,
+      "quartzite_pct": -6.584,
+      "flux_pct": -0.368
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 10,
+      "mwh_saving_pct": 1.663,
+      "cost_saving_pct": -0.046,
+      "cost_saving_gel_per_t": -1.088,
+      "mn_recovery_change_pts": 0.075,
+      "si_target_change": -0.464,
+      "coke_pct": 2.24,
+      "quartzite_pct": -7.16,
+      "flux_pct": -1.504
+    },
+    {
+      "objective": "mwh",
+      "furnace_id": 11,
+      "mwh_saving_pct": 0.851,
+      "cost_saving_pct": 0.067,
+      "cost_saving_gel_per_t": 1.512,
+      "mn_recovery_change_pts": -0.028,
+      "si_target_change": -0.29,
+      "coke_pct": 0.068,
+      "quartzite_pct": -4.2,
+      "flux_pct": -4.556
+    }
+  ]
+}

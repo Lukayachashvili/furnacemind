@@ -1,7 +1,7 @@
 """Data API for the three design screens (Audit, Advisor, Twin check). Every number is read from our real output files:
   data/design/audit.json, twin_race.json   (built by scripts/export_design_data.py from melts.csv, the model and the simulator checks)
   furnacemind/tests/{cost_check,optimizer_check}.json, RECOVERY.md, null_world/CHECKS.txt, app_data/validation.json, data/v2/FROZEN.md
-  furnacemind-model/results/{summary,optimizer_examples}.json
+  model/results/{summary,optimizer_examples}.json
 The Advisor calls the model live through scripts/advisor_worker.py (model project's python).
 Nothing is hard-coded; a value that cannot be found is returned as null and shown as "—" by the frontend.
 """
@@ -12,6 +12,7 @@ import os
 import re
 import select
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -22,9 +23,10 @@ from pydantic import BaseModel
 
 HERE = Path(__file__).resolve().parent.parent
 DATA = HERE / "data" / "design"
-SIM = Path(os.environ.get("FM_SIM_DIR", "/home/david/Desktop/furnacemind"))
-MODEL = Path(os.environ.get("FM_MODEL_DIR", "/home/david/Desktop/furnacemind-model"))
-MODEL_PY = MODEL / ".venv" / "bin" / "python"
+REPO = HERE.parent.parent                       # repository root: model/ (model code, data, results) and simulator/ (frozen simulator, twin checks)
+SIM = Path(os.environ.get("FM_SIM_DIR", REPO / "simulator"))
+MODEL = Path(os.environ.get("FM_MODEL_DIR", REPO / "model"))
+MODEL_PY = Path(os.environ.get("FM_PYTHON", sys.executable))   # workers run in the same environment (needs xgboost, pandas, pyarrow)
 LOG = HERE / "data" / "pilot_log.jsonl"
 router = APIRouter(prefix="/api")
 

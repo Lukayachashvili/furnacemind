@@ -1,0 +1,127 @@
+{
+  "model": "advisor monotone physics model (SHAP on test set)",
+  "gel_method": "mean |SHAP| (MWh/t) x metal t/yr x GEL/MWh: size of the tap-to-tap swing the driver explains, not a guaranteed saving",
+  "metal_t_per_year": 260320.4868594012,
+  "drivers": [
+    {
+      "feature": "prev_mwh_per_t",
+      "mean_abs_shap_mwh_per_t": 0.0523,
+      "est_gel_per_year": 2042547,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "not controllable (input/context)",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    },
+    {
+      "feature": "furnace_id",
+      "mean_abs_shap_mwh_per_t": 0.0303,
+      "est_gel_per_year": 1185079,
+      "direction": "worst: 1 +0.100, 11 +0.064, 4 +0.016",
+      "controllable_by": "not controllable (input/context)",
+      "note": "correlation: furnace identity bundles equipment, crew and electrode condition"
+    },
+    {
+      "feature": "days_since_relining",
+      "mean_abs_shap_mwh_per_t": 0.0257,
+      "est_gel_per_year": 1004533,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "maintenance schedule",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    },
+    {
+      "feature": "ore_MnO",
+      "mean_abs_shap_mwh_per_t": 0.0143,
+      "est_gel_per_year": 559992,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "not controllable (input/context)",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    },
+    {
+      "feature": "tb_basicity",
+      "mean_abs_shap_mwh_per_t": 0.0132,
+      "est_gel_per_year": 516948,
+      "direction": "higher value -> lower MWh/t",
+      "controllable_by": "plant (flux)",
+      "note": "likely cause: textbook mechanism (mass/energy balance) supports it, sign held by monotone constraint"
+    },
+    {
+      "feature": "electrode_mode",
+      "mean_abs_shap_mwh_per_t": 0.0091,
+      "est_gel_per_year": 357287,
+      "direction": "worst: manual +0.197, auto -0.006",
+      "controllable_by": "plant (operation)",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    },
+    {
+      "feature": "ore_moisture",
+      "mean_abs_shap_mwh_per_t": 0.0083,
+      "est_gel_per_year": 324737,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "partly (storage/drying)",
+      "note": "likely cause: textbook mechanism (mass/energy balance) supports it, sign held by monotone constraint"
+    },
+    {
+      "feature": "kg_quartzite",
+      "mean_abs_shap_mwh_per_t": 0.0065,
+      "est_gel_per_year": 252273,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "plant (charge)",
+      "note": "likely cause: textbook mechanism (mass/energy balance) supports it, sign held by monotone constraint"
+    },
+    {
+      "feature": "ore_FeO",
+      "mean_abs_shap_mwh_per_t": 0.0052,
+      "est_gel_per_year": 202649,
+      "direction": "higher value -> lower MWh/t",
+      "controllable_by": "not controllable (input/context)",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    },
+    {
+      "feature": "kg_flux",
+      "mean_abs_shap_mwh_per_t": 0.0042,
+      "est_gel_per_year": 165513,
+      "direction": "higher value -> lower MWh/t",
+      "controllable_by": "plant (charge)",
+      "note": "likely cause: textbook mechanism (mass/energy balance) supports it, sign held by monotone constraint"
+    },
+    {
+      "feature": "prev_metal_Si",
+      "mean_abs_shap_mwh_per_t": 0.0042,
+      "est_gel_per_year": 165401,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "not controllable (input/context)",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    },
+    {
+      "feature": "tb_mwh_per_t",
+      "mean_abs_shap_mwh_per_t": 0.0037,
+      "est_gel_per_year": 143356,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "not controllable (input/context)",
+      "note": "likely cause: textbook mechanism (mass/energy balance) supports it, sign held by monotone constraint"
+    },
+    {
+      "feature": "si_above_16",
+      "mean_abs_shap_mwh_per_t": 0.0025,
+      "est_gel_per_year": 98765,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "plant (quartzite/coke vs Si target)",
+      "note": "likely cause: textbook mechanism (mass/energy balance) supports it, sign held by monotone constraint"
+    },
+    {
+      "feature": "kg_coke",
+      "mean_abs_shap_mwh_per_t": 0.0024,
+      "est_gel_per_year": 92193,
+      "direction": "higher value -> higher MWh/t",
+      "controllable_by": "plant (charge)",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    },
+    {
+      "feature": "prev_slag_basicity",
+      "mean_abs_shap_mwh_per_t": 0.002,
+      "est_gel_per_year": 78502,
+      "direction": "higher value -> lower MWh/t",
+      "controllable_by": "not controllable (input/context)",
+      "note": "correlation: no controlled experiment; may proxy for operator corrections or ore batch"
+    }
+  ]
+}

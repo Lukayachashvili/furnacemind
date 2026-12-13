@@ -11,7 +11,7 @@ import time
 
 import numpy as np
 
-SIM = "/home/david/Desktop/furnacemind"
+SIM = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "simulator")
 os.chdir(SIM)
 sys.path.insert(0, SIM)
 import script as sim  # noqa: E402

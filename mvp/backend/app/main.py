@@ -546,15 +546,3 @@ def roi_summary() -> RoiResponse:
 def model_metrics() -> ModelMetricsResponse:
     predictor = get_predictor()
     return ModelMetricsResponse(**predictor.metrics)
-
-
-@app.get("/api/melt-advisor")
-def melt_advisor() -> Dict[str, Any]:
-    """Model input/output per furnace: last melt vs usual vs suggested recipe (exported by scripts/export_model_advisor.py)."""
-    import json
-    from pathlib import Path
-
-    path = Path(__file__).resolve().parent.parent / "data" / "melt_advisor.json"
-    if not path.exists():
-        raise HTTPException(status_code=503, detail="melt_advisor.json missing; run scripts/export_model_advisor.py")
-    return json.loads(path.read_text())

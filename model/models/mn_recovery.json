@@ -1,0 +1,21 @@
+{
+  "test_mae_point_recovery": 0.02423,
+  "test_mae_constant": 0.0206,
+  "mean_recovery_train": 0.7498,
+  "model_d_recovery_per_plus_0p1_basicity": 0.00012,
+  "data_corr_flux_vs_measured_basicity": -0.016,
+  "data_corr_recovery_vs_measured_basicity": 0.116,
+  "furnace_bias_latest_60d": {
+    "1": 0.03931,
+    "2": 0.03407,
+    "3": 0.03177,
+    "4": 0.0339,
+    "5": 0.02791,
+    "6": 0.04122,
+    "7": 0.03695,
+    "8": 0.0388,
+    "9": 0.02826,
+    "10": 0.03739,
+    "11": 0.03642
+  }
+}

@@ -1,0 +1,7 @@
+Null world vs v2 (same random stream, planted furnace effects removed)
+
+v2: MWh/t overall 4.711, sd 0.160; furnace means 4.555-4.934 (spread 0.379, sd 0.1131); corr(MWh/t, days_since_relining) +0.416; manual-auto +0.333; off-spec 3.1%
+null: MWh/t overall 4.569, sd 0.087; furnace means 4.567-4.572 (spread 0.005, sd 0.0015); corr(MWh/t, days_since_relining) -0.086; manual-auto -0.001; off-spec 1.6%
+
+Expected sd of furnace means from tap noise alone (iid): 0.0012; observed 0.0015
+Same ore stream: True

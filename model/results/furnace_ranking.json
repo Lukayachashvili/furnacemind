@@ -1,0 +1,117 @@
+{
+  "window": "last 365 days",
+  "median_furnace_mwh_per_t": 4.664222427671147,
+  "power_price_gel_per_kwh": 0.15,
+  "furnaces": [
+    {
+      "rank": 1,
+      "furnace_id": 3,
+      "mean_mwh_per_t": 4.5381,
+      "in_spec_share": 0.9713,
+      "metal_t_per_year": 23482.4799,
+      "taps": 2791,
+      "excess_mwh_per_year_vs_median": -2961.2132,
+      "gel_per_year_vs_median": -444181.9787
+    },
+    {
+      "rank": 2,
+      "furnace_id": 10,
+      "mean_mwh_per_t": 4.5552,
+      "in_spec_share": 0.9147,
+      "metal_t_per_year": 23614.2176,
+      "taps": 2779,
+      "excess_mwh_per_year_vs_median": -2574.3915,
+      "gel_per_year_vs_median": -386158.729
+    },
+    {
+      "rank": 3,
+      "furnace_id": 5,
+      "mean_mwh_per_t": 4.6074,
+      "in_spec_share": 0.8674,
+      "metal_t_per_year": 23114.06,
+      "taps": 2752,
+      "excess_mwh_per_year_vs_median": -1314.0878,
+      "gel_per_year_vs_median": -197113.1636
+    },
+    {
+      "rank": 4,
+      "furnace_id": 6,
+      "mean_mwh_per_t": 4.6503,
+      "in_spec_share": 0.9935,
+      "metal_t_per_year": 23565.7478,
+      "taps": 2754,
+      "excess_mwh_per_year_vs_median": -328.8931,
+      "gel_per_year_vs_median": -49333.959
+    },
+    {
+      "rank": 5,
+      "furnace_id": 9,
+      "mean_mwh_per_t": 4.6529,
+      "in_spec_share": 0.9895,
+      "metal_t_per_year": 23771.7842,
+      "taps": 2860,
+      "excess_mwh_per_year_vs_median": -268.9387,
+      "gel_per_year_vs_median": -40340.7992
+    },
+    {
+      "rank": 6,
+      "furnace_id": 2,
+      "mean_mwh_per_t": 4.6642,
+      "in_spec_share": 0.9878,
+      "metal_t_per_year": 23478.1817,
+      "taps": 2792,
+      "excess_mwh_per_year_vs_median": 0.0,
+      "gel_per_year_vs_median": 0.0
+    },
+    {
+      "rank": 7,
+      "furnace_id": 7,
+      "mean_mwh_per_t": 4.739,
+      "in_spec_share": 0.9929,
+      "metal_t_per_year": 23854.2715,
+      "taps": 2813,
+      "excess_mwh_per_year_vs_median": 1784.3447,
+      "gel_per_year_vs_median": 267651.7051
+    },
+    {
+      "rank": 8,
+      "furnace_id": 8,
+      "mean_mwh_per_t": 4.755,
+      "in_spec_share": 0.9893,
+      "metal_t_per_year": 23925.0161,
+      "taps": 2804,
+      "excess_mwh_per_year_vs_median": 2171.2376,
+      "gel_per_year_vs_median": 325685.6416
+    },
+    {
+      "rank": 9,
+      "furnace_id": 11,
+      "mean_mwh_per_t": 4.8182,
+      "in_spec_share": 0.9913,
+      "metal_t_per_year": 23304.5234,
+      "taps": 2762,
+      "excess_mwh_per_year_vs_median": 3587.7655,
+      "gel_per_year_vs_median": 538164.8246
+    },
+    {
+      "rank": 10,
+      "furnace_id": 4,
+      "mean_mwh_per_t": 4.8287,
+      "in_spec_share": 0.9481,
+      "metal_t_per_year": 23881.9316,
+      "taps": 2835,
+      "excess_mwh_per_year_vs_median": 3928.0506,
+      "gel_per_year_vs_median": 589207.5906
+    },
+    {
+      "rank": 11,
+      "furnace_id": 1,
+      "mean_mwh_per_t": 4.9396,
+      "in_spec_share": 0.9836,
+      "metal_t_per_year": 24328.273,
+      "taps": 2863,
+      "excess_mwh_per_year_vs_median": 6700.2753,
+      "gel_per_year_vs_median": 1005041.2959
+    }
+  ]
+}

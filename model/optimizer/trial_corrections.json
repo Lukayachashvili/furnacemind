@@ -1,0 +1,4 @@
+{
+  "_note": "Per-furnace Si/Mn offsets observed in plant trials that history cannot reproduce. Added on top of the rolling 60-day bias. Sign: actual - predicted.",
+  "8": {"si_bias": 0.0, "source": "2026-12 trial check (-0.76) used assumed ore inputs, not recorded ones; not a confirmed bias. Set to 0 until a measured bias is available."}
+}

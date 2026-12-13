@@ -1,9 +1,8 @@
 """Build data/design/audit.json and data/design/twin_race.json from our real output files. Run with the model project's python:
 
-  /home/david/Desktop/furnacemind-model/.venv/bin/python scripts/export_design_data.py
+  python scripts/export_design_data.py          (needs the packages in requirements-export.txt)
 
-Reads only (never writes) ../furnacemind-model (melts.csv, models/, results/) and ../furnacemind (tests/*.json, app_data/validation.json,
-sim_api.py, script.py imported in place, not copied). Nothing is hard-coded except the owner mapping of model features, written into the JSON.
+Reads only (never writes) model/ (melts.csv, models/, results/) and simulator/ (tests/*.json, app_data/validation.json, sim_api.py, script.py imported in place). Nothing is hard-coded except the owner mapping of model features, written into the JSON.
 """
 import json
 import sys
@@ -14,8 +13,9 @@ import pandas as pd
 import shap
 import xgboost as xgb
 
-MODEL = Path("/home/david/Desktop/furnacemind-model")
-SIM = Path("/home/david/Desktop/furnacemind")
+REPO = Path(__file__).resolve().parents[3]
+MODEL = REPO / "model"
+SIM = REPO / "simulator"
 OUT = Path(__file__).resolve().parent.parent / "data" / "design"
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(MODEL))

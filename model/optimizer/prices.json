@@ -1,0 +1,8 @@
+{
+  "_note": "PLACEHOLDER material prices (GEL per tonne) - replace with the plant's contract prices. Power price matches POWER_PRICE_GEL_PER_KWH = 0.15.",
+  "power_gel_per_mwh": 150.0,
+  "ore_gel_per_t": 540.0,
+  "coke_gel_per_t": 950.0,
+  "quartzite_gel_per_t": 110.0,
+  "flux_gel_per_t": 270.0
+}
