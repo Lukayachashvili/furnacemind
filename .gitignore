@@ -24,3 +24,6 @@ out/
 # Editor
 .vscode/
 .idea/
+
+# Vercel
+.vercel/

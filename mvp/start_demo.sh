@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKEND_DIR="$ROOT_DIR/backend"
 FRONTEND_DIR="$ROOT_DIR/frontend"
-BACKEND_PORT="${BACKEND_PORT:-8000}"
-FRONTEND_PORT="${FRONTEND_PORT:-3000}"
+BACKEND_PORT="${BACKEND_PORT:-8001}"
+FRONTEND_PORT="${FRONTEND_PORT:-3001}"
 
 cleanup() {
   echo ""
@@ -33,7 +33,7 @@ fi
 
 if [[ ! -d "$FRONTEND_DIR/.next" ]]; then
   echo "Building Next.js frontend (first run)..."
-  (cd "$FRONTEND_DIR" && npm install && npm run build)
+  (cd "$FRONTEND_DIR" && NEXT_PUBLIC_API_URL="http://127.0.0.1:$BACKEND_PORT" npm install && NEXT_PUBLIC_API_URL="http://127.0.0.1:$BACKEND_PORT" npm run build)
 fi
 
 echo "Starting FurnaceMind Backend (FastAPI) on http://127.0.0.1:$BACKEND_PORT ..."
