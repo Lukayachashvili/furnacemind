@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LocaleProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "FurnaceMind — Closed-Loop Furnace & Energy Copilot",
-  description:
-    "Software-only metallurgical soft-sensor and 12-furnace energy orchestrator for ferroalloy smelters.",
+  title: "FurnaceMind",
+  description: "Where the plant loses money, the next charge, and the twin check.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body><LocaleProvider>{children}</LocaleProvider></body>
     </html>
   );
 }
