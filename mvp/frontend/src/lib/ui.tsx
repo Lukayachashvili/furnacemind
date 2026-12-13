@@ -49,7 +49,6 @@ function ShellInner({ active, children }: { active: "audit" | "advisor" | "twin"
         <div style={S("display:flex;align-items:center;gap:12px")}>
           <div style={S("width:28px;height:28px;border-radius:7px;background:#18181B;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600")}>FM</div>
           <div style={S("font-size:16px;font-weight:600")}>FurnaceMind</div>
-          <div style={S("font-size:14px;color:#6B6B6B")}>{tr("Zestafoni Ferroalloy Plant")}</div>
         </div>
         <nav style={S("display:flex;gap:4px;font-size:14px")}>
           {tab("audit", "/", "Audit")}

@@ -5,10 +5,9 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 export type Loc = "en" | "ka";
 const KEY = "furnacemind_lang";
 
-/** English source string -> Georgian. `{name}` placeholders are filled by tf(). Terms confirmed in a Zestafoni plant document are marked in docs/glossary-ka.md. */
+/** English source string -> Georgian. `{name}` placeholders are filled by tf(). Source status of each term is in docs/glossary-ka.md. */
 const KA: Record<string, string> = {
   // header / shell
-  "Zestafoni Ferroalloy Plant": "ზესტაფონის ფეროშენადნობთა ქარხანა",
   "Audit": "აუდიტი", "Advisor": "მრჩეველი", "Twin check": "ტყუპის შემოწმება",
   "Simulated data · {taps} taps · {a} – {b}": "სიმულირებული მონაცემები · {taps} გამოშვება · {a} – {b}",
   "Simulated data": "სიმულირებული მონაცემები",
@@ -127,6 +126,7 @@ const KA: Record<string, string> = {
   "{x} MWh · ₾{y}": "{x} მგვტ·სთ · ₾{y}",
   "Cut quartzite to the minimum": "კვარციტის შემცირება მინიმუმამდე",
   "Si risk rises": "Si-ს რისკი იზრდება",
+  "{a} of {b} taps": "{a} / {b} გამოშვება", "Speed": "სიჩქარე",
   "Pilot log": "პილოტის ჟურნალი", "Recommendations shown": "ნაჩვენები რეკომენდაციები", "Accepted": "დადასტურებული", "Rejected, top reason": "უარყოფილი, მთავარი მიზეზი", "Predicted vs lab Si": "პროგნოზირებული და ლაბორატორიული Si",
   // twin
   "First in the twin, then in the furnace": "ჯერ ტყუპში, მერე ღუმელში",
@@ -139,9 +139,9 @@ const KA: Record<string, string> = {
   "Lower Si target, furnace {f}": "Si-ს სამიზნის შემცირება, ღუმელი {f}", "Less electricity, grade held": "ნაკლები ელექტროენერგია, ხარისხი შენარჩუნებულია", "Target barely moves": "სამიზნე თითქმის არ იცვლება",
   "Passed": "გაიარა", "Blocked": "დაბლოკილია", "Cut coke {a}–{b}%": "კოქსის შემცირება {a}–{b}%", "Metal drops below spec": "ლითონი სპეციფიკაციაზე დაბლა ეცემა",
   "Si < 16 risk {a} → {b}": "Si < 16 რისკი {a} → {b}",
-  "Model status": "მოდელის სტატუსი", "Twin calibrated to Zestafoni": "ტყუპი დაკალიბრებულია ზესტაფონზე", "Blind test passed": "ბრმა ტესტი გავლილია", "Blind test not passed": "ბრმა ტესტი ვერ გაიარა",
+  "Model status": "მოდელის სტატუსი", "Twin calibrated to plant figures": "ტყუპი დაკალიბრებულია ქარხნის მაჩვენებლებზე", "Blind test passed": "ბრმა ტესტი გავლილია", "Blind test not passed": "ბრმა ტესტი ვერ გაიარა",
   "Null test passed": "ნულოვანი ტესტი გავლილია", "Null test not passed": "ნულოვანი ტესტი ვერ გაიარა", "Tested furnaces: {l}": "შემოწმებული ღუმელები: {l}",
-  "Twin vs Zestafoni": "ტყუპი და ზესტაფონი", "Twin": "ტყუპი", "Plant": "ქარხანა",
+  "Twin vs plant figures": "ტყუპი და ქარხნის მაჩვენებლები", "Twin": "ტყუპი", "Plant": "ქარხანა",
   "Electricity, MWh/t": "ელექტროენერგია, მგვტ·სთ/ტ", "Metal per tap, t": "ლითონი გამოშვებაზე, ტ", "Slag per tap, t": "წიდა გამოშვებაზე, ტ", "Off-spec taps": "სპეციფიკაციის გარეთ გამოშვება", "rare": "იშვიათი", "Taps per day": "გამოშვება დღეში",
   "What the model found vs the truth": "რა იპოვა მოდელმა და რა არის სინამდვილე", "Found": "ნაპოვნი", "Truth": "სინამდვილე", "Worst furnaces": "ყველაზე ცუდი ღუმელები",
   "Broken electrode effect": "გატეხილი ელექტროდის ეფექტი", "Lining aging effect": "ამონაგის დაძველების ეფექტი", "Furnace inefficiency size": "ღუმელის არაეფექტურობის ზომა",
