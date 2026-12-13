@@ -1,34 +1,33 @@
 :root {
-  /* Molten Foundry Telemetry Palette: Cast-Iron Obsidian × Forge Copper × Manganese Violet */
-  --bg: #0a0908;
-  --surface: #13110f;
-  --surface-alt: #1b1714;
-  --surface-hover: #241e19;
-  --surface-inset: #0d0b09;
-  --border: rgba(232, 212, 188, 0.12);
-  --border-strong: rgba(232, 212, 188, 0.24);
-  --text: #f5efe6;
-  --text-secondary: #d4c9bc;
-  --muted: #9a8f82;
-  --amber: #ff7b1c;
-  --amber-bright: #ffb84d;
-  --amber-deep: #d9480f;
-  --amber-soft: rgba(255, 123, 28, 0.15);
-  --violet: #c084fc;
-  --violet-soft: rgba(192, 132, 252, 0.14);
-  --green: #22c55e;
-  --green-bright: #4ade80;
-  --green-soft: rgba(34, 197, 94, 0.14);
-  --red: #ef4444;
-  --red-bright: #f87171;
-  --red-soft: rgba(239, 68, 68, 0.16);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
-  --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 226, 186, 0.05);
-  --font-sans: "Inter", "SF Pro Display", "Noto Sans Georgian", "BPG Arial", "Sylfaen", "DejaVu Sans",
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  /* Raw Limestone, Cast Graphite, Oxidized Pine & Matte Kiln Clay */
+  --bg: #edeae3;
+  --surface: #f7f5f0;
+  --surface-alt: #efece5;
+  --surface-hover: #e6e2d9;
+  --surface-inset: #e8e4db;
+  --border: #d5d0c5;
+  --border-strong: #b8b2a4;
+  --text: #1e201d;
+  --text-secondary: #4b4e47;
+  --muted: #75776e;
+  --accent: #2c4a3e;
+  --accent-hover: #213930;
+  --accent-soft: #ddeae4;
+  --kiln: #9e472a;
+  --kiln-soft: #f0dfd8;
+  --warn: #7a4e1d;
+  --warn-soft: #efe5d3;
+  --danger: #8a3324;
+  --danger-soft: #f0dfda;
+  --slate: #2f4858;
+  --slate-soft: #dde5ea;
+  --stone: #4e4c46;
+  --stone-soft: #e6e3dc;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 2px rgba(30, 32, 29, 0.04);
+  --font-sans: "IBM Plex Sans", "Noto Sans Georgian", "BPG Arial", "Sylfaen", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 * {
@@ -36,25 +35,17 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   overflow-y: scroll;
 }
 
 html,
 body {
   margin: 0;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 75% 40% at 18% -12%, rgba(255, 123, 28, 0.13), transparent 62%),
-    radial-gradient(ellipse 65% 36% at 84% -8%, rgba(168, 85, 247, 0.09), transparent 58%),
-    radial-gradient(ellipse 50% 30% at 50% 108%, rgba(234, 88, 12, 0.06), transparent 60%),
-    linear-gradient(rgba(232, 212, 188, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(232, 212, 188, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.45;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -65,17 +56,17 @@ a {
 }
 
 a:hover {
-  color: var(--amber-bright);
+  color: var(--accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber-bright);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 select option {
-  background: #13110f;
-  color: #f5efe6;
+  background: var(--surface);
+  color: var(--text);
 }
 
 .mono {
@@ -83,98 +74,67 @@ select option {
   font-variant-numeric: tabular-nums;
 }
 
-/* Sticky Foundry Topbar */
+/* Architectural Matte Header */
 .topbar-wrap {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 14px 24px 12px;
-  background: linear-gradient(180deg, rgba(10, 9, 8, 0.96) 76%, rgba(10, 9, 8, 0) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .topbar {
-  position: relative;
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
-  min-height: 66px;
-  padding: 10px 18px;
-  background: linear-gradient(135deg, rgba(28, 23, 19, 0.95) 0%, rgba(16, 13, 11, 0.97) 100%);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.topbar::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 24px;
-  right: 24px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 184, 77, 0.55), rgba(192, 132, 252, 0.45), transparent);
+  min-height: 64px;
+  padding: 10px 24px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   min-width: 0;
 }
 
 .brand-logo-svg {
   flex-shrink: 0;
-  filter: drop-shadow(0 4px 12px rgba(255, 123, 28, 0.28));
 }
 
 .brand-wordmark {
   display: flex;
   flex-direction: column;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .brand-title {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-}
-
-.brand-word-light {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text);
-}
-
-.brand-word-molten {
-  background: linear-gradient(135deg, #ffd07b 0%, #ff7b1c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  white-space: nowrap;
 }
 
 .brand-tag {
-  margin-top: 3px;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: var(--muted);
   white-space: nowrap;
 }
 
-/* Fixed-Width View Switcher Tabs */
+/* Segmented Engineering Tabs */
 .tab-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 128px);
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 120px);
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-md);
   background: var(--surface-inset);
   border: 1px solid var(--border);
 }
@@ -183,30 +143,33 @@ select option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  border: none;
-  border-radius: 999px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 5px;
   background: transparent;
-  color: var(--muted);
+  color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 0 12px;
-  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  padding: 0 10px;
+  transition: background 0.14s ease, color 0.14s ease;
 }
 
 .tab-btn:hover {
   color: var(--text);
+  background: rgba(247, 245, 240, 0.55);
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, rgba(255, 123, 28, 0.22), rgba(192, 132, 252, 0.14));
-  color: #fff6e8;
-  box-shadow: inset 0 0 0 1px rgba(255, 168, 76, 0.5);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(30, 32, 29, 0.06);
 }
 
 .topbar-controls {
@@ -220,40 +183,40 @@ select option {
 .data-pill {
   font-size: 11.5px;
   color: var(--text-secondary);
-  background: var(--surface-inset);
+  background: var(--surface-alt);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 280px;
+  max-width: 270px;
 }
 
-/* Segmented EN | ქარ Switcher */
+/* Tactile EN | ქარ Switcher */
 .lang-switch {
   display: grid;
-  grid-template-columns: 46px 46px;
-  padding: 3px;
-  border-radius: 999px;
+  grid-template-columns: 44px 44px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
   background: var(--surface-inset);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   gap: 2px;
   flex-shrink: 0;
 }
 
 .lang-btn {
   height: 28px;
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  color: var(--muted);
+  color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 700;
-  border-radius: 999px;
+  font-weight: 500;
+  border-radius: 4px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: background 0.14s ease, color 0.14s ease;
 }
 
 .lang-btn:hover {
@@ -261,12 +224,12 @@ select option {
 }
 
 .lang-btn.active {
-  background: linear-gradient(135deg, #ffd07b 0%, #ff7b1c 100%);
-  color: #120d09;
-  box-shadow: 0 2px 12px rgba(255, 123, 28, 0.38);
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 600;
 }
 
-/* Foundry Data Table */
+/* Data Table */
 .t {
   width: 100%;
   border-collapse: separate;
@@ -281,7 +244,7 @@ select option {
 .t th,
 .t td {
   border-bottom: 1px solid var(--border);
-  padding: 14px 18px;
+  padding: 13px 16px;
   text-align: left;
   font-size: 14px;
   color: var(--text);
@@ -292,12 +255,11 @@ select option {
   font-weight: 600;
   color: var(--muted);
   background: var(--surface-alt);
-  letter-spacing: 0.02em;
 }
 
 .t tbody tr:hover td,
 .t tbody tr:hover th {
-  background: rgba(255, 123, 28, 0.04);
+  background: var(--surface-alt);
 }
 
 .t tbody tr:last-child td,
@@ -305,36 +267,35 @@ select option {
   border-bottom: none;
 }
 
-/* Molten Primary Button Hover */
+/* Matte Solid Buttons */
 .fm-btn-primary {
-  background: linear-gradient(135deg, #ffd07b 0%, #ff7b1c 100%);
-  color: #120d09;
-  border: none;
-  box-shadow: 0 4px 18px rgba(255, 123, 28, 0.28);
-  transition: filter 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  background: var(--accent);
+  color: #f7f5f0;
+  border: 1px solid var(--accent);
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
 .fm-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.06);
-  box-shadow: 0 6px 24px rgba(255, 123, 28, 0.42);
-  color: #120d09;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #f7f5f0;
 }
 
 .fm-btn-primary:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: wait;
 }
 
 .fm-btn-secondary {
-  background: var(--surface-alt);
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border-strong);
-  transition: background 0.16s ease, border-color 0.16s ease;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
 .fm-btn-secondary:hover {
   background: var(--surface-hover);
-  border-color: rgba(255, 184, 77, 0.45);
+  border-color: var(--text-secondary);
 }
 
 @media (max-width: 960px) {
@@ -349,6 +310,6 @@ select option {
     flex-wrap: wrap;
   }
   .tab-bar {
-    grid-template-columns: repeat(3, minmax(92px, 118px));
+    grid-template-columns: repeat(3, minmax(92px, 114px));
   }
 }

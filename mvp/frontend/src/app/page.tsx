@@ -8,11 +8,11 @@ import { CARD, DetailsBtn, INPUT_STYLE, INSET, Loading, MONO, Pill, Row, S, Shel
 
 type OwnK = "rec" | "mnt" | "fur" | "una" | "ore";
 const OWN: Record<string, { c: string; b: string; w: string; k: OwnK }> = {
-  "Furnace condition": { c: "#fca5a5", b: "rgba(239, 68, 68, 0.16)", w: "Furnace condition", k: "fur" },
-  Maintenance: { c: "#d4c9bc", b: "rgba(232, 212, 188, 0.12)", w: "Maintenance", k: "mnt" },
-  "Operations · tapping practice": { c: "#d8b4fe", b: "rgba(192, 132, 252, 0.16)", w: "Operations · tapping practice", k: "una" },
-  "Si margin · Advisor": { c: "#4ade80", b: "rgba(34, 197, 94, 0.15)", w: "Si margin · Advisor", k: "rec" },
-  "Ore handling": { c: "#ffb84d", b: "rgba(255, 123, 28, 0.16)", w: "Ore handling", k: "ore" },
+  "Furnace condition": { c: "#8a3324", b: "#f0dfda", w: "Furnace condition", k: "fur" },
+  Maintenance: { c: "#4e4c46", b: "#e6e3dc", w: "Maintenance", k: "mnt" },
+  "Operations · tapping practice": { c: "#2f4858", b: "#dde5ea", w: "Operations · tapping practice", k: "una" },
+  "Si margin · Advisor": { c: "#244f3e", b: "#ddeae4", w: "Si margin · Advisor", k: "rec" },
+  "Ore handling": { c: "#7a4e1d", b: "#efe5d3", w: "Ore handling", k: "ore" },
 };
 const pctile = (a: number[], p: number) => {
   const s = [...a].sort((x, y) => x - y);
@@ -142,9 +142,9 @@ export default function AuditPage() {
 
   return (
     <Shell active="audit">
-      <main style={S("max-width:1200px;margin:0 auto;padding:24px 24px 56px;display:flex;flex-direction:column;gap:28px")}>
+      <main style={S("max-width:1200px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-direction:column;gap:28px")}>
         <div style={S("display:flex;flex-direction:column;gap:18px")}>
-          <h1 style={S("margin:0;font-size:32px;font-weight:700;letter-spacing:-0.02em;color:var(--text)")}>{tr("Where the plant loses money")}</h1>
+          <h1 style={S("margin:0;font-size:32px;font-weight:600;letter-spacing:-0.02em;color:var(--text)")}>{tr("Where the plant loses money")}</h1>
           <div style={S("display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px")}>
             {label(
               "a_per",
@@ -173,7 +173,7 @@ export default function AuditPage() {
             </div>
           </div>
           <div style={S("display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px")}>
-            <div style={S(`font-size:48px;font-weight:700;letter-spacing:-0.03em;line-height:1;color:var(--amber-bright);${MONO}`)}>
+            <div style={S(`font-size:48px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--text);${MONO}`)}>
               {M(pos)}
               <span style={S("font-size:18px;color:var(--muted);font-weight:400;font-family:var(--font-sans)")}> {tr("per year")}</span>
             </div>
@@ -193,17 +193,19 @@ export default function AuditPage() {
               .sort((x, y) => y[1] - x[1])
               .map(([w, val, sub]) => (
                 <div key={w} style={S(`flex:1 1 160px;min-width:0;${CARD};padding:16px 18px;display:flex;flex-direction:column;gap:8px`)}>
-                  <span style={S(`align-self:flex-start;font-size:12px;font-weight:600;color:${OWN[w].c};background:${OWN[w].b};border:1px solid ${OWN[w].c}44;border-radius:999px;padding:4px 10px`)}>
-                    {tr(w)}
+                  <span style={S("align-self:flex-start")}>
+                    <Pill c={OWN[w].c} b={OWN[w].b}>
+                      {tr(w)}
+                    </Pill>
                   </span>
-                  <span style={S(`font-size:24px;font-weight:700;color:var(--text);${MONO}`)}>{M(val)}</span>
+                  <span style={S(`font-size:24px;font-weight:600;color:var(--text);${MONO}`)}>{M(val)}</span>
                   <span style={S("font-size:12px;color:var(--muted)")}>{tr(sub)}</span>
                 </div>
               ))}
           </div>
           <section
             style={S(
-              "background:linear-gradient(135deg, rgba(255, 123, 28, 0.1) 0%, rgba(22, 18, 15, 0.98) 55%, rgba(192, 132, 252, 0.08) 100%);border:1px solid rgba(255, 184, 77, 0.28);border-radius:14px;box-shadow:var(--shadow-card);padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px"
+              `${CARD};border-left:3px solid var(--accent);padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px`
             )}
           >
             <div style={S("display:flex;flex-direction:column;gap:12px;min-width:0")}>
@@ -211,22 +213,22 @@ export default function AuditPage() {
               <div style={S("display:flex;flex-wrap:wrap;gap:12px 40px")}>
                 <div style={S("display:flex;flex-direction:column;gap:4px")}>
                   <span style={S("align-self:flex-start")}>
-                    <Pill c="#4ade80" b="rgba(34, 197, 94, 0.15)">
+                    <Pill c="#244f3e" b="#ddeae4">
                       {tr("Verified")}
                     </Pill>
                   </span>
-                  <span style={S(`font-size:24px;font-weight:700;color:var(--text);${MONO}`)}>
+                  <span style={S(`font-size:24px;font-weight:600;color:var(--text);${MONO}`)}>
                     {M(verTotal)} <span style={S("font-size:13px;color:var(--muted);font-weight:400;font-family:var(--font-sans)")}>{tr("per year")}</span>
                   </span>
                   <span style={S("font-size:12px;color:var(--muted)")}>{tf("twin-verified Si-target savings, furnaces {l}", { l: verList.map((x) => x.f).join(", ") || dash })}</span>
                 </div>
                 <div style={S("display:flex;flex-direction:column;gap:4px")}>
                   <span style={S("align-self:flex-start")}>
-                    <Pill c="#ffb84d" b="rgba(255, 123, 28, 0.16)">
+                    <Pill c="#7a4e1d" b="#efe5d3">
                       {tr("Potential")}
                     </Pill>
                   </span>
-                  <span style={S(`font-size:24px;font-weight:700;color:var(--text);${MONO}`)}>
+                  <span style={S(`font-size:24px;font-weight:600;color:var(--text);${MONO}`)}>
                     {M(potential.lo)}–{M(potential.hi)}{" "}
                     <span style={S("font-size:13px;color:var(--muted);font-weight:400;font-family:var(--font-sans)")}>{tr("per year")}</span>
                   </span>
@@ -239,7 +241,7 @@ export default function AuditPage() {
             <Link
               href="/advisor"
               className="fm-btn-primary"
-              style={S("display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font-size:14px;font-weight:700")}
+              style={S("display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:6px;font-size:14px;font-weight:500")}
             >
               {tr("Open Advisor")}
             </Link>
@@ -262,25 +264,25 @@ export default function AuditPage() {
                     onClick={() => setSel(r.id)}
                     style={S(
                       `display:grid;grid-template-columns:96px minmax(0,1fr) 74px;align-items:center;gap:12px;min-height:40px;font:inherit;font-size:14px;color:var(--text);background:${
-                        on ? "rgba(255, 123, 28, 0.14)" : "transparent"
-                      };border:1px solid ${on ? "rgba(255, 184, 77, 0.55)" : "transparent"};border-radius:10px;padding:0 12px;cursor:pointer;text-align:left;transition:background 0.15s ease`
+                        on ? "var(--surface-inset)" : "transparent"
+                      };border:1px solid ${on ? "var(--border-strong)" : "transparent"};border-radius:6px;padding:0 12px;cursor:pointer;text-align:left;transition:background 0.14s ease`
                     )}
                   >
-                    <span style={{ fontWeight: on ? 600 : 400, color: on ? "#ffd07b" : "var(--text)" }}>
+                    <span style={{ fontWeight: on ? 600 : 400, color: "var(--text)" }}>
                       {tr("Furnace")} {r.id}
                     </span>
-                    <span style={S("position:relative;height:10px;background:var(--surface-inset);border:1px solid var(--border);border-radius:5px")}>
-                      <span style={S("position:absolute;left:50%;top:-4px;width:1px;height:16px;background:var(--border-strong)")} />
+                    <span style={S("position:relative;height:10px;background:var(--surface-inset);border-radius:3px")}>
+                      <span style={S("position:absolute;left:50%;top:-3px;width:1px;height:16px;background:var(--border-strong)")} />
                       <span
                         style={{
-                          ...S("position:absolute;top:0;height:8px;border-radius:4px"),
+                          ...S("position:absolute;top:0;height:10px;border-radius:3px"),
                           left: r.v >= 0 ? "50%" : `${50 - w}%`,
                           width: `${Math.max(w, Math.abs(r.v) < 1 ? 0 : 1)}%`,
-                          background: r.v > 0 ? "linear-gradient(90deg, #ff7b1c, #ffb84d)" : "#4ade80",
+                          background: r.v > 0 ? "var(--kiln)" : "var(--accent)",
                         }}
                       />
                     </span>
-                    <span style={S(`text-align:right;${MONO};font-size:13px;color:${r.v > 0 ? "var(--amber-bright)" : r.v < 0 ? "var(--green-bright)" : "var(--muted)"}`)}>
+                    <span style={S(`text-align:right;${MONO};font-size:13px;color:${r.v > 0 ? "var(--kiln)" : r.v < 0 ? "var(--accent)" : "var(--muted)"}`)}>
                       {fmt(r.v)}
                     </span>
                   </button>
@@ -294,10 +296,10 @@ export default function AuditPage() {
           </section>
           <aside style={S(`flex:1 1 440px;min-width:0;${CARD};padding:24px;display:flex;flex-direction:column;gap:18px`)}>
             <div style={S("display:flex;flex-direction:column;gap:4px")}>
-              <div style={S("font-size:13px;color:var(--amber-bright);font-weight:600")}>
+              <div style={S("font-size:13px;color:var(--muted);font-weight:500")}>
                 {tr("Furnace")} {sid}
               </div>
-              <div style={S("font-size:28px;font-weight:700;letter-spacing:-0.02em;color:var(--text)")}>
+              <div style={S("font-size:28px;font-weight:600;letter-spacing:-0.02em;color:var(--text)")}>
                 {v > 0 ? tf("{m} per year above median", { m: M(v) }) : v < 0 ? tr("Better than median") : tr("At the median")}
               </div>
               <div style={S(`font-size:14px;color:var(--muted);${MONO}`)}>
@@ -307,8 +309,8 @@ export default function AuditPage() {
             {v > 0 && weeksN > 0 && (
               <div
                 style={S(
-                  `font-size:13px;line-height:1.5;color:${persistent ? "#fca5a5" : "var(--text-secondary)"};${
-                    persistent ? "background:rgba(239, 68, 68, 0.14);border:1px solid rgba(248, 113, 113, 0.35);border-radius:10px;padding:10px 14px" : ""
+                  `font-size:13px;line-height:1.5;color:${persistent ? "var(--danger)" : "var(--text-secondary)"};${
+                    persistent ? "background:var(--danger-soft);border:1px solid #d9b6ac;border-radius:6px;padding:10px 14px" : ""
                   }`
                 )}
               >
@@ -319,7 +321,7 @@ export default function AuditPage() {
             <button
               type="button"
               onClick={() => setTrend(!trend)}
-              style={S("align-self:flex-start;min-height:36px;font:inherit;font-size:13px;font-weight:500;color:var(--amber-bright);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px")}
+              style={S("align-self:flex-start;min-height:36px;font:inherit;font-size:13px;font-weight:500;color:var(--accent);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px")}
             >
               {trend ? tr("Hide trend") : tr("Show trend over time")}
             </button>
@@ -336,15 +338,15 @@ export default function AuditPage() {
                   preserveAspectRatio="none"
                   role="img"
                   aria-label="Energy per ton by week against the plant median"
-                  style={{ borderRadius: 8, border: "1px solid rgba(232, 212, 188, 0.14)" }}
+                  style={{ borderRadius: 6, border: "1px solid var(--border)" }}
                 >
-                  <rect x="0" y="0" width="400" height="100" fill="#0d0b09" />
-                  <line x1="0" y1={Y(medY)} x2="400" y2={Y(medY)} stroke="#9a8f82" strokeWidth="1.5" strokeDasharray="5 4" />
-                  <polyline points={pts} fill="none" stroke="#ffb84d" strokeWidth="2.2" />
+                  <rect x="0" y="0" width="400" height="100" fill="#efece5" />
+                  <line x1="0" y1={Y(medY)} x2="400" y2={Y(medY)} stroke="#8d8b82" strokeWidth="1.4" strokeDasharray="5 4" />
+                  <polyline points={pts} fill="none" stroke="#9e472a" strokeWidth="2.1" />
                 </svg>
                 <div style={S("display:flex;gap:16px;font-size:12px;color:var(--muted)")}>
                   <span>
-                    <span style={{ color: "#ffb84d" }}>—</span> {tr("— this furnace").replace(/^—\s*/, "")}
+                    <span style={{ color: "#9e472a" }}>—</span> {tr("— this furnace").replace(/^—\s*/, "")}
                   </span>
                   <span>{tr("- - plant median")}</span>
                 </div>
@@ -366,19 +368,15 @@ export default function AuditPage() {
                       <span style={{ color: "var(--text)" }}>{x.label}</span>
                       <span style={S(`text-align:right;${MONO};color:var(--text)`)}>{M(x.gel)}</span>
                       <span>
-                        <span
-                          style={S(
-                            `display:inline-block;font-size:11.5px;font-weight:600;color:${OWN[x.owner].c};background:${OWN[x.owner].b};border:1px solid ${OWN[x.owner].c}44;border-radius:999px;padding:4px 10px;white-space:nowrap`
-                          )}
-                        >
+                        <Pill c={OWN[x.owner].c} b={OWN[x.owner].b}>
                           {tr(x.owner)}
-                        </span>
+                        </Pill>
                       </span>
                     </div>
                   ))}
                 </div>
                 <div style={S(`${INSET};padding:16px;display:flex;flex-direction:column;gap:6px`)}>
-                  <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright)")}>{tr("What we think")}</div>
+                  <div style={S("font-size:13px;font-weight:600;color:var(--text)")}>{tr("What we think")}</div>
                   <div style={S("font-size:14px;color:var(--text-secondary);line-height:1.55")}>{think}</div>
                 </div>
               </>
@@ -393,7 +391,7 @@ export default function AuditPage() {
           {sd && (
             <div style={S(`${CARD};padding:24px;display:flex;flex-wrap:wrap;gap:32px`)}>
               <div style={S("flex:1 1 300px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Data")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Data")}</div>
                 <Row k={tr("Taps analysed")} v={n0(S2.rows_clean)} />
                 <Row k={tr("Furnaces")} v={A.header.furnaces} />
                 <Row k={tr("Period")} v={`${mon(A.header.period[0])} – ${mon(A.header.period[1])}`} />
@@ -401,14 +399,14 @@ export default function AuditPage() {
                 <Row k={tr("Electricity price")} v={tf("₾{p} / MWh", { p: pr })} />
               </div>
               <div style={S("flex:1 1 300px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Model accuracy (MWh/t error)")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Model accuracy (MWh/t error)")}</div>
                 <Row k={tr("Textbook formula")} v={fx(S2.mae["grey-box textbook"], 3)} />
                 <Row k={tr("Per-furnace average")} v={fx(S2.mae["per-furnace average"], 3)} />
                 <Row k="FurnaceMind" v={fx(S2.mae["advisor: XGB on textbook residual"], 3)} />
                 <Row k={tr("Prediction band coverage")} v={`${Math.round(100 * S2.coverage.mwh)}%`} />
               </div>
               <div style={S("flex:1 1 300px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("How ₾ is calculated")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("How ₾ is calculated")}</div>
                 <Row k={tr("Extra MWh/t vs median")} v={tr("× yearly tons")} />
                 <Row k={tr("× electricity price")} v={tr("= ₾ / year")} />
                 <Row k={tr("Ranking in blind test")} v={tr(rec.model_worst3 && rec.model_worst3 === rec.true_worst3 ? "correct" : "partly correct")} />

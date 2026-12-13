@@ -53,9 +53,9 @@ export default function TwinPage() {
       d: "Blocked",
     });
   const DEC: Record<string, [string, string]> = {
-    Passed: ["#4ade80", "rgba(34, 197, 94, 0.16)"],
-    "No safe saving": ["#ffb84d", "rgba(255, 123, 28, 0.16)"],
-    Blocked: ["#fca5a5", "rgba(239, 68, 68, 0.16)"],
+    Passed: ["#244f3e", "#ddeae4"],
+    "No safe saving": ["#7a4e1d", "#efe5d3"],
+    Blocked: ["#8a3324", "#f0dfda"],
   };
 
   const val = T.validation,
@@ -64,18 +64,16 @@ export default function TwinPage() {
   const rec = T.recovery,
     blindOk = !!rec.model_worst3 && rec.model_worst3 === rec.true_worst3,
     nullOk = T.null.spread_null != null && T.null.spread_v2 != null && T.null.spread_null < 0.1 * T.null.spread_v2;
-  const dot = (ok: boolean) => (
-    <span style={S(`width:8px;height:8px;border-radius:50%;background:${ok ? "#4ade80" : "#f87171"};box-shadow:0 0 8px ${ok ? "rgba(74, 222, 128, 0.65)" : "rgba(248, 113, 113, 0.65)"}`)} />
-  );
+  const dot = (ok: boolean) => <span style={S(`width:8px;height:8px;border-radius:50%;background:${ok ? "#244f3e" : "#8a3324"}`)} />;
   const range = (c: Any) => (c.plant_range ? `${c.plant_range[0]}–${c.plant_range[1]}` : c.key === "off_spec_share" ? tr("rare") : c.plant_text);
   const S2 = T.summary;
 
   return (
     <Shell active="twin">
-      <main style={S("max-width:1200px;margin:0 auto;padding:24px 24px 56px;display:flex;flex-direction:column;gap:32px")}>
+      <main style={S("max-width:1200px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-direction:column;gap:32px")}>
         <div style={S("display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px")}>
           <div style={S("display:flex;flex-direction:column;gap:8px")}>
-            <h1 style={S("margin:0;font-size:32px;font-weight:700;letter-spacing:-0.02em;color:var(--text)")}>{tr("First in the twin, then in the furnace")}</h1>
+            <h1 style={S("margin:0;font-size:32px;font-weight:600;letter-spacing:-0.02em;color:var(--text)")}>{tr("First in the twin, then in the furnace")}</h1>
             <p style={S("margin:0;font-size:16px;color:var(--text-secondary);max-width:700px")}>
               {tf("The twin is a computer copy of the plant. Same furnace {f}, same ore, {n} taps: the usual Si target against FurnaceMind’s.", { f: fid, n: N })}
             </p>
@@ -84,7 +82,7 @@ export default function TwinPage() {
             type="button"
             onClick={() => (done ? (setReset((x) => x + 1), setDone(false), setRun(true)) : setRun(!run))}
             className="fm-btn-primary"
-            style={S("min-height:44px;min-width:120px;font:inherit;font-weight:700;border-radius:10px;cursor:pointer;padding:0 20px")}
+            style={S("min-height:42px;min-width:116px;font:inherit;font-weight:500;border-radius:6px;cursor:pointer;padding:0 18px")}
           >
             {done ? tr("Replay") : run ? tr("Pause") : tr("Play")}
           </button>
@@ -140,8 +138,8 @@ export default function TwinPage() {
             </table>
           </div>
         </div>
-        <div style={S(`${CARD};display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:16px 20px;font-size:14px;color:var(--text)`)}>
-          <span style={{ fontWeight: 600, color: "var(--amber-bright)" }}>{tr("Model status")}</span>
+        <div style={S(`${CARD};display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:15px 20px;font-size:14px;color:var(--text)`)}>
+          <span style={{ fontWeight: 600 }}>{tr("Model status")}</span>
           <span style={S("display:inline-flex;align-items:center;gap:6px")}>
             {dot(allMatched)}
             {tr("Twin calibrated to plant figures")}
@@ -161,7 +159,7 @@ export default function TwinPage() {
           {sd && (
             <div style={S(`${CARD};padding:24px;display:flex;flex-wrap:wrap;gap:32px`)}>
               <div style={S("flex:1 1 340px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Twin vs plant figures")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Twin vs plant figures")}</div>
                 <div style={S(GHEAD)}>
                   <span />
                   <span style={{ textAlign: "right" }}>{tr("Twin")}</span>
@@ -184,7 +182,7 @@ export default function TwinPage() {
                 ))}
               </div>
               <div style={S("flex:1 1 340px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("What the model found vs the truth")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("What the model found vs the truth")}</div>
                 <div style={S(GHEAD)}>
                   <span />
                   <span style={{ textAlign: "right" }}>{tr("Found")}</span>
@@ -206,7 +204,7 @@ export default function TwinPage() {
                 ))}
               </div>
               <div style={S("flex:1 1 340px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Accuracy")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Accuracy")}</div>
                 <Row pad={9} k={tr("Null test gap")} v={tf("{x} MWh/t", { x: `${fx(T.null.spread_v2, 3)} → ${fx(T.null.spread_null, 3)}` })} />
                 <Row pad={9} k={tr("Error, textbook formula")} v={tf("{x} MWh/t", { x: fx(S2.mae["grey-box textbook"], 3) })} />
                 <Row pad={9} k={tr("Error, FurnaceMind")} v={tf("{x} MWh/t", { x: fx(S2.mae["advisor: XGB on textbook residual"], 3) })} />
@@ -215,7 +213,7 @@ export default function TwinPage() {
                 <Row pad={9} k={tr("Band coverage, Mn")} v={`${Math.round(100 * S2.coverage.mn)}%`} />
               </div>
               <div style={S("flex:1 1 340px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Raw twin results, 500 taps")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Raw twin results, 500 taps")}</div>
                 {tested.map((f) => (
                   <Row
                     pad={9}
@@ -242,7 +240,7 @@ export default function TwinPage() {
                 ))}
               </div>
               <div style={S("flex:1 1 340px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Honest limits")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Honest limits")}</div>
                 <div style={S("font-size:14px;color:var(--text-secondary);line-height:1.6;display:flex;flex-direction:column;gap:8px")}>
                   <span>{tf("The model alone overstates savings about {x}×, so we only show twin-verified numbers.", { x: fx(T.overstate_factor, 0) })}</span>
                   <span>{tr("It finds the right causes but underestimates their size, so ₾ figures are conservative.")}</span>

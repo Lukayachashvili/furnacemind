@@ -42,7 +42,7 @@ function Furnace({ cyc, tm, running, accent }: { cyc: number; tm: number; runnin
   const sink = cyc < 0.88 ? cyc / 0.88 : 1 - ease((cyc - 0.88) / 0.12);
   const top = 74 + 30 * sink;
   const breath = 0.5 + 0.5 * Math.sin(tm * 2.0);
-  const glow = running ? 0.62 + 0.36 * breath : 0.4;
+  const glow = running ? 0.55 + 0.35 * breath : 0.38;
   const pour = cyc > 0.86 && cyc < 0.99 ? Math.sin((Math.PI * (cyc - 0.86)) / 0.13) : 0;
   const ladle = cyc > 0.86 ? Math.min(1, (cyc - 0.86) / 0.13) : 0;
   const wave = (x: number) => (Math.sin(x / 17 + tm * 0.8) + Math.sin(x / 9 - tm * 0.5)) * 1.6;
@@ -51,41 +51,39 @@ function Furnace({ cyc, tm, running, accent }: { cyc: number; tm: number; runnin
     <svg width="230" height="160" viewBox="0 0 300 208" aria-hidden="true" style={{ flex: "none" }} shapeRendering="geometricPrecision">
       {[84, 142, 200].map((x) => (
         <g key={x}>
-          <rect x={x} y="8" width="16" height="96" rx="3" fill="#9d9184" />
-          <rect x={x - 4} y="3" width="24" height="9" rx="2.5" fill="#f3ede4" />
-          <circle cx={x + 8} cy="108" r="10" fill={accent ? "#c084fc" : "#ff8c24"} opacity={glow * 0.55} />
-          <circle cx={x + 8} cy="108" r="5" fill="#ffe8a3" opacity={glow * 0.9} />
+          <rect x={x} y="8" width="16" height="96" rx="2.5" fill="#5A5D55" />
+          <rect x={x - 4} y="3" width="24" height="9" rx="2" fill="#1E201D" />
+          <circle cx={x + 8} cy="108" r="8.5" fill="#C46B3B" opacity={glow * 0.55} />
         </g>
       ))}
       <path
         d="M38 70 L250 70 L238 176 Q144 196 50 176 Z"
-        fill="#13110f"
-        stroke={accent ? "#ffb84d" : "rgba(232, 212, 188, 0.42)"}
-        strokeWidth="3"
+        fill="#EDEAE3"
+        stroke={accent ? "#2C4A3E" : "#3B3E38"}
+        strokeWidth="2.8"
         strokeLinejoin="round"
       />
       <clipPath id={clipId}>
         <path d="M41 73 L247 73 L235 173 Q144 192 53 173 Z" />
       </clipPath>
       <g clipPath={`url(#${clipId})`}>
-        <path d={`${surface} L250,200 L34,200 Z`} fill="#27211c" />
-        <path d={surface} fill="none" stroke="#6b5d52" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d={`${surface} L250,200 L34,200 Z`} fill="#CFCAC0" />
+        <path d={surface} fill="none" stroke="#ACA69A" strokeWidth="2.2" strokeLinejoin="round" />
         {[
           [70, 0.0],
           [120, 0.35],
           [168, 0.7],
           [214, 0.15],
         ].map(([x, o], i) => (
-          <circle key={i} cx={x} cy={top + 14 + ((sink + o) % 1) * 42} r="3.2" fill="#574c42" opacity="0.95" />
+          <circle key={i} cx={x} cy={top + 14 + ((sink + o) % 1) * 42} r="3" fill="#9E988B" opacity="0.9" />
         ))}
-        <ellipse cx="144" cy="160" rx="88" ry="18" fill="#ea4c0d" opacity={glow * 0.85} />
-        <ellipse cx="144" cy="160" rx="74" ry="13" fill="#ff8c24" opacity={glow} />
-        <ellipse cx="144" cy="160" rx="44" ry="7" fill="#ffe08a" opacity={glow} />
+        <ellipse cx="144" cy="160" rx="84" ry="15" fill="#B95835" opacity={glow} />
+        <ellipse cx="144" cy="160" rx="48" ry="8" fill="#E39B6D" opacity={glow} />
       </g>
-      <path d="M236 160 L268 172" stroke="rgba(232, 212, 188, 0.65)" strokeWidth="3.5" strokeLinecap="round" />
-      <rect x="262" y="172" width="9" height={pour * 20} fill="#ff8c24" rx="2" />
-      <path d="M248 204 L255 186 L285 186 L292 204 Z" fill="#1b1714" stroke="rgba(232, 212, 188, 0.5)" strokeWidth="2.5" strokeLinejoin="round" />
-      <rect x="256" y={204 - 16 * ladle} width="28" height={16 * ladle} fill="#ff8c24" opacity={0.95} />
+      <path d="M236 160 L268 172" stroke="#1E201D" strokeWidth="3.2" strokeLinecap="round" />
+      <rect x="262" y="172" width="9" height={pour * 20} fill="#B95835" rx="1.5" />
+      <path d="M248 204 L255 186 L285 186 L292 204 Z" fill="#EDEAE3" stroke="#1E201D" strokeWidth="2.3" strokeLinejoin="round" />
+      <rect x="256" y={204 - 16 * ladle} width="28" height={16 * ladle} fill="#B95835" opacity={0.95} />
     </svg>
   );
 }
@@ -109,17 +107,16 @@ function SiStrip({ pre, p, target, accent }: { pre: Pre; p: number; target: numb
       role="img"
       aria-label="Silicon per tap inside the spec band"
       shapeRendering="geometricPrecision"
-      style={{ borderRadius: 8, border: "1px solid rgba(232, 212, 188, 0.12)" }}
+      style={{ borderRadius: 6, border: "1px solid var(--border)" }}
     >
-      <rect x="0" y="0" width={W} height={H} fill="#0d0b09" />
-      <rect x="0" y="0" width={W} height={H} fill="rgba(34, 197, 94, 0.08)" />
-      <line x1="0" x2={W} y1={y(target)} y2={y(target)} stroke="#ffb84d" strokeWidth="1.3" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
-      <line x1="0" x2={W} y1={H - 1} y2={H - 1} stroke="#f87171" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      <rect x="0" y="0" width={W} height={H} fill="#E4ECE8" />
+      <line x1="0" x2={W} y1={y(target)} y2={y(target)} stroke="#75776E" strokeWidth="1.2" strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
+      <line x1="0" x2={W} y1={H - 1} y2={H - 1} stroke="#8A3324" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       {pts.length > 1 && (
         <polyline
           points={pts.join(" ")}
           fill="none"
-          stroke={accent ? "#4ade80" : "#f5efe6"}
+          stroke={accent ? "#2C4A3E" : "#1E201D"}
           strokeWidth="2"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -156,11 +153,11 @@ function Side({
   return (
     <div
       style={S(
-        `flex:1 1 440px;min-width:0;${CARD};${accent ? "border-color:rgba(255, 184, 77, 0.34)" : ""};padding:20px;display:flex;flex-direction:column;gap:14px`
+        `flex:1 1 440px;min-width:0;${CARD};${accent ? "border-color:#9DB8AC" : ""};padding:20px;display:flex;flex-direction:column;gap:14px`
       )}
     >
       <div style={S("display:flex;justify-content:space-between;align-items:baseline;gap:12px")}>
-        <div style={S(`font-size:17px;font-weight:600;color:${accent ? "var(--amber-bright)" : "var(--text)"}`)}>{title}</div>
+        <div style={S(`font-size:17px;font-weight:600;color:${accent ? "var(--accent)" : "var(--text)"}`)}>{title}</div>
         <div style={S(`font-size:13px;color:var(--muted);${MONO}`)}>{labels.target}</div>
       </div>
       <div style={S("display:flex;align-items:center;gap:18px")}>
@@ -272,13 +269,13 @@ export function TwinRace({
             <span>{tf("{a} of {b} taps", { a: Math.floor(p), b: taps })}</span>
             <span className="mono">{Math.round((100 * p) / taps)}%</span>
           </div>
-          <div style={S("height:6px;border-radius:3px;background:var(--surface-alt);border:1px solid var(--border);overflow:hidden")}>
+          <div style={S("height:6px;border-radius:3px;background:var(--surface-inset);border:1px solid var(--border);overflow:hidden")}>
             <div
               style={{
                 height: "100%",
                 width: `${(100 * p) / taps}%`,
-                background: "linear-gradient(90deg, #ff7b1c, #ffb84d)",
-                borderRadius: 3,
+                background: "var(--accent)",
+                borderRadius: 2,
               }}
             />
           </div>
@@ -286,7 +283,7 @@ export function TwinRace({
         <div
           role="group"
           aria-label={tr("Speed")}
-          style={S("display:flex;gap:2px;border:1px solid var(--border-strong);border-radius:999px;padding:3px;background:var(--surface-inset)")}
+          style={S("display:flex;gap:2px;border:1px solid var(--border);border-radius:6px;padding:2px;background:var(--surface-inset)")}
         >
           {SPEEDS.map((s) => (
             <button
@@ -295,10 +292,10 @@ export function TwinRace({
               onClick={() => setSpeed(s)}
               aria-pressed={speed === s}
               style={S(
-                `min-height:28px;min-width:40px;padding:0 8px;font:inherit;font-size:12px;border:none;border-radius:999px;cursor:pointer;${
+                `min-height:28px;min-width:38px;padding:0 8px;font:inherit;font-size:12px;border:1px solid transparent;border-radius:4px;cursor:pointer;${
                   speed === s
-                    ? "background:linear-gradient(135deg, #ffd07b 0%, #ff7b1c 100%);color:#120d09;font-weight:700"
-                    : "background:none;color:var(--muted)"
+                    ? "background:var(--surface);color:var(--text);font-weight:600;border-color:var(--border)"
+                    : "background:none;color:var(--text-secondary)"
                 }`
               )}
             >
@@ -313,17 +310,17 @@ export function TwinRace({
       </div>
       <div
         style={S(
-          "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 24px;border-radius:14px;background:linear-gradient(135deg, rgba(255, 123, 28, 0.16) 0%, rgba(20, 16, 13, 0.98) 55%, rgba(192, 132, 252, 0.12) 100%);border:1px solid rgba(255, 184, 77, 0.36);box-shadow:var(--shadow-card);color:var(--text)"
+          "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:18px 22px;border-radius:8px;background:#1e201d;border:1px solid #2f332d;color:#f7f5f0"
         )}
       >
-        <div style={S("display:flex;flex-direction:column;gap:4px")}>
-          <span style={S("font-size:13px;color:var(--text-secondary)")}>{tr("Saved so far · per tonne of metal, grade held")}</span>
-          <span style={S(`font-size:28px;font-weight:700;letter-spacing:-0.02em;color:var(--amber-bright);${MONO}`)}>
+        <div style={S("display:flex;flex-direction:column;gap:3px")}>
+          <span style={S("font-size:13px;color:#c2beb4")}>{tr("Saved so far · per tonne of metal, grade held")}</span>
+          <span style={S(`font-size:28px;font-weight:600;letter-spacing:-0.02em;color:#f7f5f0;${MONO}`)}>
             {tf("{x} MWh · ₾{y}", { x: saved.toFixed(1), y: n0(saved * price) })}
           </span>
-          <span style={S(`font-size:12px;color:var(--muted);${MONO}`)}>{tf("{d} MWh/t × {t} t of FurnaceMind metal", { d: dPerT.toFixed(3), t: n0(B.tons) })}</span>
+          <span style={S(`font-size:12px;color:#a8a49a;${MONO}`)}>{tf("{d} MWh/t × {t} t of FurnaceMind metal", { d: dPerT.toFixed(3), t: n0(B.tons) })}</span>
         </div>
-        <span style={S(`font-size:14px;color:var(--text-secondary);${MONO}`)}>{tf("one furnace · {n} taps ≈ {m} months", { n: taps, m: Math.round(months) })}</span>
+        <span style={S(`font-size:14px;color:#c2beb4;${MONO}`)}>{tf("one furnace · {n} taps ≈ {m} months", { n: taps, m: Math.round(months) })}</span>
       </div>
     </div>
   );

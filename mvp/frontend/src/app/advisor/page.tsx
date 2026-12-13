@@ -155,14 +155,14 @@ export default function AdvisorPage() {
 
   return (
     <Shell active="advisor">
-      <main style={S("max-width:1200px;margin:0 auto;padding:24px 24px 56px;display:flex;flex-direction:column;gap:28px")}>
+      <main style={S("max-width:1200px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-direction:column;gap:28px")}>
         <div style={S("display:flex;flex-direction:column;gap:8px")}>
-          <h1 style={S("margin:0;font-size:32px;font-weight:700;letter-spacing:-0.02em;color:var(--text)")}>{tr("Plan the next charge")}</h1>
+          <h1 style={S("margin:0;font-size:32px;font-weight:600;letter-spacing:-0.02em;color:var(--text)")}>{tr("Plan the next charge")}</h1>
           <p style={S("margin:0;font-size:16px;color:var(--text-secondary)")}>{tr("Pick a furnace. Today's ore and the furnace's state fill in from the plant data.")}</p>
         </div>
         <div style={S("display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start")}>
           <section style={S(`flex:1 1 380px;min-width:0;${CARD};padding:24px;display:flex;flex-direction:column;gap:16px`)}>
-            <div style={S("font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--amber-bright)")}>{tr("Input")}</div>
+            <div style={S("font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)")}>{tr("Input")}</div>
             <div style={S("display:flex;flex-direction:column;gap:4px")}>
               <label htmlFor="fsel" style={S("font-size:12px;color:var(--muted)")}>
                 {tr("Furnace")}
@@ -171,7 +171,7 @@ export default function AdvisorPage() {
                 id="fsel"
                 value={fid}
                 onChange={(e) => setFid(e.target.value)}
-                style={S(`width:100%;min-height:44px;font:inherit;font-size:15px;font-weight:600;color:var(--text);background:var(--surface-inset);border:1px solid var(--border-strong);border-radius:10px;padding:0 12px`)}
+                style={S("width:100%;min-height:44px;font:inherit;font-size:15px;font-weight:500;color:var(--text);background:#fcfbf8;border:1px solid var(--border-strong);border-radius:6px;padding:0 12px")}
               >
                 {Array.from({ length: meta.header.furnaces }, (_, i) => i + 1).map((i) => (
                   <option key={i} value={i}>
@@ -213,7 +213,7 @@ export default function AdvisorPage() {
             <button
               type="button"
               onClick={() => setMore(!more)}
-              style={S("align-self:flex-start;min-height:36px;font:inherit;font-size:13px;font-weight:500;color:var(--amber-bright);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px")}
+              style={S("align-self:flex-start;min-height:36px;font:inherit;font-size:13px;font-weight:500;color:var(--accent);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px")}
             >
               {more ? tr("Hide more ore fields") : tr("More ore fields (CaO, MgO, Al₂O₃, P)")}
             </button>
@@ -243,18 +243,18 @@ export default function AdvisorPage() {
               onClick={run}
               disabled={busy}
               className="fm-btn-primary"
-              style={S("min-height:48px;font:inherit;font-size:15px;font-weight:700;border-radius:10px;cursor:pointer")}
+              style={S("min-height:46px;font:inherit;font-size:15px;font-weight:500;border-radius:6px;cursor:pointer")}
             >
               {busy ? tr("Working…") : tr("Get recommendation")}
             </button>
           </section>
           <section style={S(`flex:1 1 440px;min-width:0;${CARD};padding:24px;display:flex;flex-direction:column;gap:18px`)}>
-            <div style={S("font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--violet)")}>{tr("Recommendation")}</div>
-            {err && <div style={S("font-size:14px;color:var(--red-bright)")}>{err}</div>}
+            <div style={S("font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)")}>{tr("Recommendation")}</div>
+            {err && <div style={S("font-size:14px;color:var(--danger)")}>{err}</div>}
             {!res && !busy && (
               <div
                 style={S(
-                  "display:flex;align-items:center;justify-content:center;min-height:320px;border:1px dashed var(--border-strong);background:var(--surface-inset);border-radius:12px;font-size:15px;color:var(--muted);text-align:center;padding:24px"
+                  "display:flex;align-items:center;justify-content:center;min-height:320px;border:1px dashed var(--border-strong);background:var(--surface-alt);border-radius:8px;font-size:15px;color:var(--muted);text-align:center;padding:24px"
                 )}
               >
                 {tr("Choose a furnace and press Get recommendation")}
@@ -262,8 +262,8 @@ export default function AdvisorPage() {
             )}
             {res?.status === "ore_outside" && (
               <div style={S("display:flex;flex-direction:column;gap:10px")}>
-                {pill("#fca5a5", "rgba(239, 68, 68, 0.16)", tr("Ore outside known range"))}
-                <div style={S("font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;color:var(--text)")}>{tr("No advice for this ore")}</div>
+                {pill("#8a3324", "#f0dfda", tr("Ore outside known range"))}
+                <div style={S("font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;color:var(--text)")}>{tr("No advice for this ore")}</div>
                 <div style={S("font-size:15px;color:var(--text-secondary);line-height:1.5")}>
                   {(res.items as Any[])
                     .map((i) =>
@@ -278,19 +278,19 @@ export default function AdvisorPage() {
             )}
             {res?.status === "not_checked" && (
               <div style={S("display:flex;flex-direction:column;gap:10px")}>
-                {pill("#ffb84d", "rgba(255, 123, 28, 0.16)", tr("Twin check pending"))}
-                <div style={S("font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;color:var(--text)")}>{tr("No advice yet")}</div>
+                {pill("#7a4e1d", "#efe5d3", tr("Twin check pending"))}
+                <div style={S("font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;color:var(--text)")}>{tr("No advice yet")}</div>
                 <div style={S("font-size:15px;color:var(--text-secondary);line-height:1.5")}>{tr("This furnace has not been tested in the digital twin. Advice appears only after it passes.")}</div>
               </div>
             )}
             {R?.status === "none" && (
               <div style={S("display:flex;flex-direction:column;gap:10px")}>
                 {pill(
-                  "#ffb84d",
-                  "rgba(255, 123, 28, 0.16)",
+                  "#7a4e1d",
+                  "#efe5d3",
                   tr(R.reason === "uncertain" ? "Uncertain prediction" : R.reason === "unsafe_ore" ? "Not safe for this ore" : R.reason === "twin_unavailable" ? "Twin check unavailable" : "No safe saving")
                 )}
-                <div style={S("font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;color:var(--text)")}>
+                <div style={S("font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;color:var(--text)")}>
                   {tr(R.reason === "uncertain" ? "No advice for this charge" : R.reason === "unsafe_ore" ? "No advice for this ore" : R.reason === "twin_unavailable" ? "No advice yet" : "Keep the current target")}
                 </div>
                 <div style={S("font-size:15px;color:var(--text-secondary);line-height:1.5")}>
@@ -310,13 +310,13 @@ export default function AdvisorPage() {
               <>
                 <div style={S("display:flex;flex-direction:column;gap:6px")}>
                   {pill(
-                    live === "checking" || live === null ? "#d8b4fe" : "#4ade80",
-                    live === "checking" || live === null ? "rgba(192, 132, 252, 0.16)" : "rgba(34, 197, 94, 0.16)",
+                    live === "checking" || live === null ? "#4e4c46" : "#244f3e",
+                    live === "checking" || live === null ? "#e6e3dc" : "#ddeae4",
                     tr(live === "checking" || live === null ? "Checking in twin…" : liveOk ? "Passed the twin check" : "Passed the twin check · stored result")
                   )}
                   <div style={S("font-size:15px;color:var(--text-secondary);padding-top:8px")}>{tr("Target: set the Si target to")}</div>
                   <div style={S("display:flex;align-items:baseline;gap:14px;flex-wrap:wrap")}>
-                    <span style={S(`font-size:56px;font-weight:700;letter-spacing:-0.03em;line-height:1;color:var(--amber-bright);${MONO}`)}>{fx(res.to, 2)}%</span>
+                    <span style={S(`font-size:56px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--accent);${MONO}`)}>{fx(res.to, 2)}%</span>
                     <span style={S(`font-size:18px;color:var(--muted);${MONO}`)}>{tf("from {x}%", { x: fx(res.from, 2) })}</span>
                   </div>
                   <div style={S("font-size:14px;color:var(--muted)")}>{tr("Charge recalculated with the plant's standard formula.")}</div>
@@ -332,15 +332,15 @@ export default function AdvisorPage() {
                     <div key={c.n} style={S("display:grid;grid-template-columns:minmax(0,1fr) 80px 80px 64px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px")}>
                       <span style={{ color: "var(--text)" }}>{tr(c.n)}</span>
                       <span style={S(`text-align:right;${MONO};color:var(--muted)`)}>{n0(c.u)}</span>
-                      <span style={{ ...S(`text-align:right;${MONO};color:var(--text)`), fontWeight: c.x === 0 ? 400 : 700 }}>{n0(c.v)}</span>
-                      <span style={S(`text-align:right;${MONO};color:${c.x === 0 ? "var(--muted)" : c.x < 0 ? "var(--green-bright)" : "var(--amber-bright)"}`)}>
+                      <span style={{ ...S(`text-align:right;${MONO};color:var(--text)`), fontWeight: c.x === 0 ? 400 : 600 }}>{n0(c.v)}</span>
+                      <span style={S(`text-align:right;${MONO};color:${c.x === 0 ? "var(--muted)" : c.x < 0 ? "var(--accent)" : "var(--kiln)"}`)}>
                         {c.x === 0 ? "—" : (c.x < 0 ? "−" : "+") + Math.abs(c.x)}
                       </span>
                     </div>
                   ))}
                 </div>
                 {Object.keys(res.clamped ?? {}).length > 0 && (
-                  <div style={S("font-size:13px;line-height:1.5;color:#ffb84d;background:rgba(255, 123, 28, 0.14);border:1px solid rgba(255, 184, 77, 0.32);border-radius:10px;padding:10px 14px")}>
+                  <div style={S("font-size:13px;line-height:1.5;color:var(--warn);background:var(--warn-soft);border:1px solid #d7c29e;border-radius:6px;padding:10px 14px")}>
                     {tf("Limited to ±{m}% of the usual charge, the range the model was fitted on: {l}. The expected result may differ from the target.", {
                       m: Math.round(res.max_change_pct),
                       l: Object.entries(res.clamped as Record<string, Any>)
@@ -372,12 +372,12 @@ export default function AdvisorPage() {
                   ).map(([k, v, s]) => (
                     <div key={k} style={S(`${INSET};padding:12px;display:flex;flex-direction:column;gap:3px`)}>
                       <span style={S("font-size:12px;color:var(--muted)")}>{k}</span>
-                      <span style={S(`font-size:18px;font-weight:700;color:var(--text);${MONO}`)}>{v}</span>
+                      <span style={S(`font-size:18px;font-weight:600;color:var(--text);${MONO}`)}>{v}</span>
                       <span style={S(`font-size:12px;color:var(--muted);${MONO}`)}>{s}</span>
                     </div>
                   ))}
                 </div>
-                <div style={S("display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:#4ade80;background:rgba(34, 197, 94, 0.12);border:1px solid rgba(74, 222, 128, 0.3);border-radius:10px;padding:12px 14px")}>
+                <div style={S("display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--accent);background:var(--accent-soft);border:1px solid #b4d1c4;border-radius:6px;padding:10px 14px")}>
                   <span style={{ fontWeight: 600 }}>
                     {live === "checking" || live === null
                       ? tr("Checking in twin…")
@@ -412,7 +412,7 @@ export default function AdvisorPage() {
                       type="button"
                       onClick={() => decide("accepted")}
                       className="fm-btn-primary"
-                      style={S("flex:1;min-height:44px;font:inherit;font-weight:700;border-radius:10px;cursor:pointer")}
+                      style={S("flex:1;min-height:44px;font:inherit;font-weight:500;border-radius:6px;cursor:pointer")}
                     >
                       {tr("Accept")}
                     </button>
@@ -420,7 +420,7 @@ export default function AdvisorPage() {
                       type="button"
                       onClick={() => setDec("ask")}
                       className="fm-btn-secondary"
-                      style={S("flex:1;min-height:44px;font:inherit;font-weight:600;border-radius:10px;cursor:pointer")}
+                      style={S("flex:1;min-height:44px;font:inherit;font-weight:500;border-radius:6px;cursor:pointer")}
                     >
                       {tr("Reject")}
                     </button>
@@ -436,7 +436,7 @@ export default function AdvisorPage() {
                           key={r}
                           onClick={() => decide("rejected", r)}
                           className="fm-btn-secondary"
-                          style={S("min-height:40px;font:inherit;font-size:13px;border-radius:999px;padding:0 14px;cursor:pointer")}
+                          style={S("min-height:38px;font:inherit;font-size:13px;border-radius:6px;padding:0 14px;cursor:pointer")}
                         >
                           {tr(r)}
                         </button>
@@ -447,7 +447,7 @@ export default function AdvisorPage() {
                 {(dec === "a" || dec === "r") && (
                   <div style={S(`${INSET};display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;font-size:14px;color:var(--text)`)}>
                     <span>{dec === "a" ? tr("Accepted · logged for this shift") : tf("Rejected · {r} · logged", { r: why ? tr(why) : "" })}</span>
-                    <button type="button" onClick={undo} style={S("font:inherit;font-size:13px;color:var(--amber-bright);background:none;border:none;cursor:pointer;text-decoration:underline")}>
+                    <button type="button" onClick={undo} style={S("font:inherit;font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:underline")}>
                       {tr("Undo")}
                     </button>
                   </div>
@@ -455,7 +455,7 @@ export default function AdvisorPage() {
                 <button
                   type="button"
                   onClick={() => setHist(!hist)}
-                  style={S("align-self:flex-start;min-height:36px;font:inherit;font-size:13px;font-weight:500;color:var(--amber-bright);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px")}
+                  style={S("align-self:flex-start;min-height:36px;font:inherit;font-size:13px;font-weight:500;color:var(--accent);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px")}
                 >
                   {hist ? tr("Hide Si history") : tr("Show Si history for this furnace")}
                 </button>
@@ -472,23 +472,23 @@ export default function AdvisorPage() {
                       preserveAspectRatio="none"
                       role="img"
                       aria-label="Silicon per tap against the spec limit and targets"
-                      style={{ borderRadius: 8, border: "1px solid rgba(232, 212, 188, 0.14)" }}
+                      style={{ borderRadius: 6, border: "1px solid var(--border)" }}
                     >
-                      <rect x="0" y="0" width="400" height="120" fill="#0d0b09" />
-                      <line x1="0" y1={Y(sp.si[0])} x2="400" y2={Y(sp.si[0])} stroke="#f87171" strokeWidth="1.5" />
-                      <line x1="0" y1={Y(cur)} x2="400" y2={Y(cur)} stroke="#9a8f82" strokeWidth="1.5" strokeDasharray="5 4" />
-                      <line x1="0" y1={Y(nw)} x2="400" y2={Y(nw)} stroke="#4ade80" strokeWidth="1.5" strokeDasharray="5 4" />
+                      <rect x="0" y="0" width="400" height="120" fill="#efece5" />
+                      <line x1="0" y1={Y(sp.si[0])} x2="400" y2={Y(sp.si[0])} stroke="#8a3324" strokeWidth="1.5" />
+                      <line x1="0" y1={Y(cur)} x2="400" y2={Y(cur)} stroke="#8d8b82" strokeWidth="1.5" strokeDasharray="5 4" />
+                      <line x1="0" y1={Y(nw)} x2="400" y2={Y(nw)} stroke="#2c4a3e" strokeWidth="1.5" strokeDasharray="5 4" />
                       {last.map((v, i) => (
-                        <circle key={i} cx={(i / (last.length - 1)) * 390 + 5} cy={Y(v)} r="2.7" fill="#ffb84d" />
+                        <circle key={i} cx={(i / (last.length - 1)) * 390 + 5} cy={Y(v)} r="2.5" fill="#1e201d" />
                       ))}
                     </svg>
                     <div style={S("display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)")}>
                       <span>
-                        <span style={{ color: "#f87171" }}>—</span> {tf("spec limit {x}%", { x: sp.si[0] })}
+                        <span style={{ color: "#8a3324" }}>—</span> {tf("spec limit {x}%", { x: sp.si[0] })}
                       </span>
                       <span>{tr("- - current target")}</span>
                       <span>
-                        <span style={{ color: "#4ade80" }}>- -</span> {tr("new target")}
+                        <span style={{ color: "#2c4a3e" }}>- -</span> {tr("new target")}
                       </span>
                       <span>{tr("gap above red line = safety margin")}</span>
                     </div>
@@ -504,14 +504,14 @@ export default function AdvisorPage() {
           {sd && (
             <div style={S(`${CARD};padding:24px;display:flex;flex-wrap:wrap;gap:32px`)}>
               <div style={S("flex:1 1 300px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Safety rules")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Safety rules")}</div>
                 <Row pad={9} k={tr("Max recipe change")} v={`± ${Math.round(100 * D.rules.trust)}%`} />
                 <Row pad={9} k={tr("Ore range accepted")} v={tf("seen in history, {a}–{b}%", { a: D.rules.bounds_pct[0], b: D.rules.bounds_pct[1] })} />
                 <Row pad={9} k={tr("Risk Si below 16%")} v={`≤ ${100 * D.rules.max_risk}%`} />
                 <Row pad={9} k={tr("Uncertain prediction")} v={tr("no advice")} />
               </div>
               <div style={S("flex:1 1 300px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Twin results, 500 taps each")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Twin results, 500 taps each")}</div>
                 {twinRows.map(([f, v]) => (
                   <Row
                     pad={9}
@@ -523,7 +523,7 @@ export default function AdvisorPage() {
                 <Row pad={9} k={tr("Other furnaces")} v={tr("not checked yet")} />
               </div>
               <div style={S("flex:1 1 300px;min-width:0;display:flex;flex-direction:column")}>
-                <div style={S("font-size:13px;font-weight:600;color:var(--amber-bright);padding-bottom:6px")}>{tr("Pilot log")}</div>
+                <div style={S("font-size:13px;font-weight:600;color:var(--text);padding-bottom:6px")}>{tr("Pilot log")}</div>
                 <Row pad={9} k={tr("Recommendations shown")} v={log ? log.shown : dash} />
                 <Row pad={9} k={tr("Accepted")} v={log ? log.accepted : dash} />
                 <Row pad={9} k={tr("Rejected, top reason")} v={log?.top_reject_reason ? tr(log.top_reject_reason) : dash} />

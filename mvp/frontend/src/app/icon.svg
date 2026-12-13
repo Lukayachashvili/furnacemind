@@ -1,32 +1,12 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="fmShellBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1e1915"/>
-      <stop offset="100%" stop-color="#0c0a08"/>
-    </linearGradient>
-    <linearGradient id="fmRim" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffb84d"/>
-      <stop offset="50%" stop-color="#ff6b1a"/>
-      <stop offset="100%" stop-color="#8b5cf6"/>
-    </linearGradient>
-    <linearGradient id="fmMolten" x1="16" y1="36" x2="48" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffe08a"/>
-      <stop offset="45%" stop-color="#ff8c24"/>
-      <stop offset="100%" stop-color="#ea4c0d"/>
-    </linearGradient>
-    <linearGradient id="fmElectrode" x1="0" y1="12" x2="0" y2="35" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f3ede4"/>
-      <stop offset="100%" stop-color="#9d9184"/>
-    </linearGradient>
-  </defs>
-  <path d="M19 4H45L60 19V45L45 60H19L4 45V19L19 4Z" fill="url(#fmShellBg)" stroke="url(#fmRim)" stroke-width="2.6"/>
-  <path d="M14 23H50L46.5 46C46 49.4 43.1 52 39.6 52H24.4C20.9 52 18 49.4 17.5 46L14 23Z" fill="#0a0807" stroke="rgba(255,184,77,0.35)" stroke-width="1.4"/>
-  <path d="M18.4 39.5C22.8 37.2 27.1 41.2 32 39.2C36.9 37.2 41.2 41.2 45.6 39.5L44.6 45.6C44.2 48.2 42 50 39.3 50H24.7C22 50 19.8 48.2 19.4 45.6L18.4 39.5Z" fill="url(#fmMolten)"/>
-  <rect x="20.5" y="11" width="4.2" height="22" rx="1.6" fill="url(#fmElectrode)"/>
-  <rect x="29.9" y="9" width="4.2" height="25.5" rx="1.6" fill="#fff8ee"/>
-  <rect x="39.3" y="11" width="4.2" height="22" rx="1.6" fill="url(#fmElectrode)"/>
-  <path d="M22.6 33.5C26 36.6 29 36.6 32 35.2C35 36.6 38 36.6 41.4 33.5" stroke="#c084fc" stroke-width="1.9" stroke-linecap="round"/>
-  <circle cx="22.6" cy="33.5" r="2.2" fill="#ffe8a3"/>
-  <circle cx="32" cy="35.2" r="2.6" fill="#ffffff"/>
-  <circle cx="41.4" cy="33.5" r="2.2" fill="#ffe8a3"/>
+  <path d="M19 4H45L60 19V45L45 60H19L4 45V19L19 4Z" fill="#1E201D" stroke="#4B4E47" stroke-width="2" />
+  <path d="M14 23H50L46.5 46C46 49.4 43.1 52 39.6 52H24.4C20.9 52 18 49.4 17.5 46L14 23Z" fill="#2A2D28" stroke="#75776E" stroke-width="1.25" />
+  <path d="M18.4 39.5C22.8 37.4 27.1 41.0 32 39.2C36.9 37.4 41.2 41.0 45.6 39.5L44.6 45.6C44.2 48.2 42 50 39.3 50H24.7C22 50 19.8 48.2 19.4 45.6L18.4 39.5Z" fill="#B95835" />
+  <rect x="20.5" y="11" width="4.2" height="22" rx="1.4" fill="#DDD8CE" />
+  <rect x="29.9" y="9" width="4.2" height="25.5" rx="1.4" fill="#F7F5F0" />
+  <rect x="39.3" y="11" width="4.2" height="22" rx="1.4" fill="#DDD8CE" />
+  <path d="M22.6 33.5C26 36.4 29 36.4 32 35.1C35 36.4 38 36.4 41.4 33.5" stroke="#8FB3A4" stroke-width="1.6" stroke-linecap="round" />
+  <circle cx="22.6" cy="33.5" r="2" fill="#E39B6D" />
+  <circle cx="32" cy="35.1" r="2.3" fill="#F7F5F0" />
+  <circle cx="41.4" cy="33.5" r="2" fill="#E39B6D" />
 </svg>
